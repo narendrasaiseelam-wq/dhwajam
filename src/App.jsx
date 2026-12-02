@@ -1,44 +1,45 @@
 import { useState } from "react";
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-import IdeologySection from "./components/IdeologySection";
-import MethodologySection from "./components/MethodologySection";
-import ProgramsSection from "./components/ProgramsSection";
-import GallerySection from "./components/GallerySection";
-import FounderSection from "./components/FounderSection";
-import AssessmentModal from "./components/AssessmentModal";
+import { AnimatePresence } from "framer-motion";
+import Navigation from "./components/Navigation";
+import SanctuaryHero from "./components/SanctuaryHero";
+import DiagnosticStudio from "./components/DiagnosticStudio";
+import KineticMethod from "./components/KineticMethod";
+import SanctuaryExperience from "./components/SanctuaryExperience";
+import SanctuaryGallery from "./components/SanctuaryGallery";
+import BookingDrawer from "./components/BookingDrawer";
 
 export default function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalPreset, setModalPreset] = useState(null);
-  const [modalSessionKey, setModalSessionKey] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerPreset, setDrawerPreset] = useState(null);
+  const [drawerKey, setDrawerKey] = useState(0);
 
-  const openAssessmentModal = (preset = null) => {
-    setModalPreset(preset);
-    setModalSessionKey((k) => k + 1);
-    setModalOpen(true);
+  const openBookingDrawer = (preset = null) => {
+    setDrawerPreset(preset);
+    setDrawerKey((k) => k + 1);
+    setDrawerOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F3EC] text-[#1C241E]">
-      <Navbar onBookAssessment={openAssessmentModal} />
+    <div className="min-h-screen bg-[#F4F7F5] text-[#0D3B2E]">
+      <Navigation onOpenDrawer={openBookingDrawer} />
 
       <main>
-        <HeroSection onBookAssessment={openAssessmentModal} />
-        <IdeologySection />
-        <MethodologySection onBookAssessment={openAssessmentModal} />
-        <ProgramsSection onBookAssessment={openAssessmentModal} />
-        <GallerySection />
-        <FounderSection onBookAssessment={openAssessmentModal} />
+        <SanctuaryHero onOpenDrawer={openBookingDrawer} />
+        <DiagnosticStudio onSendPrescription={openBookingDrawer} />
+        <KineticMethod />
+        <SanctuaryExperience onOpenDrawer={openBookingDrawer} />
+        <SanctuaryGallery onOpenDrawer={openBookingDrawer} />
       </main>
 
-      {modalOpen && (
-        <AssessmentModal
-          key={modalSessionKey}
-          onClose={() => setModalOpen(false)}
-          preset={modalPreset}
-        />
-      )}
+      <AnimatePresence>
+        {drawerOpen && (
+          <BookingDrawer
+            key={drawerKey}
+            onClose={() => setDrawerOpen(false)}
+            preset={drawerPreset}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

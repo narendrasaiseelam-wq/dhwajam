@@ -1,56 +1,72 @@
 @import "tailwindcss";
 
 @theme {
-  --color-sand: #F6F3EC;
-  --color-sand-deep: #EDE8DC;
-  --color-alabaster: #FFFFFF;
-  --color-clay: #E5DEC9;
-  --color-espresso: #1C241E;
-  --color-espresso-soft: #2E3831;
-  --color-muted: #5A635C;
-  --color-terracotta: #B45309;
-  --color-gold: #D97706;
+  --color-alabaster: #F4F7F5;
+  --color-sage-mist: #E6EFEA;
+  --color-emerald-deep: #0D3B2E;
+  --color-canopy: #144D3D;
+  --color-living-emerald: #1B6B50;
+  --color-sanctuary-gold: #C59B27;
 
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F6F3EC;
-    color: #1C241E;
+    background-color: #F4F7F5;
+    color: #0D3B2E;
     font-family: var(--font-sans);
-  }
-
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
   }
 }
 
-.font-serif-accent {
+.font-editorial {
   font-family: var(--font-serif);
 }
 
-/* Subtle architectural grid background for sanctuary hero/banners */
-.bg-sanctuary-grid {
-  background-image:
-    linear-gradient(to right, rgba(28, 36, 30, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 36, 30, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+.font-telemetry {
+  font-family: var(--font-mono);
 }
 
-@keyframes progressFill {
-  from {
-    transform: scaleX(0);
+@keyframes sanctuaryBreath {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.22;
   }
-  to {
-    transform: scaleX(1);
+  50% {
+    transform: scale(1.06) rotate(4deg);
+    opacity: 0.36;
   }
 }
 
-.animate-slide-progress {
-  transform-origin: left center;
-  animation: progressFill 3s linear forwards;
+@keyframes sanctuaryBreathReverse {
+  0%,
+  100% {
+    transform: scale(1.04) rotate(0deg);
+    opacity: 0.16;
+  }
+  50% {
+    transform: scale(0.97) rotate(-5deg);
+    opacity: 0.28;
+  }
+}
+
+.animate-sanctuary-breath {
+  animation: sanctuaryBreath 11s ease-in-out infinite;
+}
+
+.animate-sanctuary-breath-reverse {
+  animation: sanctuaryBreathReverse 14s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars for horizontal stepper on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
