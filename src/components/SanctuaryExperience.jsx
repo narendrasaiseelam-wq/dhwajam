@@ -25,7 +25,7 @@ export default function SanctuaryExperience({ onOpenDrawer }) {
 
   return (
     <section
-      id="first-60-mins"
+      id="philosophy"
       className="py-20 sm:py-28 bg-[#F4F7F5] border-b border-[#0D3B2E]/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">

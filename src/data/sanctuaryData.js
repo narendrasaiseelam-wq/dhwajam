@@ -1,212 +1,187 @@
 export const SANCTUARY_BRAND = {
   name: "DHWAJAM",
-  locationTag: "BOTANICAL GARDEN • HYDERABAD",
+  locationTag: "BOTANICAL GARDEN, HYDERABAD",
+  addressShort: "Botanical Garden Road, Kondapur / Gachibowli, Hyderabad, Telangana",
   addressFull:
-    "Dhwajam Strength & Conditioning Centre, Botanical Garden Road, Kondapur / Gachibowli, Hyderabad, Telangana",
+    "Dhwajam Strength, Conditioning & Sports Yoga Sanctuary, Botanical Garden Road, Kondapur / Gachibowli, Hyderabad, Telangana",
+  hours: "Mon–Sat: 6:00 AM – 8:30 PM • By Appointment Only",
   portfolioUrl: "https://coach-lomada-raju.vercel.app",
   whatsappNumber: "919866693021",
   whatsappDisplay: "+91 98666 93021",
   email: "lomada.raju1988@gmail.com",
   instagramUrl: "https://www.instagram.com/rajulomada_21/",
   logo: "/images/dhwajam-logo.png",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Botanical+Garden,+Gachibowli,+Kondapur,+Hyderabad,+Telangana&output=embed",
 };
 
-export const DOCK_CHAPTERS = [
-  { id: "sanctuary", label: "Sanctuary" },
-  { id: "diagnostic-lab", label: "Diagnostic Lab" },
-  { id: "nine-stage-flow", label: "9-Stage Flow" },
-  { id: "first-60-mins", label: "First 60 Mins" },
-  { id: "gallery", label: "Gallery" },
+export const TOP_NAV_LINKS = [
+  { label: "Philosophy", href: "#philosophy" },
+  { label: "Who We Help", href: "#who-we-help" },
+  { label: "9-Step Method", href: "#nine-stage-flow" },
+  { label: "Stories", href: "#stories" },
+  { label: "Visit Us", href: "#visit-us" },
 ];
 
-export const HERO_WINDOW_SLIDES = [
+export const HERO_AUDIENCES = [
   {
-    id: "biomechanics",
-    telemetry: "STAGE 03 • STALL-BAR BIOMECHANICS",
-    title: "Deep Core & Anti-Rotation Architecture",
-    caption:
-      "Suspended stall-bar trunk conditioning with P.V. Sindhu—building spinal integrity without joint compression.",
+    id: "doctors",
+    pill: "🩺 Doctors & Long-Hour Professionals",
+    profileLabel: "Doctor / Surgeon & Working Professional",
+    trackName: "Spine, Neck & Desk-Pain Relief",
+    focusLabel: "Spine, Neck & Joint Relief",
+    eyebrow: "FOR SURGEONS, PHYSICIANS & EXECUTIVES",
+    headline: "Undo 12 Hours of Standing, Operating & Screen Strain.",
+    summary:
+      "Targeted spinal decompression, cervical mobility, and joint-safe core strength—scheduled around demanding shifts without exhausting your nervous system.",
+    outcomes: [
+      "Cervical & lumbar decompression",
+      "60-min shift-friendly slots",
+      "Zero harsh joint loading",
+    ],
+    visualType: "diagram",
+    diagramVariant: "spine",
+    diagramTitle: "Cervical & Lumbar Decompression Protocol",
+    diagramSubtitle: "Restoring neutral spinal curves & deep trunk support after long clinical hours.",
+    diagramMetrics: ["45% Sports Yoga", "30% Core S&C", "25% Breath Reset"],
+  },
+  {
+    id: "leaders",
+    pill: "🏛️ IAS / IPS Officers & Public Leaders",
+    profileLabel: "IAS / IPS Officer & Public Leader",
+    trackName: "Confidential Executive Stamina & Stress Reset",
+    focusLabel: "Deep Stress & Breath Reset",
+    eyebrow: "STRICTLY CONFIDENTIAL 1-ON-1 SANCTUARY",
+    headline: "Private Stamina, Deep Sleep & Autonomic Composure.",
+    summary:
+      "Quiet early-morning or evening 1-on-1 sessions beside Botanical Garden—combining M.Sc. Yoga breathwork with calm cardiovascular conditioning.",
+    outcomes: [
+      "100% private appointment slots",
+      "Stress & cortisol down-regulation",
+      "Sustainable all-day energy",
+    ],
+    visualType: "diagram",
+    diagramVariant: "breath",
+    diagramTitle: "Autonomic Nervous-System Reset",
+    diagramSubtitle: "Pranayama + low-cortisol strength built for high-stakes decision makers.",
+    diagramMetrics: ["40% Breathwork", "35% Mobility", "25% Functional S&C"],
+  },
+  {
+    id: "everyday",
+    pill: "🌱 Parents, Kids & Everyday Pain Relief",
+    profileLabel: "Parent, Student or Everyday Pain-Free Adult",
+    trackName: "Healthy Weight, Mobility & Active Aging",
+    focusLabel: "Spine, Neck & Joint Relief",
+    eyebrow: "ZERO GYM INTIMIDATION • AGES 8 TO 70+",
+    headline: "Pain-Free Knees & Backs for Parents. Confident Posture for Kids.",
+    summary:
+      "Whether you're reversing chronic knee/back stiffness or helping your child build healthy posture and athletic coordination—every step is guided gently.",
+    outcomes: [
+      "Safe knee & lower-back relief",
+      "Kids' posture & coordination",
+      "Warm, welcoming 1-on-1 pace",
+    ],
+    visualType: "diagram",
+    diagramVariant: "mobility",
+    diagramTitle: "Joint Longevity & Youth Posture Arc",
+    diagramSubtitle: "Unlocking stiff ankles, hips & shoulders while building everyday strength.",
+    diagramMetrics: ["Ankle-Hip-Spine Flow", "Zero Impact Strain", "Age-Calibrated"],
+  },
+  {
+    id: "athletes",
+    pill: "🏅 Competitive & Para Athletes",
+    profileLabel: "Competitive / Para Athlete",
+    trackName: "Olympic & Competitive Athlete Peaking",
+    focusLabel: "Explosive Speed & Match Stamina",
+    eyebrow: "NIS PATIALA & OLYMPIC CONDITIONING",
+    headline: "Explosive Court Speed, Durability & Tournament Peaking.",
+    summary:
+      "Badminton, Cricket, Athletics, Tennis & Para-Sports conditioning engineered by the S&C coach behind India's Olympic and Paralympic medallists.",
+    outcomes: [
+      "NIS/SAI tournament peaking",
+      "Shoulder & knee injury shield",
+      "In-person & outstation online",
+    ],
+    visualType: "photo",
     image: "/images/sindhu-stall-bar-core.jpg",
+    photoCaption: "Olympic-grade stall-bar core stability & anti-rotation conditioning.",
+  },
+];
+
+export const SIX_INCLUSIVE_TRACKS = [
+  {
+    id: "spine-relief",
+    badge: "TRACK 01",
+    audience: "Doctors, IT Leaders & Working Adults",
+    title: "Spine, Neck & Desk-Pain Relief",
+    description:
+      "Root-cause decompression for chronic lower-back tightness, cervical stiffness, and sitting posture fatigue—without intimidating heavy gym machines.",
+    tags: ["Spinal Decompression", "Cervical Mobility", "Core Stability"],
+    profilePreset: "Doctor / Surgeon & Working Professional",
+    focusPreset: "Spine, Neck & Joint Relief",
+    iconKey: "spine",
+  },
+  {
+    id: "executive-reset",
+    badge: "TRACK 02",
+    audience: "IAS/IPS Officers, Ministers & Leaders",
+    title: "Confidential Executive Stamina & Stress Reset",
+    description:
+      "Strictly private 1-on-1 sessions at Botanical Garden designed to lower systemic stress, deepen sleep, and build steady stamina for high-pressure leadership.",
+    tags: ["1-on-1 Privacy", "Pranayama Reset", "Cardio Longevity"],
+    profilePreset: "IAS / IPS Officer & Public Leader",
+    focusPreset: "Deep Stress & Breath Reset",
+    iconKey: "shield",
   },
   {
     id: "sports-yoga",
-    telemetry: "STAGE 02 • SPORTS YOGA & STILLNESS",
-    title: "Outdoor Field Mobility & Hip Decompression",
-    caption:
-      "Authentic M.Sc. Sports Yoga hip-opening mechanics paired with diaphragmatic breathwork in open air.",
-    image: "/images/sindhu-field-mobility.jpg",
+    badge: "TRACK 03",
+    audience: "M.Sc. Yoga + Breathwork for Stiff Joints",
+    title: "Sports Yoga & Joint Longevity",
+    description:
+      "Authentic postgraduate Sports Yoga therapy blended with functional conditioning to unlock stiff knees, frozen shoulders, and tight hips for life.",
+    tags: ["M.Sc. Sports Yoga", "Knee & Shoulder Care", "Breath Mechanics"],
+    profilePreset: "Parent, Student or Everyday Pain-Free Adult",
+    focusPreset: "Spine, Neck & Joint Relief",
+    iconKey: "leaf",
   },
   {
-    id: "court-agility",
-    telemetry: "STAGE 08 • MATCH-SPEED PRECISION",
-    title: "Elite Court Agility & Load Management",
-    caption:
-      "Multi-directional deceleration and tournament peaking refined across Olympic & Asian Games squads.",
-    image: "/images/satwik-chirag-court.jpg",
+    id: "youth-foundations",
+    badge: "TRACK 04",
+    audience: "Kids & Students Ages 8–18",
+    title: "Youth Foundations & Posture Correction",
+    description:
+      "Corrects screen-slouch, develops natural balance, safe landing mechanics, and joyful athletic confidence during critical growth years.",
+    tags: ["Screen-Posture Fix", "Agility & Balance", "Growth-Safe Strength"],
+    profilePreset: "Growing Student & Youth",
+    focusPreset: "Explosive Speed & Match Stamina",
+    iconKey: "sparkles",
   },
   {
-    id: "paralympic-proof",
-    telemetry: "OUTCOME • PARIS 2024 PARALYMPIC SILVER",
-    title: "Resilience Built on Olympic Science",
-    caption:
-      "Reunion with Paris 2024 Paralympic Silver Medallist Thulasimathi Murugesan after her historic podium run.",
-    image: "/images/thulasimathi-medal-reunion.jpg",
+    id: "active-aging",
+    badge: "TRACK 05",
+    audience: "Parents & Everyday Beginners — Zero Intimidation",
+    title: "Healthy Weight, Mobility & Active Aging",
+    description:
+      "A calm, supportive entry into strength and mobility for beginners and parents—reclaiming daily energy, joint comfort, and sustainable body composition.",
+    tags: ["Beginner-Friendly", "Joint-Safe Strength", "Sustainable Stamina"],
+    profilePreset: "Parent, Student or Everyday Pain-Free Adult",
+    focusPreset: "Deep Stress & Breath Reset",
+    iconKey: "heart",
+  },
+  {
+    id: "athlete-peaking",
+    badge: "TRACK 06",
+    audience: "Badminton, Cricket, Track & Para-Sports",
+    title: "Olympic & Competitive Athlete Peaking",
+    description:
+      "NIS Patiala periodization, multi-directional footwork, explosive power, and injury-shield pre-hab for junior, senior, and para-sport competitors.",
+    tags: ["Tournament Peaking", "Explosive Footwork", "Pre-Hab Shield"],
+    profilePreset: "Competitive / Para Athlete",
+    focusPreset: "Explosive Speed & Match Stamina",
+    iconKey: "trophy",
   },
 ];
-
-export const DIAGNOSTIC_PROFILES = [
-  {
-    id: "athlete",
-    label: "Competitive / Para Athlete",
-    tag: "U-15 / U-17 / SENIOR / PARA",
-  },
-  {
-    id: "leader",
-    label: "IAS / IPS Officer & Public Leader",
-    tag: "CONFIDENTIAL 1-ON-1",
-  },
-  {
-    id: "doctor",
-    label: "Doctor / Surgeon",
-    tag: "POSTURE & STAMINA",
-  },
-  {
-    id: "youth",
-    label: "Growing Student & Youth",
-    tag: "AGES 8–18 FOUNDATIONS",
-  },
-  {
-    id: "adult",
-    label: "Everyday Pain-Free Adult",
-    tag: "LONGEVITY & RELIEF",
-  },
-];
-
-export const DIAGNOSTIC_FOCUSES = [
-  {
-    id: "relief",
-    label: "Spine, Neck & Joint Relief",
-    code: "RX-01",
-  },
-  {
-    id: "speed",
-    label: "Explosive Speed & Match Stamina",
-    code: "RX-02",
-  },
-  {
-    id: "breath",
-    label: "Deep Stress & Breath Reset",
-    code: "RX-03",
-  },
-];
-
-const PROFILE_META = {
-  athlete: {
-    causeBase:
-      "High-volume court or field repetition creates unilateral dominance, eccentric knee/shoulder overload, and hidden thoracic stiffness.",
-    frequency: "4–5 sessions / week (periodized around tournaments)",
-    duration: "75 minutes",
-    privacy: "Private Slot at Botanical Garden or 1-on-1 Live Online",
-  },
-  leader: {
-    causeBase:
-      "12+ hour command schedules, prolonged sitting, and constant decision load lock the thoracic spine and keep the sympathetic nervous system perpetually elevated.",
-    frequency: "3–4 private sessions / week (flexible early-morning or evening slots)",
-    duration: "60 minutes",
-    privacy: "Strictly Private 1-on-1 Slot at Botanical Garden",
-  },
-  doctor: {
-    causeBase:
-      "Long hours standing over operating tables or clinics cause cervical flexion strain, lumbar compression, and deep neuromuscular fatigue.",
-    frequency: "3 sessions / week (shift-friendly scheduling)",
-    duration: "60 minutes",
-    privacy: "Private Slot at Botanical Garden or 1-on-1 Live Online",
-  },
-  youth: {
-    causeBase:
-      "Rapid growth spurts combined with heavy schoolbags and screen posture disrupt landing mechanics, hip stability, and natural athletic coordination.",
-    frequency: "3 sessions / week (after-school or weekend sanctuary slots)",
-    duration: "55 minutes",
-    privacy: "Guided Small-Group or 1-on-1 at Botanical Garden",
-  },
-  adult: {
-    causeBase:
-      "Years of desk work or unguided commercial gym lifting tighten hip flexors, weaken glute-core synergy, and transfer load directly into the lower back and knees.",
-    frequency: "3–4 sessions / week",
-    duration: "60 minutes",
-    privacy: "Private Slot at Botanical Garden or 1-on-1 Live Online",
-  },
-};
-
-const FOCUS_MODIFIERS = {
-  relief: {
-    title: "Structural Decompression & Joint-Safe Strength",
-    causeAddon:
-      "We eliminate compensatory joint loading first—de-compressing the spine and centering hips/shoulders before layering resilient strength.",
-    ratios: {
-      athlete: { strength: 40, yoga: 40, breath: 20 },
-      leader: { strength: 30, yoga: 45, breath: 25 },
-      doctor: { strength: 30, yoga: 45, breath: 25 },
-      youth: { strength: 35, yoga: 45, breath: 20 },
-      adult: { strength: 35, yoga: 45, breath: 20 },
-    },
-    protocolHighlights: [
-      "Stall-bar spinal decompression & isometric core centering",
-      "Targeted M.Sc. Sports Yoga hip, cervical & thoracic mobility",
-      "Eccentric tendon strengthening for pain-free knee & back load",
-    ],
-  },
-  speed: {
-    title: "Biomechanical Speed, Power & Elastic Stamina",
-    causeAddon:
-      "We convert clean joint mobility into multi-directional first-step explosiveness, safe deceleration, and aerobic-anaerobic match endurance.",
-    ratios: {
-      athlete: { strength: 55, yoga: 25, breath: 20 },
-      leader: { strength: 45, yoga: 30, breath: 25 },
-      doctor: { strength: 45, yoga: 35, breath: 20 },
-      youth: { strength: 45, yoga: 35, breath: 20 },
-      adult: { strength: 50, yoga: 30, breath: 20 },
-    },
-    protocolHighlights: [
-      "Unilateral lower-body power & sand/track force absorption",
-      "NIS/SAI energy-system intervals calibrated to heart-rate recovery",
-      "End-range Sports Yoga mobility to protect hamstrings & shoulders",
-    ],
-  },
-  breath: {
-    title: "Nervous-System Reset, Pranayama & Restorative Strength",
-    causeAddon:
-      "We shift your physiology out of chronic fight-or-flight using diaphragmatic mechanics, slow eccentric strength, and restorative yogic stillness.",
-    ratios: {
-      athlete: { strength: 30, yoga: 35, breath: 35 },
-      leader: { strength: 25, yoga: 35, breath: 40 },
-      doctor: { strength: 25, yoga: 35, breath: 40 },
-      youth: { strength: 30, yoga: 40, breath: 30 },
-      adult: { strength: 25, yoga: 40, breath: 35 },
-    },
-    protocolHighlights: [
-      "Guided nasal pranayama & vagal-tone down-regulation",
-      "Restorative spinal & rib-cage expansion flows",
-      "Low-cortisol functional strength that leaves you energized, not drained",
-    ],
-  },
-};
-
-export function getPrescription(profileId, focusId) {
-  const profile = PROFILE_META[profileId] || PROFILE_META.athlete;
-  const focus = FOCUS_MODIFIERS[focusId] || FOCUS_MODIFIERS.relief;
-  const ratio = focus.ratios[profileId] || { strength: 40, yoga: 35, breath: 25 };
-
-  return {
-    prescriptionTitle: focus.title,
-    rootCause: `${profile.causeBase} ${focus.causeAddon}`,
-    ratio,
-    frequency: profile.frequency,
-    duration: profile.duration,
-    privacy: profile.privacy,
-    highlights: focus.protocolHighlights,
-  };
-}
 
 export const NINE_STAGE_FLOW = [
   {
@@ -215,14 +190,17 @@ export const NINE_STAGE_FLOW = [
     essence: "Darshana • Biomechanical Clarity",
     title: "Root-Cause Movement, Posture & Injury Audit",
     whatHappens:
-      "Before prescribing a single repetition, we map your joint ranges, left-right asymmetries, breathing mechanics, and past injury timeline.",
+      "Before prescribing a single repetition, we map your joint ranges, left-right asymmetries, breathing pattern, and lifestyle or work-hour load.",
     drills: [
-      "Overhead & single-leg movement screen",
+      "Gentle overhead & single-leg movement screen",
       "Cervical, thoracic & pelvic alignment check",
       "Resting breath-rate & rib-cage expansion test",
     ],
-    image: "/images/founder-desk-portrait.jpg",
-    imageNote: "1-on-1 baseline consultation and blueprint design at Dhwajam.",
+    visualType: "diagram",
+    diagramVariant: "spine",
+    diagramTitle: "Stage 01 • Baseline Posture & Joint Map",
+    diagramSubtitle: "Identifying hidden stiffness and asymmetry before loading the body.",
+    diagramMetrics: ["60-Min Diagnostic", "Zero Guesswork", "1-on-1 Audit"],
   },
   {
     num: "02",
@@ -230,14 +208,17 @@ export const NINE_STAGE_FLOW = [
     essence: "Pranayama • Nervous-System Grounding",
     title: "Diaphragmatic Mechanics & Autonomic Calm",
     whatHappens:
-      "Stress and shallow chest breathing lock the neck and lower back. We retrain 360-degree diaphragmatic breathing to anchor core pressure and calm the mind.",
+      "Shallow chest breathing locks the neck and lower back. We retrain 360-degree diaphragmatic breathing to anchor core pressure and quiet stress.",
     drills: [
       "360° lateral rib-cage breathing",
       "Extended-exhale vagal down-regulation",
       "Breath-braced spinal neutral holds",
     ],
-    image: "/images/sindhu-field-mobility.jpg",
-    imageNote: "Breath-led outdoor mobility and hip decompression.",
+    visualType: "diagram",
+    diagramVariant: "breath",
+    diagramTitle: "Stage 02 • Parasympathetic Breath Calibration",
+    diagramSubtitle: "Lowering cortisol and unlocking tight rib-cage & neck muscles.",
+    diagramMetrics: ["Nasal Cadence", "Vagal Calm", "Core Pressure"],
   },
   {
     num: "03",
@@ -245,14 +226,17 @@ export const NINE_STAGE_FLOW = [
     essence: "Sthira • Deep Joint Centering",
     title: "Core Anti-Rotation & Scapular-Pelvic Control",
     whatHappens:
-      "We awaken deep stabilizing musculature around the spine, hips, and shoulders so larger prime movers can fire cleanly without joint shear.",
+      "We awaken deep stabilizing musculature around the spine, hips, and shoulders so everyday movement and sport happen without joint shear.",
     drills: [
-      "Stall-bar suspended core anti-rotation",
+      "Isometric trunk & anti-rotation holds",
       "Single-leg balance & ankle-knee tracking",
       "Rotator-cuff & scapular wall control",
     ],
-    image: "/images/sindhu-stall-bar-core.jpg",
-    imageNote: "Stall-bar core stabilization with Olympic medallist P.V. Sindhu.",
+    visualType: "diagram",
+    diagramVariant: "spine",
+    diagramTitle: "Stage 03 • Deep Joint Centering",
+    diagramSubtitle: "Protecting the lumbar spine, knees, and shoulders from compensation.",
+    diagramMetrics: ["Pelvic Control", "Scapular Stability", "Joint Integrity"],
   },
   {
     num: "04",
@@ -260,29 +244,33 @@ export const NINE_STAGE_FLOW = [
     essence: "Bala • Joint-Safe Force Production",
     title: "Progressive Functional & Eccentric Strength",
     whatHappens:
-      "Once alignment and stability are earned, we build resilient tendon and muscular strength using controlled tempo loading tailored to your age and sport.",
+      "Once alignment and stability are earned, we build resilient tendon and muscular strength using controlled tempo loading scaled to your age.",
     drills: [
-      "Tempo split squats & unilateral lunges",
-      "Posterior-chain hip-hinge & barbell mechanics",
+      "Controlled tempo split squats & step-downs",
+      "Posterior-chain hip-hinge mechanics",
       "Eccentric knee & shoulder pre-hab circuits",
     ],
-    image: "/images/sindhu-gym-lunges.jpg",
-    imageNote: "Controlled unilateral lower-body strength architecture.",
+    visualType: "diagram",
+    diagramVariant: "mobility",
+    diagramTitle: "Stage 04 • Resilient Tendon & Muscle Base",
+    diagramSubtitle: "Strength that makes stairs, workdays, and sport feel effortless.",
+    diagramMetrics: ["Tempo Control", "Eccentric Safety", "Age-Adapted"],
   },
   {
     num: "05",
     label: "Move",
-    essence: "Gati • Elastic Agility & Speed",
-    title: "Multi-Directional Footwork & Track Mechanics",
+    essence: "Gati • Fluid Mobility & Agility",
+    title: "Multi-Directional Ease & Coordinated Movement",
     whatHappens:
-      "Translate gym strength into effortless, fluid real-world movement—sharp acceleration, safe deceleration, and light, coordinated footwork.",
+      "Translate strength into light, confident real-world movement—fluid hip mobility for adults, clean landing mechanics for kids, and crisp speed for athletes.",
     drills: [
-      "Track sprint-posture & acceleration drills",
-      "Sand-pit force absorption & soft landings",
-      "Multi-directional court & agility transitions",
+      "Open-air dynamic hip & thoracic flows",
+      "Soft landing & deceleration mechanics",
+      "Multi-directional balance & coordination drills",
     ],
-    image: "/images/academy-track-conditioning.jpg",
-    imageNote: "National academy track speed and elastic conditioning.",
+    visualType: "photo",
+    image: "/images/sindhu-field-mobility.jpg",
+    imageNote: "Open-air dynamic hip mobility and Sports Yoga movement flow.",
   },
   {
     num: "06",
@@ -290,14 +278,15 @@ export const NINE_STAGE_FLOW = [
     essence: "Vishrama • Tissue & Sleep Restoration",
     title: "Active Decompression & Parasympathetic Flush",
     whatHappens:
-      "Adaptation happens in recovery, not exhaustion. Every block includes guided Sports Yoga lengthening and parasympathetic cooldowns to eliminate chronic soreness.",
+      "Adaptation happens in recovery, not exhaustion. Every block weaves in guided Sports Yoga lengthening so you walk out energized, not drained.",
     drills: [
       "Post-session Sports Yoga hip & spine release",
-      "Myofascial & joint-capsule decompression",
-      "Evening breath protocol for deep sleep",
+      "Joint-capsule decompression sequences",
+      "Evening breath protocol for restorative sleep",
     ],
+    visualType: "photo",
     image: "/images/court-recovery-stretch.jpg",
-    imageNote: "Guided on-court restorative stretch and tissue recovery.",
+    imageNote: "Guided restorative lengthening and nervous-system cooldown.",
   },
   {
     num: "07",
@@ -305,93 +294,102 @@ export const NINE_STAGE_FLOW = [
     essence: "Ahara • Sustainable Daily Rhythm",
     title: "Hydration, Recovery Fuel & Circadian Alignment",
     whatHappens:
-      "We pair your training load with practical, Indian-kitchen-friendly hydration, pre/post-session nourishment, and sleep-wake rhythm guidance.",
+      "We align your training with practical, home-kitchen-friendly hydration, protein/recovery timing, and sleep-wake habits that fit real Indian schedules.",
     drills: [
-      "Training-day hydration & electrolyte cadence",
-      "Practical protein & recovery-meal timing",
-      "Travel & high-stress workday energy habits",
+      "Daily hydration & electrolyte cadence",
+      "Simple pre & post-session nourishment habits",
+      "Travel & long-shift energy protection",
     ],
-    image: "/images/manasi-rehab.jpg",
-    imageNote: "Holistic conditioning and return-to-performance guidance.",
+    visualType: "diagram",
+    diagramVariant: "breath",
+    diagramTitle: "Stage 07 • Daily Energy & Recovery Rhythm",
+    diagramSubtitle: "Practical nourishment and circadian habits without crash dieting.",
+    diagramMetrics: ["Hydration Rhythm", "Home-Food Friendly", "Sleep Quality"],
   },
   {
     num: "08",
     label: "Perform",
     essence: "Shakti • Peak Readiness Under Pressure",
-    title: "Tournament Peaking & High-Stakes Stamina",
+    title: "Sustained Stamina for Life, Leadership & Sport",
     whatHappens:
-      "Apply NIS Patiala tapering and workload peaking so athletes hit championships sharp—and leaders sustain calm stamina through their heaviest weeks.",
+      "Whether peaking for a championship tournament, a 10-hour surgical list, or an active family holiday—we calibrate your workload so you peak without burnout.",
     drills: [
-      "Competition taper & nervous-system priming",
-      "Match-speed conditioning & repeat-sprint stamina",
-      "Pre-event breath focus & composure routine",
+      "Smart workload waves & recovery tapers",
+      "Cardiovascular & repeat-effort stamina blocks",
+      "Pre-event breath composure routine",
     ],
-    image: "/images/satwik-chirag-court.jpg",
-    imageNote: "Championship readiness with India's premier international athletes.",
+    visualType: "diagram",
+    diagramVariant: "mobility",
+    diagramTitle: "Stage 08 • Sustainable Peak Output",
+    diagramSubtitle: "High-stamina readiness tailored to your arena—clinic, office, or court.",
+    diagramMetrics: ["Smart Peaking", "Zero Burnout", "Calm Focus"],
   },
   {
     num: "09",
     label: "Review",
     essence: "Pragati • Measurable Evolution",
-    title: "Biomechanical Re-Testing & Blueprint Upgrade",
+    title: "Biomechanical Re-Assessment & Next-Phase Calibration",
     whatHappens:
-      "Every 4 to 6 weeks, we re-screen your movement, review video progress, measure pain reduction or speed gains, and evolve your next block.",
+      "Every 4 to 6 weeks, we re-screen your posture, joint range, pain scores, stamina, and sleep quality—calibrating your next training phase with clear data.",
     drills: [
-      "Side-by-side movement video comparison",
-      "Mobility, strength & recovery benchmark audit",
-      "Next-phase prescription calibration",
+      "Side-by-side posture & movement re-check",
+      "Pain-score, mobility & stamina benchmark review",
+      "Next 6-week S&C + Sports Yoga blueprint upgrade",
     ],
-    image: "/images/sindhu-recovery-review.jpg",
-    imageNote: "Video-led review and next-block workload calibration.",
+    visualType: "diagram",
+    diagramVariant: "review",
+    diagramTitle: "Stage 09 • Re-Assessment & Calibration",
+    diagramSubtitle: "Tracking measurable gains in pain relief, posture, mobility & stamina.",
+    diagramMetrics: ["4–6 Week Audit", "Measurable Gains", "Blueprint Upgrade"],
   },
 ];
 
 export const COMPARISON_MODES = {
   commercial: {
     badge: "THE CONVENTIONAL APPROACH",
-    headline: "Why Ordinary Commercial Gyms Leave You Stiff, Exhausted, or Injured",
+    headline: "Why Ordinary Commercial Gyms Leave Everyday Bodies Stiff or Injured",
     summary:
-      "Crowded floors, loud noise, and generic heavy-lifting templates treat every body the same—loading tight joints until pain forces you to stop.",
+      "Crowded floors, loud music, and one-size-fits-all lifting plans load tight joints and stressed nervous systems until pain forces you to quit.",
     points: [
       {
-        title: "Zero Root-Cause Biomechanical Screening",
-        detail: "Clients jump straight into heavy barbells or treadmills with locked hips and compromised spinal posture.",
+        title: "Zero Root-Cause Posture or Spine Screening",
+        detail: "Beginners, doctors, and busy parents are put straight onto heavy machines with locked hips and tight backs.",
       },
       {
-        title: "Chasing Exhaustion Instead of Adaptation",
-        detail: "High-stress executives and growing youth are pushed into cortisol spikes that worsen sleep and fatigue.",
+        title: "Exhaustion Mistaken for Fitness",
+        detail: "High-stress officers and working adults are pushed into cortisol spikes that worsen fatigue and sleep.",
       },
       {
-        title: "Mobility & Breath Treated as an Afterthought",
-        detail: "Static 2-minute stretches at the end cannot undo 45 minutes of rigid, breath-held lifting.",
+        title: "Breath & Joint Mobility Ignored",
+        detail: "Rushed workouts ignore spinal decompression and diaphragmatic breathing—the exact tools that erase pain.",
       },
       {
-        title: "Noisy, Public, Distracted Environment",
-        detail: "Zero privacy for public leaders, doctors, or athletes who need focused 1-on-1 biomechanical attention.",
+        title: "Intimidating, Crowded & Public",
+        detail: "Little privacy or calm guidance for people who simply want safe, dignified, personal coaching.",
       },
     ],
   },
   sanctuary: {
     badge: "THE DHWAJAM SANCTUARY",
-    headline: "Olympic Sports Science & Authentic Sports Yoga—Healing & Strengthening Simultaneously",
+    headline: "Olympic Sports Science & M.Sc. Sports Yoga—Healing & Strengthening Together",
     summary:
-      "Set beside the greenery of Botanical Garden, Gachibowli, Dhwajam unites Coach Lomada Raju's M.Sc. Yoga (University Rank 1) with NIS Patiala & SAI conditioning.",
+      "Set beside the calm greenery of Botanical Garden, Gachibowli, Dhwajam makes world-class biomechanics gentle, private, and accessible to every walk of life.",
     points: [
       {
-        title: "Every Session Starts With Alignment & Breath",
-        detail: "We unlock joint space and calm the nervous system first, so strength builds resilience—never strain.",
+        title: "Every Body Begins With Alignment & Breath",
+        detail: "We unlock stiff joints and calm the nervous system first, so strength builds lifelong resilience—never strain.",
       },
       {
-        title: "NIS Patiala + M.Sc. Sports Yoga Synergy",
-        detail: "Rare integration of Olympic athletic periodization with therapeutic yogic spinal decompression.",
+        title: "M.Sc. Yoga (Rank 1) + NIS Patiala Synergy",
+        detail: "Rare integration of therapeutic yogic spinal decompression with proven strength & conditioning science.",
       },
       {
-        title: "Measurable 9-Stage Progression",
-        detail: "Every client—from Para medallists to IAS officers and kids—follows a tracked, individualized blueprint.",
+        title: "Designed for Real Lives, Not Just Pro Athletes",
+        detail: "Doctors, IAS/IPS officers, parents, kids, and competitors each follow a calm, individualized 9-step blueprint.",
       },
       {
-        title: "Calm, Confidential Botanical Sanctuary",
-        detail: "Private 1-on-1 slots in Hyderabad or live 1-on-1 online coaching—completely free of gym chaos.",
+        title: "Private Botanical Sanctuary & Live Online",
+        detail: "Confidential 1-on-1 appointment slots in Hyderabad or live online coaching—zero gym intimidation.",
       },
     ],
   },
@@ -404,116 +402,109 @@ export const FIRST_60_TIMELINE = [
     title: "Lifestyle & Injury Audit",
     subtitle: "Listening to Your Story & Daily Load",
     description:
-      "We sit down 1-on-1 to understand your sport or workday demands, sleep quality, old injuries, surgeries, and exact pain triggers—zero rushed intake forms.",
-    deliverable: "Complete physiological & lifestyle load profile",
+      "An unhurried 1-on-1 conversation covering your work hours, family routine or sport, sleep, past injuries, and exact pain triggers.",
+    deliverable: "Complete lifestyle & physiological load profile",
   },
   {
     id: "screen",
     window: "20–45 MIN",
     title: "Spine, Breath & Joint Screen",
-    subtitle: "Hands-On Biomechanical Assessment",
+    subtitle: "Gentle Biomechanical Assessment",
     description:
-      "A gentle, systematic movement screen assessing ankle mobility, hip rotation, spinal posture, scapular control, and diaphragmatic breathing under Coach Raju's eye.",
-    deliverable: "Root-cause map of stiffness, asymmetry & power leaks",
+      "A calm, hands-on check of your neck, spine, hips, knees, balance, and breathing mechanics—completely adapted to your comfort level.",
+    deliverable: "Clear root-cause map of stiffness & pain",
   },
   {
     id: "blueprint",
     window: "45–60 MIN",
     title: "Custom Training Blueprint",
-    subtitle: "Your Personal 9-Stage Sanctuary Roadmap",
+    subtitle: "Your Personal Sanctuary Roadmap",
     description:
-      "You walk out with crystal clarity: your exact Strength-to-Yoga-to-Breath ratio, weekly cadence, immediate relief drills, and next 6-week milestone.",
-    deliverable: "Tailored S&C + Sports Yoga prescription",
+      "You leave with an actionable plan: your Strength-to-Yoga-to-Breath balance, immediate relief drills, and realistic weekly schedule.",
+    deliverable: "Tailored 6-week S&C + Sports Yoga prescription",
   },
 ];
 
-export const GALLERY_FILTERS = [
-  "All Moments",
-  "Strength & Biomechanics",
-  "Sports Yoga & Mobility",
-  "Elite Camps",
+export const SUCCESS_STORIES = [
+  {
+    id: "surgeon",
+    role: "Senior Surgeon • Hyderabad",
+    track: "Spine, Neck & Desk-Pain Relief",
+    headline: "Erased 4 Years of Lower-Back & Cervical Stiffness",
+    story:
+      "Long hours hunched over the operating table left me with relentless neck and lower-back stiffness every evening. Through 3x/week Sports Yoga decompression and deep core stability with Coach Raju, 4 years of chronic pain vanished—and my stamina through back-to-back surgeries transformed.",
+    metrics: ["3x / Week Sanctuary", "Pain-Free Shifts", "Sports Yoga + Core"],
+  },
+  {
+    id: "ips",
+    role: "Senior Civil Servant (IPS) • Telangana",
+    track: "Confidential Executive Stamina & Stress Reset",
+    headline: "Rebuilt Stamina, Deep Sleep & Stress Resilience",
+    story:
+      "My schedule leaves zero margin for injury or public gym crowds. Confidential 6:00 AM sessions beside Botanical Garden combined pranayama, mobility, and structured conditioning—restoring my cardiovascular stamina, sleep depth, and calm composure under pressure.",
+    metrics: ["Confidential 1-on-1", "Deeper Sleep", "Cardio & Breath Reset"],
+  },
+  {
+    id: "mother",
+    role: "Working Mother & Parent • Gachibowli",
+    track: "Healthy Weight, Mobility & Active Aging",
+    headline: "From Chronic Knee Pain & Gym Anxiety to Pain-Free Strength",
+    story:
+      "I avoided gyms for years out of fear of worsening my knee pain. Dhwajam felt completely different from day one—calm, patient, and scientific. In 12 weeks, my knee discomfort disappeared, stairs became effortless, and I genuinely look forward to every session.",
+    metrics: ["12-Week Transformation", "Zero Knee Pain", "Beginner-Friendly"],
+  },
+  {
+    id: "shuttler",
+    role: "Competitive National Shuttler • Hyderabad",
+    track: "Olympic & Competitive Athlete Peaking",
+    headline: "Faster Court Recovery & Shoulder Durability Across BWF Tours",
+    story:
+      "Back-to-back national and BWF tournaments used to leave my hitting shoulder overloaded by the quarterfinals. Coach Raju's eccentric shoulder pre-hab, hip mobility, and structured taper kept me explosive and injury-free across the entire season.",
+    metrics: ["BWF & National Tours", "Shoulder Pre-Hab", "Faster Recovery"],
+  },
 ];
 
-export const SANCTUARY_GALLERY = [
+export const ATHLETIC_SHOWCASE_ITEMS = [
   {
-    id: "sg-1",
-    category: "Strength & Biomechanics",
+    id: "ath-1",
     title: "Stall-Bar Core Architecture",
-    meta: "P.V. Sindhu • Spinal Stability Block",
+    meta: "P.V. Sindhu • Olympic Conditioning",
     image: "/images/sindhu-stall-bar-core.jpg",
-    aspect: "aspect-[4/5]",
     objectPosition: "object-center",
   },
   {
-    id: "sg-2",
-    category: "Sports Yoga & Mobility",
-    title: "Open-Air Field Hip Mobility",
-    meta: "M.Sc. Sports Yoga • Dynamic Decompression",
-    image: "/images/sindhu-field-mobility.jpg",
-    aspect: "aspect-[4/3]",
-    objectPosition: "object-center",
-  },
-  {
-    id: "sg-3",
-    category: "Elite Camps",
+    id: "ath-2",
     title: "Paris 2024 Paralympic Silver Reunion",
     meta: "Thulasimathi Murugesan • Gopichand Academy",
     image: "/images/thulasimathi-medal-reunion.jpg",
-    aspect: "aspect-[4/4]",
     objectPosition: "object-top",
   },
   {
-    id: "sg-4",
-    category: "Strength & Biomechanics",
-    title: "Unilateral Lower-Body Conditioning",
-    meta: "Knee Durability & Force Absorption",
-    image: "/images/sindhu-gym-lunges.jpg",
-    aspect: "aspect-[4/3]",
-    objectPosition: "object-center",
-  },
-  {
-    id: "sg-5",
-    category: "Elite Camps",
-    title: "National Academy Track Conditioning",
-    meta: "Speed & Deceleration Architecture",
-    image: "/images/academy-track-conditioning.jpg",
-    aspect: "aspect-[4/3]",
-    objectPosition: "object-center",
-  },
-  {
-    id: "sg-6",
-    category: "Sports Yoga & Mobility",
-    title: "Post-Session Recovery & Lengthening",
-    meta: "Guided Tissue Restoration",
-    image: "/images/court-recovery-stretch.jpg",
-    aspect: "aspect-[4/5]",
-    objectPosition: "object-center",
-  },
-  {
-    id: "sg-7",
-    category: "Elite Camps",
+    id: "ath-3",
     title: "Men's Doubles Championship Prep",
     meta: "Satwiksairaj Rankireddy & Chirag Shetty",
     image: "/images/satwik-chirag-court.jpg",
-    aspect: "aspect-[4/3]",
     objectPosition: "object-top",
   },
   {
-    id: "sg-8",
-    category: "Strength & Biomechanics",
+    id: "ath-4",
     title: "Para-World Champion Rehab & Strength",
     meta: "Manasi Joshi • Precision Load Progression",
     image: "/images/manasi-gym-strength.jpg",
-    aspect: "aspect-[4/4]",
     objectPosition: "object-top",
   },
   {
-    id: "sg-9",
-    category: "Elite Camps",
+    id: "ath-5",
+    title: "National Academy Track Conditioning",
+    meta: "Speed & Deceleration Architecture",
+    image: "/images/academy-track-conditioning.jpg",
+    objectPosition: "object-center",
+  },
+  {
+    id: "ath-6",
     title: "Raj Bhavan State Felicitation",
     meta: "Honoured by Hon'ble Governor of Telangana",
     image: "/images/governor-raj-bhavan.jpg",
-    aspect: "aspect-[4/3]",
     objectPosition: "object-top",
   },
 ];

@@ -1,11 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Leaf, MessageCircle, ShieldCheck, X } from "lucide-react";
-import {
-  DIAGNOSTIC_FOCUSES,
-  DIAGNOSTIC_PROFILES,
-  SANCTUARY_BRAND,
-} from "../data/sanctuaryData";
+import { SANCTUARY_BRAND, SIX_INCLUSIVE_TRACKS } from "../data/sanctuaryData";
 
 const MODES = [
   "In-Person (Botanical Garden, Hyderabad)",
@@ -13,15 +9,15 @@ const MODES = [
 ];
 
 export default function BookingDrawer({ onClose, preset }) {
-  const [profile, setProfile] = useState(
-    preset?.profile || DIAGNOSTIC_PROFILES[0].label
-  );
-  const [focus, setFocus] = useState(
-    preset?.focus || DIAGNOSTIC_FOCUSES[0].label
+  const [selectedTrack, setSelectedTrack] = useState(
+    preset?.track || SIX_INCLUSIVE_TRACKS[0].title
   );
   const [mode, setMode] = useState(MODES[0]);
   const [visitorName, setVisitorName] = useState("");
-  const [notes, setNotes] = useState(preset?.prescriptionSummary || "");
+  const [notes, setNotes] = useState(
+    preset?.prescriptionSummary ||
+      (preset?.profile ? `Profile: ${preset.profile}` : "")
+  );
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -42,13 +38,12 @@ export default function BookingDrawer({ onClose, preset }) {
 
     const messageLines = [
       "Namaste Coach Lomada Raju,",
-      "I would like to reserve a private 1-on-1 consultation at Dhwajam Botanical Sanctuary.",
+      "I would like to schedule a private 60-minute movement, spine & breath assessment at Dhwajam Sanctuary.",
       "",
       `• Name: ${visitorName.trim()}`,
-      `• Profile: ${profile}`,
-      `• Primary Focus: ${focus}`,
+      `• Selected Track: ${selectedTrack}`,
       `• Preferred Mode: ${mode}`,
-      notes.trim() ? `• Prescription / Notes: ${notes.trim()}` : null,
+      notes.trim() ? `• Goals / Injury Notes: ${notes.trim()}` : null,
     ].filter(Boolean);
 
     const url = `https://wa.me/${SANCTUARY_BRAND.whatsappNumber}?text=${encodeURIComponent(
@@ -62,7 +57,7 @@ export default function BookingDrawer({ onClose, preset }) {
       className="fixed inset-0 z-50 flex justify-end"
       role="dialog"
       aria-modal="true"
-      aria-label="Reserve Private Session at Dhwajam"
+      aria-label="Schedule Your 1-on-1 Assessment at Dhwajam"
     >
       {/* Frosted Emerald Backdrop */}
       <motion.div
@@ -94,10 +89,10 @@ export default function BookingDrawer({ onClose, preset }) {
             </div>
             <div>
               <span className="font-telemetry text-[10px] font-bold uppercase tracking-[0.18em] text-[#C59B27]">
-                PRIVATE SANCTUARY CONSULTATION
+                PRIVATE 60-MINUTE ASSESSMENT
               </span>
               <h3 className="font-editorial text-2xl font-semibold text-white leading-tight">
-                Reserve Your 1-on-1 Session
+                Start Your Dhwajam Journey
               </h3>
             </div>
           </div>
@@ -113,30 +108,38 @@ export default function BookingDrawer({ onClose, preset }) {
         </div>
 
         {/* Scrollable Drawer Form */}
-        <form
-          onSubmit={handleSubmit}
-          className="flex-1 overflow-y-auto px-6 py-6 space-y-5"
-        >
-          {/* Profile */}
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-6 space-y-5">
+          {/* Select Track */}
           <div>
             <label className="block font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50] mb-2">
-              1. YOUR PROFILE
+              1. CHOOSE YOUR TRACK
             </label>
             <div className="space-y-1.5">
-              {DIAGNOSTIC_PROFILES.map((item) => {
-                const active = profile === item.label;
+              {SIX_INCLUSIVE_TRACKS.map((track) => {
+                const active = selectedTrack === track.title;
                 return (
                   <button
-                    key={item.id}
+                    key={track.id}
                     type="button"
-                    onClick={() => setProfile(item.label)}
-                    className={`w-full text-left rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer ${
+                    onClick={() => setSelectedTrack(track.title)}
+                    className={`w-full text-left rounded-xl px-3.5 py-2.5 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                       active
-                        ? "bg-[#0D3B2E] text-[#F4F7F5] border-[#0D3B2E]"
+                        ? "bg-[#0D3B2E] text-[#F4F7F5] border-[#C59B27]"
                         : "bg-white text-[#0D3B2E] border-[#0D3B2E]/12 hover:border-[#1B6B50]"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    <div>
+                      <span className="block text-xs sm:text-sm font-semibold leading-snug">
+                        {track.title}
+                      </span>
+                      <span
+                        className={`block text-[10px] mt-0.5 ${
+                          active ? "text-[#C59B27]" : "text-[#0D3B2E]/55"
+                        }`}
+                      >
+                        {track.audience}
+                      </span>
+                    </div>
                     {active && <CheckCircle2 className="w-4 h-4 text-[#C59B27] shrink-0" />}
                   </button>
                 );
@@ -144,43 +147,10 @@ export default function BookingDrawer({ onClose, preset }) {
             </div>
           </div>
 
-          {/* Primary Focus */}
+          {/* Preferred Format */}
           <div>
             <label className="block font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50] mb-2">
-              2. PRIMARY FOCUS
-            </label>
-            <div className="grid grid-cols-1 gap-1.5">
-              {DIAGNOSTIC_FOCUSES.map((item) => {
-                const active = focus === item.label;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setFocus(item.label)}
-                    className={`w-full text-left rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer ${
-                      active
-                        ? "bg-[#1B6B50] text-[#F4F7F5] border-[#1B6B50]"
-                        : "bg-white text-[#0D3B2E] border-[#0D3B2E]/12 hover:border-[#1B6B50]"
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    <span
-                      className={`font-telemetry text-[10px] ${
-                        active ? "text-[#C59B27]" : "text-[#0D3B2E]/45"
-                      }`}
-                    >
-                      {item.code}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* In-Person vs Online */}
-          <div>
-            <label className="block font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50] mb-2">
-              3. PREFERRED FORMAT
+              2. PREFERRED FORMAT
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {MODES.map((m) => {
@@ -209,7 +179,7 @@ export default function BookingDrawer({ onClose, preset }) {
               htmlFor="sanctuary-visitor-name"
               className="block font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50] mb-1.5"
             >
-              4. YOUR NAME *
+              3. YOUR NAME *
             </label>
             <input
               id="sanctuary-visitor-name"
@@ -219,25 +189,25 @@ export default function BookingDrawer({ onClose, preset }) {
                 setVisitorName(e.target.value);
                 if (error) setError("");
               }}
-              placeholder="e.g., Dr. Kavitha Rao / Rohan Verma"
+              placeholder="e.g., Dr. Kavitha Rao / Arjun Reddy"
               className="w-full rounded-xl bg-white border border-[#0D3B2E]/15 focus:border-[#1B6B50] focus:outline-none px-4 py-3 text-sm text-[#0D3B2E]"
             />
           </div>
 
-          {/* Prescription / Notes */}
+          {/* Notes */}
           <div>
             <label
               htmlFor="sanctuary-notes"
               className="block font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50] mb-1.5"
             >
-              5. PRESCRIPTION / INJURY NOTES
+              4. GOALS, PAIN AREAS OR PREFERRED TIME
             </label>
             <textarea
               id="sanctuary-notes"
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Share any pain areas, tournament dates, or preferred time slots..."
+              placeholder="Share any back/knee/neck pain, schedule preference, or goals..."
               className="w-full rounded-xl bg-white border border-[#0D3B2E]/15 focus:border-[#1B6B50] focus:outline-none px-4 py-3 text-sm text-[#0D3B2E] resize-none"
             />
           </div>
@@ -248,12 +218,12 @@ export default function BookingDrawer({ onClose, preset }) {
             </p>
           )}
 
-          {/* Privacy & Submit Footer */}
+          {/* Privacy & Submit */}
           <div className="pt-3 border-t border-[#0D3B2E]/10 space-y-3">
             <div className="flex items-center gap-2 text-xs text-[#0D3B2E]/70">
               <ShieldCheck className="w-4 h-4 text-[#1B6B50] shrink-0" />
               <span>
-                Strictly confidential. Sends directly via WhatsApp to{" "}
+                100% confidential. Opens WhatsApp directly to{" "}
                 <strong className="text-[#0D3B2E]">{SANCTUARY_BRAND.whatsappDisplay}</strong>.
               </span>
             </div>
@@ -263,7 +233,7 @@ export default function BookingDrawer({ onClose, preset }) {
               className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0D3B2E] hover:bg-[#1B6B50] text-[#F4F7F5] px-6 py-4 text-sm font-semibold transition-all shadow-lg cursor-pointer"
             >
               <MessageCircle className="w-4 h-4 text-[#C59B27]" />
-              <span>Send Consultation on WhatsApp</span>
+              <span>Send Assessment Request on WhatsApp</span>
               <ArrowUpRight className="w-4 h-4 text-[#C59B27]" />
             </button>
 

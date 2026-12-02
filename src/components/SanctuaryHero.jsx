@@ -1,231 +1,190 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowDown, ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { HERO_WINDOW_SLIDES } from "../data/sanctuaryData";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { HERO_AUDIENCES } from "../data/sanctuaryData";
+import BotanicalVisualCard from "./BotanicalVisualCard";
 
 export default function SanctuaryHero({ onOpenDrawer }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_WINDOW_SLIDES.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  const current = HERO_WINDOW_SLIDES[activeIndex];
+  const [selectedId, setSelectedId] = useState(HERO_AUDIENCES[0].id);
+  const current = HERO_AUDIENCES.find((a) => a.id === selectedId) || HERO_AUDIENCES[0];
 
   return (
     <section
       id="sanctuary"
-      className="relative min-h-screen bg-[#0D3B2E] text-[#F4F7F5] overflow-hidden pt-28 sm:pt-32 pb-24 flex flex-col justify-center"
+      className="relative min-h-screen bg-[#0D3B2E] text-[#F4F7F5] overflow-hidden pt-28 sm:pt-32 pb-16 sm:pb-24 flex flex-col justify-center"
     >
-      {/* Subtle Concentric Breath-and-Movement SVG Mandala Ring */}
+      {/* Subtle Concentric Breath Mandala Backdrop */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
       >
         <svg
           viewBox="0 0 900 900"
-          className="w-[780px] h-[780px] sm:w-[1050px] sm:h-[1050px] -mt-28 animate-sanctuary-breath"
+          className="w-[820px] h-[820px] sm:w-[1120px] sm:h-[1120px] animate-sanctuary-breath"
           fill="none"
         >
-          <circle cx="450" cy="450" r="140" stroke="#C59B27" strokeWidth="0.8" strokeDasharray="3 7" />
-          <circle cx="450" cy="450" r="220" stroke="#E6EFEA" strokeWidth="0.6" strokeOpacity="0.45" />
-          <circle cx="450" cy="450" r="305" stroke="#C59B27" strokeWidth="0.7" strokeOpacity="0.55" strokeDasharray="1 9" />
-          <circle cx="450" cy="450" r="390" stroke="#E6EFEA" strokeWidth="0.5" strokeOpacity="0.3" />
-          <circle cx="450" cy="450" r="440" stroke="#1B6B50" strokeWidth="1" strokeOpacity="0.6" />
-          {/* 12 Subtle Radial Breath Spokes */}
-          {Array.from({ length: 12 }).map((_, i) => {
-            const angle = (i * 30 * Math.PI) / 180;
-            const x1 = 450 + Math.cos(angle) * 140;
-            const y1 = 450 + Math.sin(angle) * 140;
-            const x2 = 450 + Math.cos(angle) * 390;
-            const y2 = 450 + Math.sin(angle) * 390;
-            return (
-              <line
-                key={i}
-                x1={x1}
-                y1={y1}
-                x2={x2}
-                y2={y2}
-                stroke="#C59B27"
-                strokeWidth="0.5"
-                strokeOpacity="0.32"
-              />
-            );
-          })}
+          <circle cx="450" cy="450" r="150" stroke="#C59B27" strokeWidth="0.7" strokeDasharray="3 7" />
+          <circle cx="450" cy="450" r="245" stroke="#E6EFEA" strokeWidth="0.5" strokeOpacity="0.35" />
+          <circle cx="450" cy="450" r="340" stroke="#C59B27" strokeWidth="0.7" strokeOpacity="0.45" strokeDasharray="1 10" />
+          <circle cx="450" cy="450" r="425" stroke="#1B6B50" strokeWidth="1" strokeOpacity="0.55" />
         </svg>
-
-        <svg
-          viewBox="0 0 700 700"
-          className="absolute w-[620px] h-[620px] sm:w-[820px] sm:h-[820px] -mt-28 animate-sanctuary-breath-reverse"
-          fill="none"
-        >
-          <circle cx="350" cy="350" r="260" stroke="#C59B27" strokeWidth="0.6" strokeDasharray="8 12" />
-          <circle cx="350" cy="350" r="185" stroke="#1B6B50" strokeWidth="0.8" />
-        </svg>
-
-        {/* Soft Emerald Ambient Glow */}
-        <div className="absolute top-1/4 w-[34rem] h-[34rem] rounded-full bg-[#1B6B50]/25 blur-3xl" />
+        <div className="absolute top-1/3 w-[36rem] h-[36rem] rounded-full bg-[#1B6B50]/25 blur-3xl" />
       </div>
 
-      {/* Centered Editorial Hero Content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {/* Centered Inclusive Headline */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
+          transition={{ duration: 0.65 }}
           className="text-center max-w-4xl mx-auto"
         >
-          {/* Telemetry Eyebrow */}
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#144D3D]/80 border border-[#C59B27]/35 px-4 py-1.5 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 rounded-full bg-[#144D3D]/85 border border-[#C59B27]/35 px-4 py-1.5 backdrop-blur-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-[#C59B27]" />
             <span className="font-telemetry text-[10px] sm:text-xs tracking-[0.18em] text-[#E6EFEA] uppercase">
-              BOTANICAL GARDEN, GACHIBOWLI • IN-PERSON &amp; LIVE ONLINE
+              BOTANICAL GARDEN, GACHIBOWLI • HYDERABAD &amp; LIVE ONLINE
             </span>
           </div>
 
-          {/* Oversized Cormorant Garamond Headline */}
-          <h1 className="mt-6 font-editorial text-4xl sm:text-6xl lg:text-[4.65rem] font-medium tracking-tight text-[#F4F7F5] leading-[1.04]">
-            Where Olympic Science Meets{" "}
-            <span className="italic text-[#C59B27]">Stillness &amp; Longevity.</span>
+          <h1 className="mt-6 font-editorial text-4xl sm:text-6xl lg:text-[4.15rem] font-semibold tracking-tight text-[#F4F7F5] leading-[1.06]">
+            Stronger Bodies. Pain-Free Spines. Calmer Minds—
+            <span className="italic text-[#C59B27]">Built for Every Walk of Life.</span>
           </h1>
 
-          {/* Subheadline */}
-          <p className="mt-5 text-sm sm:text-lg text-[#E6EFEA]/85 leading-relaxed max-w-2xl mx-auto font-normal">
-            Founded by International S&amp;C Coach{" "}
-            <strong className="font-semibold text-white">Lomada Raju</strong>—a private 1-on-1
-            performance and recovery sanctuary uniting NIS strength biomechanics with authentic
-            Sports Yoga.
+          <p className="mt-5 text-sm sm:text-lg text-[#E6EFEA]/85 leading-relaxed max-w-3xl mx-auto">
+            Whether you are a busy doctor, public administrator, parent, growing student, or
+            competitive athlete—Coach <strong className="text-white font-semibold">Lomada Raju</strong>{" "}
+            blends 15+ years of Olympic S&amp;C science with M.Sc. Sports Yoga to rebuild how you
+            move, breathe, and live.
           </p>
-
-          {/* Dual Action CTAs */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <a
-              href="#diagnostic-lab"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#C59B27] hover:bg-[#d4aa34] text-[#0D3B2E] px-7 py-3.5 text-sm font-bold transition-all shadow-lg"
-            >
-              <span>Build Your Training Prescription</span>
-              <ArrowDown className="w-4 h-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onOpenDrawer()}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#144D3D] hover:bg-[#1B6B50] text-[#F4F7F5] border border-[#C59B27]/35 px-7 py-3.5 text-sm font-semibold transition-all cursor-pointer"
-            >
-              <span>Reserve 1-on-1 Assessment</span>
-              <ArrowRight className="w-4 h-4 text-[#C59B27]" />
-            </button>
-          </div>
         </motion.div>
 
-        {/* Wide Panoramic Sanctuary Window (3-Second Crossfade, Uncropped) */}
+        {/* Interactive 4-Pill Audience Switcher + Live Preview Card Beside It */}
         <motion.div
-          initial={{ opacity: 0, y: 26 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.18, ease: "easeOut" }}
-          className="mt-11 sm:mt-14"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          transition={{ duration: 0.75, delay: 0.14 }}
+          className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch"
         >
-          <div className="rounded-3xl border border-[#C59B27]/30 overflow-hidden bg-[#144D3D] shadow-2xl">
-            {/* Panoramic Uncropped Stage with Blurred Ambient Backdrop */}
-            <div className="relative h-[280px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden bg-[#144D3D]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, scale: 1.02 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6, ease: "easeInOut" }}
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  {/* Blurred Ambient Backdrop */}
-                  <img
-                    src={current.image}
-                    alt=""
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35"
-                  />
-                  <div className="absolute inset-0 bg-[#0D3B2E]/45" />
-                  {/* Uncropped Foreground Subject */}
-                  <img
-                    src={current.image}
-                    alt={current.title}
-                    className="relative z-10 max-h-full max-w-full object-contain p-2 sm:p-4"
-                  />
-                </motion.div>
-              </AnimatePresence>
+          {/* Left 5 Cols: 4 Interactive Audience Pills */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+            <div className="space-y-2.5">
+              <span className="block font-telemetry text-[10px] font-bold tracking-[0.18em] uppercase text-[#C59B27] px-1">
+                CHOOSE WHO YOU ARE TO PREVIEW YOUR PATH
+              </span>
 
-              {/* Top-left Telemetry Pill */}
-              <div className="absolute top-4 left-4 z-20 rounded-full bg-[#0D3B2E]/85 backdrop-blur-md border border-[#C59B27]/30 px-3.5 py-1.5">
-                <span className="font-telemetry text-[10px] sm:text-[11px] tracking-[0.14em] text-[#C59B27] uppercase">
-                  {current.telemetry}
-                </span>
-              </div>
-
-              {/* Top-right Controls */}
-              <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  aria-label={paused ? "Resume preview" : "Pause preview"}
-                  className="p-2 rounded-full bg-[#0D3B2E]/80 hover:bg-[#1B6B50] text-[#F4F7F5] border border-white/15 transition-colors cursor-pointer"
-                >
-                  {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveIndex(
-                      (prev) => (prev - 1 + HERO_WINDOW_SLIDES.length) % HERO_WINDOW_SLIDES.length
-                    )
-                  }
-                  aria-label="Previous slide"
-                  className="p-2 rounded-full bg-[#0D3B2E]/80 hover:bg-[#1B6B50] text-[#F4F7F5] border border-white/15 transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex((prev) => (prev + 1) % HERO_WINDOW_SLIDES.length)}
-                  aria-label="Next slide"
-                  className="p-2 rounded-full bg-[#0D3B2E]/80 hover:bg-[#1B6B50] text-[#F4F7F5] border border-white/15 transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Clean Caption Footer Bar */}
-            <div className="px-5 sm:px-7 py-4 bg-[#0D3B2E]/90 border-t border-[#C59B27]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 className="font-editorial text-xl sm:text-2xl font-semibold text-[#F4F7F5] leading-snug">
-                  {current.title}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#E6EFEA]/80 mt-0.5">{current.caption}</p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                {HERO_WINDOW_SLIDES.map((slide, idx) => (
+              {HERO_AUDIENCES.map((aud) => {
+                const active = aud.id === selectedId;
+                return (
                   <button
-                    key={slide.id}
+                    key={aud.id}
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    aria-label={`View ${slide.title}`}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === activeIndex
-                        ? "w-8 bg-[#C59B27]"
-                        : "w-2 bg-[#E6EFEA]/30 hover:bg-[#E6EFEA]/60"
+                    onClick={() => setSelectedId(aud.id)}
+                    className={`w-full text-left rounded-2xl px-4 sm:px-5 py-4 border transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 ${
+                      active
+                        ? "bg-[#F4F7F5] text-[#0D3B2E] border-[#C59B27] shadow-[0_14px_34px_-12px_rgba(197,155,39,0.45)] -translate-y-0.5"
+                        : "bg-[#144D3D]/80 text-[#F4F7F5] border-white/12 hover:border-[#C59B27]/60 hover:bg-[#144D3D]"
                     }`}
-                  />
-                ))}
-              </div>
+                  >
+                    <span className="text-sm sm:text-base font-semibold leading-snug">
+                      {aud.pill}
+                    </span>
+                    <span
+                      className={`w-2.5 h-2.5 rounded-full shrink-0 transition-colors ${
+                        active ? "bg-[#C59B27]" : "bg-white/25"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenDrawer({
+                    profile: current.profileLabel,
+                    focus: current.focusLabel,
+                    track: current.trackName,
+                  })
+                }
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#C59B27] hover:bg-[#d6ac35] text-[#0D3B2E] px-6 py-3.5 text-sm font-bold transition-all shadow-lg cursor-pointer"
+              >
+                <span>Reserve 1-on-1 Assessment</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="#who-we-help"
+                className="inline-flex items-center justify-center rounded-full bg-[#144D3D] hover:bg-[#1B6B50] text-[#F4F7F5] border border-[#C59B27]/35 px-5 py-3.5 text-sm font-semibold transition-colors"
+              >
+                Explore All 6 Tracks
+              </a>
+            </div>
+          </div>
+
+          {/* Right 7 Cols: Live Preview Card Updating Smoothly */}
+          <div className="lg:col-span-7">
+            <motion.div
+              key={current.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="h-full rounded-3xl bg-[#144D3D]/95 border border-[#C59B27]/35 p-5 sm:p-7 shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
+            >
+              {/* Preview Narrative */}
+              <div className="md:col-span-6 space-y-4">
+                <span className="font-telemetry text-[10px] font-bold tracking-[0.16em] uppercase text-[#C59B27]">
+                  {current.eyebrow}
+                </span>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-white leading-tight">
+                  {current.headline}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#E6EFEA]/85 leading-relaxed">
+                  {current.summary}
+                </p>
+
+                <ul className="space-y-2 pt-1">
+                  {current.outcomes.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2 text-xs sm:text-sm text-[#F4F7F5]"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-[#C59B27] shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Preview Visual: Custom Botanical Biomechanics Diagram (Everyday) OR Verified Photo (Athletes Tab Only) */}
+              <div className="md:col-span-6 h-full">
+                {current.visualType === "photo" ? (
+                  <div className="h-full min-h-[290px] sm:min-h-[320px] rounded-2xl bg-[#0D3B2E] border border-[#C59B27]/30 p-3 flex flex-col justify-between">
+                    <div className="relative flex-1 rounded-xl overflow-hidden bg-[#0D3B2E] flex items-center justify-center min-h-[220px]">
+                      <img
+                        src={current.image}
+                        alt={current.headline}
+                        className="max-h-[240px] w-full object-contain"
+                      />
+                    </div>
+                    <p className="mt-3 px-1 text-xs text-[#E6EFEA]/85 leading-snug">
+                      <span className="font-telemetry text-[10px] text-[#C59B27] mr-1.5">
+                        ATHLETE LAB //
+                      </span>
+                      {current.photoCaption}
+                    </p>
+                  </div>
+                ) : (
+                  <BotanicalVisualCard
+                    variant={current.diagramVariant}
+                    title={current.diagramTitle}
+                    subtitle={current.diagramSubtitle}
+                    metrics={current.diagramMetrics}
+                  />
+                )}
+              </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

@@ -2,10 +2,11 @@ import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import Navigation from "./components/Navigation";
 import SanctuaryHero from "./components/SanctuaryHero";
-import DiagnosticStudio from "./components/DiagnosticStudio";
-import KineticMethod from "./components/KineticMethod";
 import SanctuaryExperience from "./components/SanctuaryExperience";
-import SanctuaryGallery from "./components/SanctuaryGallery";
+import ProgramsGrid from "./components/ProgramsGrid";
+import KineticMethod from "./components/KineticMethod";
+import SuccessStories from "./components/SuccessStories";
+import LocationAndCta from "./components/LocationAndCta";
 import BookingDrawer from "./components/BookingDrawer";
 
 export default function App() {
@@ -25,10 +26,11 @@ export default function App() {
 
       <main>
         <SanctuaryHero onOpenDrawer={openBookingDrawer} />
-        <DiagnosticStudio onSendPrescription={openBookingDrawer} />
-        <KineticMethod />
         <SanctuaryExperience onOpenDrawer={openBookingDrawer} />
-        <SanctuaryGallery onOpenDrawer={openBookingDrawer} />
+        <ProgramsGrid onBookTrack={openBookingDrawer} />
+        <KineticMethod />
+        <SuccessStories />
+        <LocationAndCta onOpenDrawer={openBookingDrawer} />
       </main>
 
       <AnimatePresence>
