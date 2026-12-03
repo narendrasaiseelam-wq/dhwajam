@@ -1,68 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-alabaster: #F4F7F5;
-  --color-sage-mist: #E6EFEA;
-  --color-emerald-deep: #0D3B2E;
-  --color-canopy: #144D3D;
-  --color-living-emerald: #1B6B50;
-  --color-sanctuary-gold: #C59B27;
+  --color-obsidian: #121417;
+  --color-slate-surface: #1A1D23;
+  --color-travertine: #F6F3EC;
+  --color-sage-teal: #10B981;
+  --color-solar-amber: #F59E0B;
 
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #F4F7F5;
-    color: #0D3B2E;
+    background-color: #121417;
+    color: #F4F6F8;
     font-family: var(--font-sans);
   }
-}
 
-.font-editorial {
-  font-family: var(--font-serif);
-}
-
-.font-telemetry {
-  font-family: var(--font-mono);
-}
-
-@keyframes sanctuaryBreath {
-  0%,
-  100% {
-    transform: scale(1) rotate(0deg);
-    opacity: 0.22;
-  }
-  50% {
-    transform: scale(1.06) rotate(4deg);
-    opacity: 0.36;
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
   }
 }
 
-@keyframes sanctuaryBreathReverse {
-  0%,
-  100% {
-    transform: scale(1.04) rotate(0deg);
-    opacity: 0.16;
-  }
-  50% {
-    transform: scale(0.97) rotate(-5deg);
-    opacity: 0.28;
-  }
+.font-display {
+  font-family: var(--font-display);
 }
 
-.animate-sanctuary-breath {
-  animation: sanctuaryBreath 11s ease-in-out infinite;
+/* Subtle architectural grid for dark studio backdrop */
+.bg-kinetic-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
 }
 
-.animate-sanctuary-breath-reverse {
-  animation: sanctuaryBreathReverse 14s ease-in-out infinite;
-}
-
-/* Custom subtle scrollbars for horizontal stepper on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

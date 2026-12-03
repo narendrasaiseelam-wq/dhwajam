@@ -1,38 +1,36 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
-import { NINE_STAGE_FLOW } from "../data/sanctuaryData";
-import BotanicalVisualCard from "./BotanicalVisualCard";
+import { CheckCircle2, ChevronLeft, ChevronRight, Target, Wind } from "lucide-react";
+import { NINE_STEP_STAGES } from "../data/studioData";
 
 export default function KineticMethod() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = NINE_STAGE_FLOW[activeIndex] || NINE_STAGE_FLOW[0];
-  const progressPercent = (activeIndex / (NINE_STAGE_FLOW.length - 1)) * 100;
+  const current = NINE_STEP_STAGES[activeIndex] || NINE_STEP_STAGES[0];
 
   return (
     <section
-      id="nine-stage-flow"
-      className="py-20 sm:py-28 bg-[#E6EFEA] border-b border-[#0D3B2E]/10"
+      id="nine-step-system"
+      className="py-20 sm:py-24 bg-[#121417] border-b border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header + Controls */}
+        {/* Header + Prev/Next */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.55 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
           <div className="max-w-3xl">
-            <span className="font-telemetry text-[11px] font-bold tracking-[0.2em] uppercase text-[#1B6B50]">
-              THE 9-STEP METHOD • HORIZONTAL KINETIC RIBBON
+            <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#10B981]">
+              9-STEP KINETIC SYSTEM
             </span>
-            <h2 className="mt-2 font-editorial text-4xl sm:text-5xl font-semibold text-[#0D3B2E] leading-[1.08]">
-              How Dhwajam Rebuilds Your Body, Step by Step.
+            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+              The 9-Stage Dhwajam Execution Engine.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#0D3B2E]/75 leading-relaxed">
-              Every doctor, public leader, parent, student, and athlete moves through the same
-              calm, scientific 9-stage progression—calibrated to your starting point.
+            <p className="mt-3 text-sm sm:text-base text-white/70 leading-relaxed">
+              Click any stage from 01 Assess through 09 Review to inspect the exact objective,
+              in-session drills, and breathwork cues Coach Raju applies.
             </p>
           </div>
 
@@ -41,169 +39,119 @@ export default function KineticMethod() {
               type="button"
               onClick={() =>
                 setActiveIndex(
-                  (prev) => (prev - 1 + NINE_STAGE_FLOW.length) % NINE_STAGE_FLOW.length
+                  (prev) => (prev - 1 + NINE_STEP_STAGES.length) % NINE_STEP_STAGES.length
                 )
               }
-              aria-label="Previous stage"
-              className="p-3 rounded-full bg-white border border-[#0D3B2E]/15 text-[#0D3B2E] hover:bg-[#0D3B2E] hover:text-[#F4F7F5] transition-colors cursor-pointer"
+              aria-label="Previous step"
+              className="p-2.5 rounded-full bg-[#1A1D23] border border-white/10 text-white hover:border-[#10B981] hover:text-[#10B981] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="font-telemetry text-xs font-bold text-[#0D3B2E] px-2">
+            <span className="text-xs font-bold text-white/80 px-2 font-display">
               {current.num} / 09
             </span>
             <button
               type="button"
-              onClick={() => setActiveIndex((prev) => (prev + 1) % NINE_STAGE_FLOW.length)}
-              aria-label="Next stage"
-              className="p-3 rounded-full bg-white border border-[#0D3B2E]/15 text-[#0D3B2E] hover:bg-[#0D3B2E] hover:text-[#F4F7F5] transition-colors cursor-pointer"
+              onClick={() => setActiveIndex((prev) => (prev + 1) % NINE_STEP_STAGES.length)}
+              aria-label="Next step"
+              className="p-2.5 rounded-full bg-[#1A1D23] border border-white/10 text-white hover:border-[#10B981] hover:text-[#10B981] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </motion.div>
 
-        {/* Horizontal 9-Node Kinetic Ribbon */}
-        <div className="mt-10 overflow-x-auto no-scrollbar pb-2">
-          <div className="relative min-w-[760px] pt-3 pb-2 px-2">
-            {/* Base Track */}
-            <div className="absolute top-[26px] left-6 right-6 h-[3px] bg-[#0D3B2E]/12 rounded-full" />
-            {/* Animated Living Emerald Progress Track */}
-            <motion.div
-              className="absolute top-[26px] left-6 h-[3px] bg-[#1B6B50] rounded-full origin-left"
-              animate={{
-                width: `calc(${progressPercent}% - ${progressPercent === 100 ? 48 : 24}px)`,
-              }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              style={{ maxWidth: "calc(100% - 48px)" }}
-            />
-
-            <div className="relative grid grid-cols-9 gap-2">
-              {NINE_STAGE_FLOW.map((stage, idx) => {
-                const isActive = idx === activeIndex;
-                const isComplete = idx < activeIndex;
-                return (
-                  <button
-                    key={stage.num}
-                    type="button"
-                    onClick={() => setActiveIndex(idx)}
-                    className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
-                  >
-                    <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center font-telemetry text-[10px] font-bold transition-all border-2 ${
-                        isActive
-                          ? "bg-[#C59B27] text-[#0D3B2E] border-[#0D3B2E] scale-115 shadow-md"
-                          : isComplete
-                            ? "bg-[#1B6B50] text-[#F4F7F5] border-[#1B6B50]"
-                            : "bg-white text-[#0D3B2E]/70 border-[#0D3B2E]/20 group-hover:border-[#1B6B50]"
-                      }`}
-                    >
-                      {stage.num}
-                    </span>
-                    <span
-                      className={`mt-2.5 text-xs font-semibold transition-colors ${
-                        isActive
-                          ? "text-[#0D3B2E] font-bold"
-                          : "text-[#0D3B2E]/65 group-hover:text-[#0D3B2E]"
-                      }`}
-                    >
-                      {stage.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        {/* 9 Interactive Stage Pills */}
+        <div className="mt-9 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+          {NINE_STEP_STAGES.map((stage, idx) => {
+            const active = idx === activeIndex;
+            const passed = idx < activeIndex;
+            return (
+              <button
+                key={stage.num}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`rounded-xl p-3 text-left border transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#10B981] text-[#121417] border-[#10B981] shadow-[0_0_24px_rgba(16,185,129,0.3)]"
+                    : passed
+                      ? "bg-[#1A1D23] text-white border-[#10B981]/35 hover:border-[#10B981]"
+                      : "bg-[#1A1D23]/75 text-white/75 border-white/10 hover:border-white/30 hover:text-white"
+                }`}
+              >
+                <span
+                  className={`block text-[10px] font-bold tracking-widest ${
+                    active ? "text-[#121417]/80" : "text-[#F59E0B]"
+                  }`}
+                >
+                  {stage.num}
+                </span>
+                <span className="mt-0.5 block font-display text-xs sm:text-sm font-bold">
+                  {stage.label}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Asymmetric Session Spotlight Stage (Always Renders Cleanly — Zero Blank State) */}
-        <div className="mt-8 rounded-3xl bg-white border border-[#0D3B2E]/12 shadow-xl overflow-hidden">
-          <motion.div
-            key={current.num}
-            initial={{ opacity: 0.2, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 lg:grid-cols-12"
-          >
-            {/* Left Editorial Details (7 cols) */}
-            <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11 flex flex-col justify-center">
+        {/* Always-Rendered Stage Detail Card (Zero Blank State on Any Stage 01–09) */}
+        <div className="mt-7 rounded-3xl bg-[#1A1D23] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 7 Cols: Stage Objective & In-Session Drills */}
+            <div className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-[#0D3B2E] text-[#C59B27] font-telemetry text-xs font-bold px-3.5 py-1">
-                  STAGE {current.num}
+                <span className="rounded-full bg-[#F59E0B] text-[#121417] font-display text-xs font-bold px-3.5 py-1">
+                  STAGE {current.num} • {current.label.toUpperCase()}
                 </span>
-                <span className="font-editorial italic text-lg sm:text-xl text-[#1B6B50] font-medium">
-                  {current.essence}
+                <span className="text-xs font-bold tracking-[0.16em] uppercase text-[#10B981]">
+                  {current.category}
                 </span>
               </div>
 
-              <h3 className="mt-4 font-editorial text-3xl sm:text-4xl font-semibold text-[#0D3B2E] leading-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
                 {current.title}
               </h3>
 
-              <div className="mt-5 rounded-2xl bg-[#F4F7F5] border border-[#0D3B2E]/10 p-5">
-                <span className="font-telemetry text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B6B50]">
-                  WHAT HAPPENS INSIDE THIS STAGE
-                </span>
-                <p className="mt-2 text-sm sm:text-base text-[#0D3B2E]/80 leading-relaxed">
-                  {current.whatHappens}
-                </p>
-              </div>
-
-              <div className="mt-6">
-                <div className="flex items-center gap-2 text-[#0D3B2E] mb-3">
-                  <Sparkles className="w-4 h-4 text-[#C59B27]" />
-                  <span className="font-telemetry text-[10px] font-bold uppercase tracking-[0.16em]">
-                    KEY DRILLS &amp; BREATHWORK
+              <div className="rounded-2xl bg-[#121417] border border-white/10 p-5">
+                <div className="flex items-center gap-2 text-[#F59E0B] mb-2">
+                  <Target className="w-4 h-4" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
+                    Stage Objective
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {current.drills.map((drill) => (
-                    <span
-                      key={drill}
-                      className="rounded-full bg-[#E6EFEA] border border-[#0D3B2E]/10 px-4 py-2 text-xs sm:text-sm font-medium text-[#0D3B2E]"
-                    >
-                      {drill}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                  {current.objective}
+                </p>
               </div>
             </div>
 
-            {/* Right Visual Stage (5 cols): Custom Botanical Biomechanics Diagram or General Mobility Photo */}
-            <div className="lg:col-span-5 bg-[#144D3D] p-5 sm:p-6 flex flex-col justify-center">
-              {current.visualType === "photo" ? (
-                <div className="flex flex-col justify-between h-full">
-                  <div className="relative h-[280px] sm:h-[320px] w-full rounded-2xl overflow-hidden bg-[#0D3B2E] border border-[#C59B27]/25 flex items-center justify-center">
-                    <img
-                      src={current.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-35"
-                    />
-                    <div className="absolute inset-0 bg-[#0D3B2E]/40" />
-                    <img
-                      src={current.image}
-                      alt={current.title}
-                      className="relative z-10 max-h-full max-w-full object-contain p-2"
-                    />
-                  </div>
-                  <p className="mt-4 text-xs sm:text-sm text-[#E6EFEA]/85 leading-relaxed">
-                    <span className="font-telemetry text-[11px] text-[#C59B27] mr-1.5">
-                      {current.num} //
-                    </span>
-                    {current.imageNote}
-                  </p>
+            {/* Right 5 Cols: In-Session Drills + Breathwork Cue */}
+            <div className="lg:col-span-5 space-y-4">
+              <div className="rounded-2xl bg-[#121417] border border-white/10 p-5">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-white/60 mb-3">
+                  In-Session Drills
+                </span>
+                <ul className="space-y-2.5">
+                  {current.drills.map((drill) => (
+                    <li key={drill} className="flex items-start gap-2.5 text-sm text-white/85">
+                      <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                      <span>{drill}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-2xl bg-[#10B981]/10 border border-[#10B981]/30 p-5">
+                <div className="flex items-center gap-2 text-[#10B981] mb-1.5">
+                  <Wind className="w-4 h-4" />
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
+                    Sports Yoga Breathwork Cue
+                  </span>
                 </div>
-              ) : (
-                <BotanicalVisualCard
-                  variant={current.diagramVariant}
-                  title={current.diagramTitle}
-                  subtitle={current.diagramSubtitle}
-                  metrics={current.diagramMetrics}
-                />
-              )}
+                <p className="text-sm text-white/90 leading-relaxed">{current.breathCue}</p>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,88 +1,82 @@
-import { useState, useEffect } from "react";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import { SANCTUARY_BRAND, TOP_NAV_LINKS } from "../data/sanctuaryData";
+import { useState } from "react";
+import { ArrowUpRight, LayoutDashboard, Menu, X } from "lucide-react";
+import { NAV_ITEMS, STUDIO_BRAND } from "../data/studioData";
 
-export default function Navigation({ onOpenDrawer }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navigation({
+  activeView,
+  onSwitchView,
+  onOpenDrawer,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const handleSectionClick = (href) => {
+    setMobileOpen(false);
+    if (activeView !== "public") {
+      onSwitchView("public");
+      setTimeout(() => {
+        const target = document.querySelector(href);
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+    }
+  };
+
+  const isPortal = activeView === "portal";
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-400 ${
-        scrolled
-          ? "bg-[#F4F7F5]/92 backdrop-blur-xl border-b border-[#0D3B2E]/10 shadow-sm"
-          : "bg-[#0D3B2E]/50 backdrop-blur-md border-b border-white/10"
-      }`}
-    >
+    <header className="sticky top-0 z-40 bg-[#121417]/90 backdrop-blur-xl border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
-        {/* Left: DHWAJAM Emblem + Botanical Garden, Hyderabad */}
-        <a href="#sanctuary" className="flex items-center gap-3 shrink-0 group">
-          <div
-            className={`w-10 h-10 rounded-full p-1 flex items-center justify-center transition-colors border ${
-              scrolled
-                ? "bg-white border-[#0D3B2E]/15"
-                : "bg-[#F4F7F5] border-[#C59B27]/50"
-            }`}
-          >
+        {/* Left: DHWAJAM Geometric Emblem + Tagline */}
+        <button
+          type="button"
+          onClick={() => {
+            onSwitchView("public");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="flex items-center gap-3 shrink-0 text-left group cursor-pointer"
+        >
+          <div className="w-10 h-10 rounded-xl bg-white border border-white/15 p-1 flex items-center justify-center shadow-xs group-hover:border-[#10B981] transition-colors">
             <img
-              src={SANCTUARY_BRAND.logo}
+              src={STUDIO_BRAND.logo}
               alt="Dhwajam Emblem"
               className="w-full h-full object-contain"
             />
           </div>
           <div className="leading-tight">
-            <span
-              className={`block font-editorial text-xl sm:text-2xl font-semibold tracking-[0.14em] transition-colors ${
-                scrolled ? "text-[#0D3B2E]" : "text-[#F4F7F5]"
-              }`}
-            >
-              {SANCTUARY_BRAND.name}
+            <span className="block font-display text-lg sm:text-xl font-bold tracking-[0.14em] text-white">
+              {STUDIO_BRAND.name}
             </span>
-            <span
-              className={`block font-telemetry text-[9px] sm:text-[10px] tracking-[0.16em] uppercase transition-colors ${
-                scrolled ? "text-[#1B6B50]" : "text-[#C59B27]"
-              }`}
-            >
-              {SANCTUARY_BRAND.locationTag}
+            <span className="block text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#10B981] uppercase">
+              {STUDIO_BRAND.tagline}
             </span>
           </div>
-        </a>
+        </button>
 
-        {/* Center Navigation Links */}
+        {/* Center Links */}
         <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
-          {TOP_NAV_LINKS.map((link) => (
+          {NAV_ITEMS.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-medium transition-colors whitespace-nowrap ${
-                scrolled
-                  ? "text-[#0D3B2E]/80 hover:text-[#1B6B50]"
-                  : "text-[#E6EFEA]/85 hover:text-[#C59B27]"
-              }`}
+              key={item.href}
+              href={item.href}
+              onClick={(e) => {
+                if (isPortal) {
+                  e.preventDefault();
+                  handleSectionClick(item.href);
+                }
+              }}
+              className="text-sm font-medium text-white/75 hover:text-[#10B981] transition-colors whitespace-nowrap"
             >
-              {link.label}
+              {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Right: Coach Portfolio Link + Start Your Journey CTA */}
-        <div className="flex items-center gap-3">
+        {/* Right Actions */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <a
-            href={SANCTUARY_BRAND.portfolioUrl}
+            href={STUDIO_BRAND.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`hidden xl:inline-flex items-center gap-1 text-xs font-semibold transition-colors whitespace-nowrap ${
-              scrolled
-                ? "text-[#0D3B2E]/70 hover:text-[#1B6B50]"
-                : "text-[#E6EFEA]/80 hover:text-[#C59B27]"
-            }`}
+            className="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-white/65 hover:text-[#F59E0B] transition-colors whitespace-nowrap"
           >
             <span>Coach Portfolio</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -90,69 +84,87 @@ export default function Navigation({ onOpenDrawer }) {
 
           <button
             type="button"
-            onClick={() => onOpenDrawer()}
-            className={`hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-sm ${
-              scrolled
-                ? "bg-[#0D3B2E] hover:bg-[#1B6B50] text-[#F4F7F5]"
-                : "bg-[#C59B27] hover:bg-[#d5aa32] text-[#0D3B2E]"
+            onClick={() => onSwitchView(isPortal ? "public" : "portal")}
+            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ${
+              isPortal
+                ? "bg-[#10B981] text-[#121417] border-[#10B981] shadow-[0_0_24px_rgba(16,185,129,0.35)]"
+                : "bg-[#1A1D23] text-white border-white/15 hover:border-[#10B981] hover:text-[#10B981]"
             }`}
           >
-            <span>Start Your Journey</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <LayoutDashboard className="w-3.5 h-3.5" />
+            <span>{isPortal ? "Exit Portal Demo" : "Member Portal Demo"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenDrawer()}
+            className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B] hover:bg-[#fbbf24] text-[#121417] px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span>Book Offline Checkup</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`lg:hidden p-2.5 rounded-xl border transition-colors cursor-pointer ${
-              scrolled
-                ? "bg-white border-[#0D3B2E]/15 text-[#0D3B2E]"
-                : "bg-[#144D3D] border-[#C59B27]/30 text-[#F4F7F5]"
-            }`}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="lg:hidden p-2.5 rounded-xl bg-[#1A1D23] border border-white/10 text-white hover:border-[#10B981] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#F4F7F5] border-b border-[#0D3B2E]/12 px-4 pt-3 pb-5 shadow-xl">
+        <div className="lg:hidden bg-[#1A1D23] border-b border-white/10 px-4 pt-3 pb-5 shadow-2xl space-y-3">
           <nav className="flex flex-col gap-1">
-            {TOP_NAV_LINKS.map((link) => (
+            {NAV_ITEMS.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#0D3B2E] hover:bg-[#E6EFEA] transition-colors"
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  if (isPortal) e.preventDefault();
+                  handleSectionClick(item.href);
+                }}
+                className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-white/85 hover:bg-white/5 hover:text-[#10B981] transition-colors"
               >
-                {link.label}
+                {item.label}
               </a>
             ))}
             <a
-              href={SANCTUARY_BRAND.portfolioUrl}
+              href={STUDIO_BRAND.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#1B6B50] hover:bg-[#E6EFEA] inline-flex items-center gap-1.5"
+              className="px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[#F59E0B] hover:bg-white/5 inline-flex items-center gap-1.5"
             >
               <span>Coach Portfolio</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenDrawer();
-            }}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#0D3B2E] hover:bg-[#1B6B50] text-[#F4F7F5] px-5 py-3 text-sm font-semibold transition-colors cursor-pointer"
-          >
-            <span>Start Your Journey</span>
-            <ArrowRight className="w-4 h-4 text-[#C59B27]" />
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onSwitchView(isPortal ? "public" : "portal");
+              }}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#121417] border border-[#10B981]/50 text-[#10B981] px-4 py-3 text-xs font-bold cursor-pointer"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              <span>{isPortal ? "Back to Public Sanctuary" : "Member Portal Demo"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDrawer();
+              }}
+              className="inline-flex items-center justify-center rounded-full bg-[#F59E0B] text-[#121417] px-4 py-3 text-xs font-bold cursor-pointer"
+            >
+              Book Offline Checkup
+            </button>
+          </div>
         </div>
       )}
     </header>
