@@ -41,7 +41,7 @@ export default function WhoWeHelp({ onSelectPlan }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="group rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 p-7 sm:p-8 flex flex-col justify-between"
+                className="group rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(31,78,61,0.12)] transition-all duration-500 p-7 sm:p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#EEF3EF] text-[#1F4E3D] flex items-center justify-center group-hover:bg-[#1F4E3D] group-hover:text-white transition-colors">

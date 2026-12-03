@@ -52,8 +52,31 @@ export default function Hero({ onOpenBooking, onOpenPortal }) {
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedGoalId) || HERO_GOALS[0];
 
   return (
-    <section id="top" className="bg-[#FAF8F5] py-14 sm:py-22">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+    <section id="top" className="relative overflow-hidden bg-[#FAF8F5] py-14 sm:py-22">
+      {/* Delicate Botanical Leaf-Vein & Concentric Ripple Watermark */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 500 500"
+        className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] text-[#1F4E3D] opacity-[0.06]"
+        fill="none"
+      >
+        <circle cx="250" cy="250" r="110" stroke="currentColor" strokeWidth="1.2" />
+        <circle cx="250" cy="250" r="165" stroke="currentColor" strokeWidth="1" strokeDasharray="5 9" />
+        <circle cx="250" cy="250" r="220" stroke="currentColor" strokeWidth="0.9" />
+        <path
+          d="M120 380 C 170 280, 260 190, 390 110"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M190 295 C 190 235, 225 200, 285 195 C 280 250, 245 290, 190 295 Z"
+          stroke="currentColor"
+          strokeWidth="1.4"
+        />
+      </svg>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Warm Everyday Language + Interactive "I Want To..." Selector */}
           <motion.div
@@ -82,7 +105,7 @@ export default function Hero({ onOpenBooking, onOpenPortal }) {
             </p>
 
             {/* Interactive "I Want To..." 4-Pill Selector */}
-            <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-5 space-y-4">
+            <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-5 space-y-4">
               <p className="text-xs font-bold uppercase tracking-wider text-[#C87D32]">
                 I want to...
               </p>
@@ -95,11 +118,10 @@ export default function Hero({ onOpenBooking, onOpenPortal }) {
                       key={goal.id}
                       type="button"
                       onClick={() => setSelectedGoalId(goal.id)}
-                      className={`relative rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${
-                        isActive
+                      className={`relative rounded-full px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border ${isActive
                           ? "text-white border-[#1F4E3D]"
                           : "bg-[#FAF8F5] text-[#1C2B25] border-[#1F4E3D]/12 hover:border-[#1F4E3D]/40 hover:bg-[#EEF3EF]"
-                      }`}
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -155,7 +177,7 @@ export default function Hero({ onOpenBooking, onOpenPortal }) {
             transition={{ duration: 0.65, delay: 0.1 }}
             className="lg:col-span-6"
           >
-            <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-4 sm:p-5">
+            <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-4 sm:p-5 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(31,78,61,0.12)] transition-all duration-500">
               <div className="relative h-[320px] sm:h-[400px] w-full rounded-2xl overflow-hidden bg-[#EEF3EF]">
                 <img
                   src="/images/sindhu-field-mobility.jpg"

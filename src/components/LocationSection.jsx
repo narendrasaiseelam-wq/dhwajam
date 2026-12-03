@@ -5,14 +5,37 @@ import { DHWAJAM_INFO } from "../data/dhwajamContent";
 export default function LocationSection({ onOpenBooking, onOpenPortal }) {
   return (
     <>
-      <section id="visit-us" className="py-20 sm:py-24 bg-[#FAF8F5]">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+      <section id="visit-us" className="relative overflow-hidden py-20 sm:py-24 bg-[#FAF8F5]">
+        {/* Delicate Botanical Ripple Watermark */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 420 420"
+          className="pointer-events-none absolute -bottom-24 -right-24 w-[380px] h-[380px] text-[#1F4E3D] opacity-[0.06]"
+          fill="none"
+        >
+          <circle cx="210" cy="210" r="95" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="210" cy="210" r="145" stroke="currentColor" strokeWidth="1" strokeDasharray="4 8" />
+          <circle cx="210" cy="210" r="195" stroke="currentColor" strokeWidth="0.9" />
+          <path
+            d="M80 340 C 130 250, 215 170, 330 95"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M150 265 C 150 210, 185 175, 240 170 C 235 220, 200 260, 150 265 Z"
+            stroke="currentColor"
+            strokeWidth="1.3"
+          />
+        </svg>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.5 }}
-            className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm overflow-hidden"
+            className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(31,78,61,0.12)] transition-all duration-500 overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left Column: Address, Timings, WhatsApp & Portfolio Link */}

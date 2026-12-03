@@ -213,7 +213,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
             className="space-y-8"
           >
             {/* Warm Greeting Banner */}
-            <div className="rounded-3xl bg-[#EEF3EF] border border-[#1F4E3D]/10 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="rounded-[2rem] bg-[#EEF3EF] border border-[#1F4E3D]/10 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C87D32] mb-2">
                   <Sun className="w-4 h-4" />
@@ -239,7 +239,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
             {/* Row 1: Coach Raju's Checkup Notes + Today's Simple Checklist */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* 1. Coach Raju's Checkup Notes */}
-              <div className="lg:col-span-5 rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7 flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-5 rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7 flex flex-col justify-between space-y-6">
                 <div>
                   <div className="flex items-center gap-2 text-[#1F4E3D] mb-2">
                     <ClipboardList className="w-5 h-5" />
@@ -276,7 +276,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
 
               {/* 2. Today's Simple Checklist & Diet Reminders */}
               <div className="lg:col-span-7 space-y-6">
-                <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+                <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <h2 className="text-xl font-bold text-[#1C2B25]">
                       Today&apos;s Simple Checklist
@@ -332,7 +332,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                 </div>
 
                 {/* Gentle Hydration & Meal Reminders */}
-                <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+                <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                   <div className="flex items-center gap-2 text-[#C87D32] mb-4">
                     <Coffee className="w-5 h-5" />
                     <h2 className="text-lg font-bold text-[#1C2B25]">
@@ -371,7 +371,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               {/* 3. Your 2-Week Progress & Quick Check-In + 4. Events */}
               <div className="lg:col-span-6 space-y-6">
-                <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+                <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                   <div className="flex items-center gap-2 text-[#1F4E3D] mb-4">
                     <Heart className="w-5 h-5" />
                     <h2 className="text-xl font-bold text-[#1C2B25]">
@@ -450,7 +450,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                 </div>
 
                 {/* 4. Events & Updates */}
-                <div className="rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+                <div className="rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                   <div className="flex items-center gap-2 text-[#C87D32] mb-4">
                     <Calendar className="w-5 h-5" />
                     <h2 className="text-lg font-bold text-[#1C2B25]">Events &amp; Updates</h2>
@@ -473,7 +473,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
               </div>
 
               {/* 5. Friendly 24/7 Wellness Helper (AI Chat) */}
-              <div className="lg:col-span-6 rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7 flex flex-col h-[620px]">
+              <div className="lg:col-span-6 rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7 flex flex-col h-[620px]">
                 <div className="flex items-center gap-3 pb-4 border-b border-[#1F4E3D]/10 shrink-0">
                   <div className="w-11 h-11 rounded-2xl bg-[#EEF3EF] text-[#1F4E3D] flex items-center justify-center">
                     <Sparkles className="w-5 h-5" />
@@ -560,7 +560,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
             className="space-y-8"
           >
             {/* Peaceful Coach Summary */}
-            <div className="rounded-3xl bg-[#EEF3EF] border border-[#1F4E3D]/10 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="rounded-[2rem] bg-[#EEF3EF] border border-[#1F4E3D]/10 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
                 <p className="text-xs font-bold text-[#C87D32] mb-1">
                   Coach Lomada Raju&apos;s Daily View
@@ -592,7 +592,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left 7 Cols: Members Who Need a Quick Check-In */}
-              <div className="lg:col-span-7 rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+              <div className="lg:col-span-7 rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                 <div className="flex items-center gap-2 text-[#1F4E3D] mb-5">
                   <Users className="w-5 h-5" />
                   <h2 className="text-xl font-bold text-[#1C2B25]">
@@ -656,7 +656,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
               </div>
 
               {/* Right 5 Cols: Simple 3-Field Quick Report Form */}
-              <div className="lg:col-span-5 rounded-3xl bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
+              <div className="lg:col-span-5 rounded-[2rem] bg-white border border-[#1F4E3D]/10 shadow-sm p-7">
                 <h2 className="text-xl font-bold text-[#1C2B25]">Quick Report &amp; Advice Form</h2>
                 <p className="text-sm text-[#52635C] mt-1">
                   After meeting someone at Botanical Garden, send their plan in 30 seconds.
