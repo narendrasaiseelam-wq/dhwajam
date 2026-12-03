@@ -56,7 +56,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
     {
       id: "welcome",
       sender: "helper",
-      text: `Hello ${INITIAL_MEMBER_PLAN.memberName}! I'm your friendly 24/7 Dhwajam Wellness Helper. I know Coach Raju's notes for you—tap a question below or ask me anything anytime.`,
+      text: `Hello ${INITIAL_MEMBER_PLAN.fullName}! I'm your friendly 24/7 Dhwajam Wellness Helper. I know Coach Raju's notes for you—tap a question below or ask me anything anytime.`,
     },
   ]);
 
@@ -108,13 +108,18 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
     setChatInput("");
   };
 
+  const switchTab = (nextTab) => {
+    setTab(nextTab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handleCoachSend = (e) => {
     e.preventDefault();
     const target = members.find((m) => m.id === selectedMemberId);
     if (selectedMemberId === "dr-karthik") {
       setMemberPlan((prev) => ({
         ...prev,
-        checkupDate: "Updated Today by Coach Lomada Raju",
+        checkupDate: "Updated Live Today by Coach Lomada Raju",
         planName: coachPlanChoice,
         coachAdvice: coachAdviceInput.trim() || prev.coachAdvice,
       }));
@@ -131,7 +136,9 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
           : m
       )
     );
-    setSentConfirmation(`Sent smoothly to ${target?.name || "member"}!`);
+    setSentConfirmation(
+      `Updated report & note sent to ${target?.name || "Dr. Karthik Menon"}!`
+    );
   };
 
   const markMemberGood = (id) => {
@@ -169,20 +176,20 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
               type="button"
               role="tab"
               aria-selected={tab === "member"}
-              onClick={() => setTab("member")}
+              onClick={() => switchTab("member")}
               className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 tab === "member"
                   ? "bg-[#1F4E3D] text-white shadow-xs"
                   : "text-[#52635C] hover:text-[#1C2B25]"
               }`}
             >
-              Member View (Dr. Karthik)
+              Member View (Dr. Karthik Menon)
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={tab === "coach"}
-              onClick={() => setTab("coach")}
+              onClick={() => switchTab("coach")}
               className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 tab === "coach"
                   ? "bg-[#1F4E3D] text-white shadow-xs"
@@ -213,7 +220,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                   <span>Your Dhwajam Wellness Notebook</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1C2B25] leading-snug">
-                  Welcome back, {memberPlan.memberName} — You&apos;re doing great!
+                  Welcome back, {memberPlan.fullName} — You&apos;re doing great!
                 </h1>
                 <p className="mt-1.5 text-sm sm:text-base text-[#52635C]">
                   Your current plan:{" "}
@@ -722,15 +729,18 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                   </button>
 
                   {sentConfirmation && (
-                    <div className="rounded-2xl bg-[#EEF3EF] border border-[#2D6A54]/25 p-4 text-sm text-[#1C2B25] space-y-1.5">
+                    <div
+                      role="status"
+                      className="rounded-2xl bg-[#EEF3EF] border-2 border-[#2D6A54]/40 p-4 text-sm text-[#1C2B25] space-y-1.5"
+                    >
                       <p className="font-bold text-[#1F4E3D]">✓ {sentConfirmation}</p>
                       {selectedMemberId === "dr-karthik" && (
                         <button
                           type="button"
-                          onClick={() => setTab("member")}
+                          onClick={() => switchTab("member")}
                           className="text-xs font-bold text-[#C87D32] underline cursor-pointer"
                         >
-                          Switch to Member View (Dr. Karthik) to see it live →
+                          Switch to Member View (Dr. Karthik Menon) to see it live →
                         </button>
                       )}
                     </div>
