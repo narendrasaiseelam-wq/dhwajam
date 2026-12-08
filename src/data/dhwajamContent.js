@@ -3,9 +3,9 @@ export const DHWAJAM_INFO = {
   tagline: "Strength • Health • Mental Peace",
   address: "Dhwajam — Botanical Garden Road, Kondapur / Gachibowli, Hyderabad, Telangana",
   timings: "Morning: 6:00 AM – 10:30 AM  •  Evening: 4:30 PM – 8:30 PM (Mon–Sat, By Appointment)",
-  whatsappNumber: "919866693021",
-  whatsappDisplay: "+91 98666 93021",
-  portfolioUrl: "https://coach-lomada-raju.vercel.app",
+  whatsappNumber: "919666692021",
+  whatsappDisplay: "+91 96666 92021",
+  portfolioUrl: "https://lomadaraju.com/",
   logo: "/images/dhwajam-logo.png",
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Botanical+Garden,+Gachibowli,+Kondapur,+Hyderabad,+Telangana&output=embed",
