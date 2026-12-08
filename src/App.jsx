@@ -1,67 +1,68 @@
-import { useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import WhoWeHelp from "./components/WhoWeHelp";
-import JourneyFlow from "./components/JourneyFlow";
-import LocationSection from "./components/LocationSection";
-import PortalApp from "./components/PortalApp";
-import BookingDrawer from "./components/BookingDrawer";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, MotionConfig } from "framer-motion";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
+import EnquiryModal from "./components/common/EnquiryModal";
+import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import ProgramsPage from "./pages/ProgramsPage";
+import RoadmapPage from "./pages/RoadmapPage";
+import FounderPage from "./pages/FounderPage";
+import GalleryPage from "./pages/GalleryPage";
+import ContactPage from "./pages/ContactPage";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
-  const [view, setView] = useState("website");
-  const [portalTab, setPortalTab] = useState("member");
-  const [portalKey, setPortalKey] = useState(0);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [presetProgram, setPresetProgram] = useState(null);
+  const [modalKey, setModalKey] = useState(0);
 
-  const [bookingOpen, setBookingOpen] = useState(false);
-  const [bookingPreset, setBookingPreset] = useState(null);
-  const [bookingKey, setBookingKey] = useState(0);
-
-  const openPortal = (tab = "member") => {
-    setPortalTab(tab);
-    setPortalKey((k) => k + 1);
-    setView("portal");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const openBooking = (preset = null) => {
-    setBookingPreset(preset);
-    setBookingKey((k) => k + 1);
-    setBookingOpen(true);
+  const openEnquiry = (programName = null) => {
+    setPresetProgram(programName);
+    setModalKey((k) => k + 1);
+    setEnquiryOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1C2B25]">
-      {view === "portal" ? (
-        <PortalApp
-          key={portalKey}
-          initialTab={portalTab}
-          onBackToWebsite={() => {
-            setView("website");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-        />
-      ) : (
-        <>
-          <Navbar onOpenPortal={openPortal} onOpenBooking={openBooking} />
-          <main>
-            <Hero onOpenBooking={openBooking} onOpenPortal={openPortal} />
-            <WhoWeHelp onSelectPlan={openBooking} />
-            <JourneyFlow onOpenBooking={openBooking} onOpenPortal={openPortal} />
-            <LocationSection onOpenBooking={openBooking} onOpenPortal={openPortal} />
-          </main>
-        </>
-      )}
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToTop />
+        <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#252A27]">
+          <Navbar onOpenEnquiry={openEnquiry} />
 
-      <AnimatePresence>
-        {bookingOpen && (
-          <BookingDrawer
-            key={bookingKey}
-            onClose={() => setBookingOpen(false)}
-            preset={bookingPreset}
-          />
-        )}
-      </AnimatePresence>
-    </div>
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<HomePage onOpenEnquiry={openEnquiry} />} />
+              <Route path="/about" element={<AboutPage onOpenEnquiry={openEnquiry} />} />
+              <Route path="/programs" element={<ProgramsPage onOpenEnquiry={openEnquiry} />} />
+              <Route path="/roadmap" element={<RoadmapPage onOpenEnquiry={openEnquiry} />} />
+              <Route path="/founder" element={<FounderPage />} />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+            </Routes>
+          </main>
+
+          <Footer />
+
+          <AnimatePresence>
+            {enquiryOpen && (
+              <EnquiryModal
+                key={modalKey}
+                onClose={() => setEnquiryOpen(false)}
+                presetProgram={presetProgram}
+              />
+            )}
+          </AnimatePresence>
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }

@@ -24,7 +24,7 @@ import {
   INITIAL_MEAL_TIPS,
   INITIAL_MEMBER_PLAN,
   SIMPLE_MILESTONES,
-} from "../data/dhwajamContent";
+} from "./dhwajamContent";
 
 function getFriendlyReply(question, plan, checkIn) {
   const q = question.toLowerCase();
