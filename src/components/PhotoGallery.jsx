@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ZoomIn } from "lucide-react";
-import { GALLERY_ITEMS } from "../data/dhwajamData";
+import { ArrowUpRight, ZoomIn } from "lucide-react";
+import { BRAND, GALLERY_ITEMS } from "../data/dhwajamData";
 import LightboxModal from "./common/LightboxModal";
 
 export default function PhotoGallery() {
@@ -48,6 +48,22 @@ export default function PhotoGallery() {
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Subtle Portfolio Link Note */}
+        <div className="mt-8 pt-6 border-t border-[#1F4E3D]/10 flex justify-center sm:justify-start">
+          <a
+            href={BRAND.founderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1F4E3D] hover:text-[#C88A4A] transition-colors"
+          >
+            <span>
+              View Coach Raju&apos;s international tournament &amp; athlete milestones at
+              lomadaraju.com
+            </span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" />
+          </a>
         </div>
       </div>
 
