@@ -15,14 +15,10 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#1F4E3D]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-18 sm:h-20 flex items-center justify-between gap-4">
-        {/* Brand */}
+        {/* Left: Trident-Leaf Emblem + DHWAJAM */}
         <a href="#top" className="flex items-center gap-3 shrink-0">
           <div className="w-10 h-10 rounded-xl bg-white border border-[#1F4E3D]/15 p-1 flex items-center justify-center">
-            <img
-              src={BRAND.logo}
-              alt="Dhwajam"
-              className="w-full h-full object-contain"
-            />
+            <img src={BRAND.logo} alt="Dhwajam" className="w-full h-full object-contain" />
           </div>
           <div className="leading-tight">
             <span className="block font-heading text-lg font-extrabold tracking-[0.14em] text-[#173A2E]">
@@ -77,7 +73,7 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden bg-[#FAF8F5] border-b border-[#1F4E3D]/12 px-4 pt-3 pb-5 space-y-3 shadow-md">
           <nav className="flex flex-col gap-1">

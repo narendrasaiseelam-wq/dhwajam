@@ -10,7 +10,9 @@ import LocationFooter from "./components/LocationFooter";
 import PortalApp from "./components/PortalApp";
 
 export default function App() {
-  const [view, setView] = useState("public");
+  const [view, setView] = useState(() =>
+    window.location.pathname === "/portal" ? "portal" : "public"
+  );
   const [portalTab, setPortalTab] = useState("member");
   const [portalKey, setPortalKey] = useState(0);
   const [passGoal, setPassGoal] = useState("Back/Neck Relief");
@@ -19,6 +21,13 @@ export default function App() {
     setPortalTab(tab);
     setPortalKey((k) => k + 1);
     setView("portal");
+    window.history.pushState({}, "", "/portal");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const backToPublic = () => {
+    setView("public");
+    window.history.pushState({}, "", "/");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -26,6 +35,7 @@ export default function App() {
     if (goal) setPassGoal(goal);
     if (view !== "public") {
       setView("public");
+      window.history.pushState({}, "", "/");
       setTimeout(() => {
         document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
       }, 80);
@@ -41,18 +51,15 @@ export default function App() {
           <PortalApp
             key={portalKey}
             initialTab={portalTab}
-            onBackToWebsite={() => {
-              setView("public");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
+            onBackToWebsite={backToPublic}
           />
         ) : (
           <>
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
               <Hero onBookGoal={scrollToPass} />
-              <AudienceSwitcher onEnquireTrack={scrollToPass} />
               <RoadmapScrubber />
+              <AudienceSwitcher onRequestPass={scrollToPass} />
               <PhotoGallery />
               <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
             </main>

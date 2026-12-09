@@ -17,8 +17,6 @@ export const HERO_GOALS = [
     passGoal: "Back/Neck Relief",
     takeaway:
       "Release lower-back, neck, and joint stiffness with gentle Sports Yoga and guided posture work.",
-    image: "/images/sindhu-field-mobility.jpg",
-    imageAlt: "Outdoor mobility and flexibility session",
   },
   {
     id: "athletic",
@@ -26,8 +24,6 @@ export const HERO_GOALS = [
     passGoal: "Sports Performance",
     takeaway:
       "Build explosive power, game endurance, and injury resilience tailored to your sport calendar.",
-    image: "/images/academy-track-conditioning.jpg",
-    imageAlt: "Track speed and conditioning session",
   },
   {
     id: "youth",
@@ -35,8 +31,6 @@ export const HERO_GOALS = [
     passGoal: "Kids/Youth",
     takeaway:
       "Develop coordination, safe landing mechanics, posture, and lifelong movement confidence.",
-    image: "/images/tulasi-core-training.jpg",
-    imageAlt: "Guided foundational core and movement training",
   },
   {
     id: "executive",
@@ -44,29 +38,37 @@ export const HERO_GOALS = [
     passGoal: "General Strength",
     takeaway:
       "Rebuild daily stamina, core strength, and stress resilience around demanding clinical or leadership schedules.",
-    image: "/images/founder-desk-portrait.jpg",
-    imageAlt: "Personalised 1-on-1 assessment planning with Coach Lomada Raju",
   },
 ];
 
-export const AUDIENCE_TRACKS = [
+export const PROGRAM_FILTERS = [
+  "All Programs",
+  "Athletes & Teams",
+  "Doctors & Surgeons",
+  "Kids & Youth",
+  "Executives",
+];
+
+export const ILLUSTRATED_PROGRAMS = [
   {
     id: "athletes",
-    tab: "Athletes & Teams",
-    headline: "Built around your sport, your calendar, and your body.",
+    filter: "Athletes & Teams",
+    tag: "Sport & Competition",
+    title: "Athletes & Teams Conditioning",
+    headline: "Built around your sport, competition calendar, and body.",
     passGoal: "Sports Performance",
     bullets: [
       "Sport-specific strength, explosive power & game endurance",
       "Joint-range mobility & injury prevention across seasons",
       "Individual or squad conditioning for clubs and academies",
     ],
-    image: "/images/sindhu-stall-bar-core.jpg",
-    imageAlt: "Core stability and strength conditioning on stall bars",
-    objectPosition: "object-center",
+    motif: "power",
   },
   {
     id: "doctors",
-    tab: "Doctors & Surgeons",
+    filter: "Doctors & Surgeons",
+    tag: "Clinical Stamina & Posture",
+    title: "Doctors & Healthcare Professionals",
     headline: "Functional strength and posture care for long clinical hours.",
     passGoal: "Back/Neck Relief",
     bullets: [
@@ -74,27 +76,13 @@ export const AUDIENCE_TRACKS = [
       "Functional core stability without joint overload",
       "Sustainable stamina & stress management",
     ],
-    image: "/images/barbell-strength-session.jpg",
-    imageAlt: "Controlled functional strength training",
-    objectPosition: "object-center",
-  },
-  {
-    id: "executives",
-    tab: "IAS/IPS & Executives",
-    headline: "Private, structured resilience for high-responsibility roles.",
-    passGoal: "General Strength",
-    bullets: [
-      "Core strength, endurance & everyday agility",
-      "Breath-led stress adaptation & recovery",
-      "Calm, distraction-free Botanical Garden setting",
-    ],
-    image: "/images/founder-desk-portrait.jpg",
-    imageAlt: "1-on-1 coaching consultation at Dhwajam",
-    objectPosition: "object-top",
+    motif: "spine",
   },
   {
     id: "kids",
-    tab: "Kids & Students",
+    filter: "Kids & Youth",
+    tag: "Ages 6–16 & Students",
+    title: "Kids & Youth Development",
     headline: "Foundational movement, focus & healthy posture.",
     passGoal: "Kids/Youth",
     bullets: [
@@ -102,23 +90,21 @@ export const AUDIENCE_TRACKS = [
       "Students: stamina, posture & routines around studies",
       "Supportive, zero-intimidation coaching pace",
     ],
-    image: "/images/tulasi-core-training.jpg",
-    imageAlt: "Foundational movement and core training",
-    objectPosition: "object-top",
+    motif: "balance",
   },
   {
-    id: "online",
-    tab: "Online 1-on-1",
-    headline: "Coach Lomada Raju's structured plan, wherever you are.",
+    id: "executives",
+    filter: "Executives",
+    tag: "IAS / IPS & Leaders",
+    title: "Executives, IAS/IPS & Online 1-on-1",
+    headline: "Private resilience and structured coaching—in person or online.",
     passGoal: "General Strength",
     bullets: [
-      "Personalised training blocks built around your equipment",
-      "Regular video form check-ins & feedback",
-      "Ongoing progression & 2-week adjustments",
+      "Core strength, endurance & everyday agility",
+      "Breath-led stress adaptation & deep recovery",
+      "Available inside Botanical Garden or via live online check-ins",
     ],
-    image: "/images/sindhu-recovery-review.jpg",
-    imageAlt: "Video review and online coaching check-in",
-    objectPosition: "object-top",
+    motif: "breath",
   },
 ];
 
@@ -126,94 +112,104 @@ export const ROADMAP_STEPS = [
   {
     step: "01",
     name: "Assess",
-    summary: "Evaluate your physical, technical, and movement baseline before loading.",
+    callout:
+      "Comprehensive 60-min personal movement, posture, and baseline review with Coach Raju.",
   },
   {
     step: "02",
     name: "Analyse",
-    summary: "Identify strengths, imbalances, and key areas for improvement.",
+    callout:
+      "Interpret baseline data to spot strengths, imbalances, and key areas to improve.",
   },
   {
     step: "03",
     name: "Plan",
-    summary: "Design a personalised training plan with clear methods and timelines.",
+    callout:
+      "Design a personalised training plan with clear methods, timelines, and daily focus.",
   },
   {
     step: "04",
     name: "Train",
-    summary: "Execute with focus on proper technique, discipline, and consistency.",
+    callout:
+      "Execute structured sessions with proper technique, discipline, and steady progression.",
   },
   {
     step: "05",
     name: "Monitor",
-    summary: "Track workload, recovery, and progress through structured feedback.",
+    callout:
+      "Track workload, consistency, and feedback so every week stays on target.",
   },
   {
     step: "06",
     name: "Recover",
-    summary: "Restore body and mind via sleep, nutrition, mobility, and active recovery.",
+    callout:
+      "Restore body and mind through sleep, nutrition, mobility, and active recovery.",
   },
   {
     step: "07",
     name: "Adapt",
-    summary: "Refine training based on how your body responds and progresses.",
+    callout:
+      "Adjust and refine training load based on how your body responds and grows.",
   },
   {
     step: "08",
     name: "Perform",
-    summary: "Deliver peak physical readiness and confidence when it counts.",
+    callout:
+      "Deliver peak readiness, stamina, and movement confidence when it counts.",
   },
   {
     step: "09",
     name: "Review",
-    summary: "Review results, reassess goals, and start the next cycle stronger.",
+    callout:
+      "Review results, reassess goals, and begin the next cycle stronger than before.",
   },
 ];
 
+/* Non-identifiable training-form, facility & Coach Lomada Raju photos only */
 export const GALLERY_ITEMS = [
   {
     id: "g1",
-    category: "Strength & Core",
-    title: "Stall-Bar Core Stability",
-    caption: "Trunk control and spinal alignment during national camp conditioning.",
-    image: "/images/sindhu-stall-bar-core.jpg",
-    objectPosition: "object-center",
-  },
-  {
-    id: "g2",
-    category: "Mobility & Yoga",
-    title: "Outdoor Field Mobility",
-    caption: "Hip range and movement-quality work in open natural surroundings.",
-    image: "/images/sindhu-field-mobility.jpg",
-    objectPosition: "object-center",
-  },
-  {
-    id: "g3",
-    category: "Squad Conditioning",
-    title: "Academy Track Conditioning",
-    caption: "Structured speed and endurance session with national squad athletes.",
-    image: "/images/academy-track-conditioning.jpg",
-    objectPosition: "object-center",
-  },
-  {
-    id: "g4",
-    category: "Strength & Core",
+    category: "Facility & Form",
     title: "Barbell Strength Technique",
     caption: "Controlled strength progression focused on posture and joint safety.",
     image: "/images/barbell-strength-session.jpg",
     objectPosition: "object-center",
   },
   {
+    id: "g2",
+    category: "Facility & Form",
+    title: "Academy Gym Conditioning Floor",
+    caption: "Structured strength and conditioning environment.",
+    image: "/images/academy-gym-conditioning.jpg",
+    objectPosition: "object-center",
+  },
+  {
+    id: "g3",
+    category: "Facility & Form",
+    title: "Outdoor Track Conditioning",
+    caption: "Speed, agility, and endurance work in open surroundings.",
+    image: "/images/academy-track-conditioning.jpg",
+    objectPosition: "object-center",
+  },
+  {
+    id: "g4",
+    category: "Facility & Form",
+    title: "Guided Recovery & Mobility",
+    caption: "Post-session stretching to restore muscle length and joint range.",
+    image: "/images/court-recovery-stretch.jpg",
+    objectPosition: "object-center",
+  },
+  {
     id: "g5",
-    category: "Coaching & Assessment",
+    category: "Coach Lomada Raju",
     title: "1-on-1 Assessment & Planning",
-    caption: "Individual consultation and structured program design with Coach Lomada Raju.",
+    caption: "Individual consultation and program planning with Coach Lomada Raju.",
     image: "/images/founder-desk-portrait.jpg",
     objectPosition: "object-top",
   },
   {
     id: "g6",
-    category: "Founder",
+    category: "Coach Lomada Raju",
     title: "Coach Lomada Raju",
     caption: "International Strength & Conditioning Coach and Founder of Dhwajam.",
     image: "/images/founder-portrait.jpg",
@@ -229,6 +225,6 @@ export const PASS_GOALS = [
 ];
 
 export const PASS_MODES = [
-  "In-Person at Botanical Garden, Hyderabad",
+  "Botanical Garden In-Person",
   "Online 1-on-1",
 ];
