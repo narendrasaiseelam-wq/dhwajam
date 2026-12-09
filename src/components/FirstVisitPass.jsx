@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Leaf, MapPin, MessageCircle } from "lucide-react";
 import { BRAND, PASS_GOALS, PASS_MODES } from "../data/dhwajamData";
 
@@ -145,15 +146,27 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-[#EEF3EF]/60">
                   Selected Goal
                 </span>
-                <span className="mt-1 inline-block rounded-full bg-[#1F4E3D] border border-[#C88A4A]/40 px-3.5 py-1 text-xs font-bold text-[#C88A4A]">
+                <motion.span
+                  key={goal}
+                  initial={{ opacity: 0.4, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                  className="mt-1 inline-block rounded-full bg-[#1F4E3D] border border-[#C88A4A]/40 px-3.5 py-1 text-xs font-bold text-[#C88A4A]"
+                >
                   {goal}
-                </span>
+                </motion.span>
               </div>
 
-              <div className="rounded-2xl bg-[#1F4E3D]/60 border border-white/10 p-3.5 text-xs text-[#EEF3EF]/90 flex items-start gap-2">
+              <motion.div
+                key={mode}
+                initial={{ opacity: 0.4, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-2xl bg-[#1F4E3D]/60 border border-white/10 p-3.5 text-xs text-[#EEF3EF]/90 flex items-start gap-2"
+              >
                 <MapPin className="w-4 h-4 text-[#C88A4A] shrink-0 mt-0.5" />
                 <span>{mode}</span>
-              </div>
+              </motion.div>
             </div>
 
             <div className="mt-6 pt-4 border-t border-white/15 space-y-2">

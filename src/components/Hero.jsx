@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { BRAND, HERO_GOALS } from "../data/dhwajamData";
 
@@ -7,39 +13,71 @@ export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
 
+  // Subtle mouse-tilt / parallax depth for the Botanical Garden artwork
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+  const parallaxX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
+  const parallaxY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <section
       id="top"
       className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-10 sm:py-16 lg:py-20 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-6 space-y-6"
-          >
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold text-[#173A2E] leading-[1.08]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Column: Staggered Entrance */}
+          <div className="lg:col-span-6 space-y-6">
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="font-heading text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold text-[#173A2E] leading-[1.08]"
+            >
               Strength for Life. Move Better.{" "}
               <span className="text-[#1F4E3D]">Perform at Your Best.</span>
-            </h1>
+            </motion.h1>
 
-            <p className="text-base sm:text-lg text-[#252A27]/80 leading-relaxed max-w-xl">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="text-base sm:text-lg text-[#252A27]/80 leading-relaxed max-w-xl"
+            >
               Personal 1-on-1 coaching inside Botanical Garden, Kondapur, Hyderabad. Focused
               physical conditioning, pain-free mobility, and natural athletic development.
-            </p>
+            </motion.p>
 
             {/* 4 Interactive Goal Selector Pills */}
-            <div className="space-y-3 pt-1">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.18 }}
+              className="space-y-3 pt-1"
+            >
               <div className="flex flex-wrap gap-2">
                 {HERO_GOALS.map((goal) => {
                   const isActive = goal.id === selectedId;
                   return (
-                    <button
+                    <motion.button
                       key={goal.id}
                       type="button"
+                      whileTap={{ scale: 0.96 }}
                       onClick={() => setSelectedId(goal.id)}
                       className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                         isActive
@@ -55,28 +93,38 @@ export default function Hero({ onBookGoal }) {
                         />
                       )}
                       <span className="relative z-10">{goal.label}</span>
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
 
-              <motion.p
-                key={activeGoal.id}
-                initial={{ opacity: 0.3, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className="text-sm sm:text-base text-[#252A27]/75 leading-relaxed max-w-xl"
-              >
-                {activeGoal.takeaway}
-              </motion.p>
-            </div>
+              <div className="min-h-[3.25rem]">
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeGoal.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.22 }}
+                    className="text-sm sm:text-base text-[#252A27]/75 leading-relaxed max-w-xl"
+                  >
+                    {activeGoal.takeaway}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
+            </motion.div>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.26 }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+            >
               <button
                 type="button"
                 onClick={() => onBookGoal(activeGoal.passGoal)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-7 py-4 text-sm sm:text-base font-semibold transition-all hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-7 py-4 text-sm sm:text-base font-semibold transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
               >
                 <span>Book Your 1-on-1 Session</span>
                 <ArrowRight className="w-4 h-4" />
@@ -91,49 +139,67 @@ export default function Hero({ onBookGoal }) {
                 <span>Meet Coach Raju (lomadaraju.com)</span>
                 <ArrowUpRight className="w-4 h-4 text-[#C88A4A]" />
               </a>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Right Column: Seamless Floating Botanical Illustration + 3 Corner Status Pills */}
-          <div className="lg:col-span-6 relative py-4 sm:py-6">
-            {/* Floating Illustration on Warm Ivory Canvas */}
+          {/* Right Column: Seamless Botanical Garden Artwork + Parallax Depth + Outer Badges */}
+          <div
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            style={{ perspective: 900 }}
+            className="lg:col-span-6 relative pt-10 pb-10 sm:py-10 px-2"
+          >
             <motion.div
-              animate={{ y: [-6, 6, -6] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ rotateX, rotateY, x: parallaxX, y: parallaxY }}
               className="relative w-full flex items-center justify-center"
             >
-              <img
-                src="/images/hero-botanical.png"
-                alt="Dhwajam Botanical Garden Strength, Mobility & Sports Yoga illustration"
-                className="w-full max-w-[580px] h-auto object-contain mix-blend-multiply select-none"
-              />
+              <motion.div
+                animate={{ y: [-6, 6, -6] }}
+                transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+                className="w-full flex items-center justify-center"
+              >
+                <img
+                  src="/images/hero-botanical.png"
+                  alt="Dhwajam Botanical Garden coaching, yoga, and athletic movement sanctuary"
+                  className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
+                />
+              </motion.div>
             </motion.div>
 
-            {/* 3 Crisp Floating Status Pills Layered Over Corners */}
+            {/* 3 Staggered Floating Status Badges Around Outer Canopy/Corners */}
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-              className="absolute top-2 left-1 sm:top-3 sm:left-3 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-xs border border-[#1F4E3D]/15 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: [0, -4, 0] }}
+              transition={{
+                opacity: { duration: 0.45, delay: 0.2 },
+                y: { duration: 4.6, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute top-0 left-2 sm:top-2 sm:left-3 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-xs border border-[#1F4E3D]/15 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
             >
               <span className="w-2 h-2 rounded-full bg-[#1F4E3D]" />
               <span>Coach Lomada Raju • NIS S&amp;C</span>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-              className="absolute top-2 right-1 sm:top-3 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#C88A4A]/40 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: [0, 4, 0] }}
+              transition={{
+                opacity: { duration: 0.45, delay: 0.3 },
+                y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute top-0 right-2 sm:top-2 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#C88A4A]/40 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
             >
               <span>1-on-1 Assessment</span>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-              className="absolute bottom-1 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:bottom-3 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-1.5 text-[11px] sm:text-xs font-semibold shadow-md whitespace-nowrap"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: [0, -3, 0] }}
+              transition={{
+                opacity: { duration: 0.45, delay: 0.4 },
+                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:bottom-2 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-1.5 text-[11px] sm:text-xs font-semibold shadow-md whitespace-nowrap"
             >
               <MapPin className="w-3.5 h-3.5 text-[#C88A4A]" />
               <span>Botanical Garden, Hyderabad</span>
@@ -142,7 +208,7 @@ export default function Hero({ onBookGoal }) {
         </div>
 
         {/* Bottom Trust Strip */}
-        <div className="mt-12 pt-6 border-t border-[#1F4E3D]/10 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
+        <div className="mt-10 pt-6 border-t border-[#1F4E3D]/10 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
           {[
             "2010+ Established",
             "SAI & NIS Patiala Certified",

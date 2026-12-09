@@ -251,18 +251,22 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
 
                   <div className="space-y-2.5">
                     {filteredChecklist.map((item) => (
-                      <button
+                      <motion.button
                         key={item.id}
                         type="button"
+                        layout
+                        whileTap={{ scale: 0.985 }}
                         onClick={() => toggleItem(item.id)}
-                        className={`w-full text-left rounded-2xl p-3.5 border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                        className={`w-full text-left rounded-2xl p-3.5 border transition-colors flex items-center justify-between gap-3 cursor-pointer ${
                           item.done
                             ? "bg-[#EEF3EF] border-[#1F4E3D]/25"
                             : "bg-[#FAF8F5] border-[#1F4E3D]/10 hover:border-[#1F4E3D]/35"
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <span
+                          <motion.span
+                            animate={{ scale: item.done ? [1, 1.18, 1] : 1 }}
+                            transition={{ duration: 0.25 }}
                             className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                               item.done
                                 ? "bg-[#1F4E3D] text-white"
@@ -270,7 +274,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                             }`}
                           >
                             {item.done && <Check className="w-3.5 h-3.5 stroke-[3]" />}
-                          </span>
+                          </motion.span>
                           <span
                             className={`text-sm font-semibold ${
                               item.done ? "line-through text-[#747B76]" : "text-[#252A27]"
@@ -282,7 +286,7 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#C88A4A] shrink-0">
                           {item.tag}
                         </span>
-                      </button>
+                      </motion.button>
                     ))}
                   </div>
                 </div>

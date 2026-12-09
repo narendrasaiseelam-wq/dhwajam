@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { ILLUSTRATED_PROGRAMS, PROGRAM_FILTERS } from "../data/dhwajamData";
 
@@ -90,51 +90,55 @@ export default function AudienceSwitcher({ onRequestPass }) {
           })}
         </div>
 
-        {/* Illustrated Program Rows */}
-        <div className="mt-8 space-y-5">
-          {visiblePrograms.map((program) => (
-            <motion.article
-              key={program.id}
-              initial={{ opacity: 0.25, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="rounded-3xl bg-white border border-[#1F4E3D]/12 p-5 sm:p-7 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
-            >
-              <div className="lg:col-span-3">
-                <ProgramMotifSvg motif={program.motif} />
-              </div>
+        {/* Illustrated Program Rows with Smooth Layout Filtering */}
+        <motion.div layout className="mt-8 space-y-5">
+          <AnimatePresence mode="popLayout">
+            {visiblePrograms.map((program) => (
+              <motion.article
+                key={program.id}
+                layout
+                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 280, damping: 26 }}
+                className="rounded-3xl bg-white border border-[#1F4E3D]/12 p-5 sm:p-7 shadow-xs hover:shadow-md transition-shadow grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+              >
+                <div className="lg:col-span-3">
+                  <ProgramMotifSvg motif={program.motif} />
+                </div>
 
-              <div className="lg:col-span-6 space-y-2.5">
-                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C88A4A]">
-                  {program.tag}
-                </span>
-                <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#173A2E]">
-                  {program.title}
-                </h3>
-                <p className="text-sm text-[#747B76]">{program.headline}</p>
-                <ul className="space-y-1.5 pt-1">
-                  {program.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-xs sm:text-sm text-[#252A27]/85">
-                      <Check className="w-4 h-4 text-[#1F4E3D] shrink-0 mt-0.5" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <div className="lg:col-span-6 space-y-2.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#C88A4A]">
+                    {program.tag}
+                  </span>
+                  <h3 className="font-heading text-xl sm:text-2xl font-extrabold text-[#173A2E]">
+                    {program.title}
+                  </h3>
+                  <p className="text-sm text-[#747B76]">{program.headline}</p>
+                  <ul className="space-y-1.5 pt-1">
+                    {program.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2 text-xs sm:text-sm text-[#252A27]/85">
+                        <Check className="w-4 h-4 text-[#1F4E3D] shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-              <div className="lg:col-span-3 flex lg:justify-end">
-                <button
-                  type="button"
-                  onClick={() => onRequestPass(program.passGoal)}
-                  className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-3.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Request Assessment Pass</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+                <div className="lg:col-span-3 flex lg:justify-end">
+                  <button
+                    type="button"
+                    onClick={() => onRequestPass(program.passGoal)}
+                    className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-3.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>Request Assessment Pass</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );
