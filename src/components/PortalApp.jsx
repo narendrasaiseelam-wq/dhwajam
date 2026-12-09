@@ -308,18 +308,109 @@ export default function PortalApp({ initialTab = "member", onBackToWebsite }) {
                     </button>
                   </div>
 
-                  {/* Animated Glass Visualization */}
-                  <div className="my-5 flex items-center justify-center gap-6">
-                    <div className="relative w-24 h-36 rounded-b-3xl rounded-t-lg border-4 border-[#1F4E3D]/25 bg-[#FAF8F5] overflow-hidden flex items-end">
-                      <motion.div
-                        className="w-full bg-gradient-to-t from-[#1F4E3D] to-[#4CA385]"
-                        animate={{ height: `${waterPct}%` }}
-                        transition={{ type: "spring", stiffness: 180, damping: 22 }}
+                  {/* Animated Tapered Glass SVG With Liquid Waves & Rising Bubbles */}
+                  <div className="my-4 flex items-center justify-center gap-6">
+                    <svg
+                      viewBox="0 0 120 156"
+                      className="w-28 h-36 shrink-0"
+                      role="img"
+                      aria-label={`Water intake ${waterPct}% of daily goal`}
+                    >
+                      <defs>
+                        <clipPath id="tapered-glass-clip">
+                          <path d="M 18 14 L 102 14 L 90 142 Q 89 148 82 148 L 38 148 Q 31 148 30 142 Z" />
+                        </clipPath>
+                        <linearGradient id="water-grad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#4CA385" />
+                          <stop offset="100%" stopColor="#1F4E3D" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Glass Interior Background */}
+                      <path
+                        d="M 18 14 L 102 14 L 90 142 Q 89 148 82 148 L 38 148 Q 31 148 30 142 Z"
+                        fill="#FAF8F5"
                       />
-                      <span className="absolute inset-0 flex items-center justify-center font-heading text-sm font-extrabold text-[#173A2E] mix-blend-multiply">
+
+                      {/* Clipped Rising Water Level + Animated Wave */}
+                      <g clipPath="url(#tapered-glass-clip)">
+                        <motion.g
+                          animate={{ y: 148 - (waterPct / 100) * 128 }}
+                          transition={{ type: "spring", stiffness: 120, damping: 18 }}
+                        >
+                          {/* Animated Back Wave */}
+                          <motion.path
+                            d="M -60 4 Q -30 -4 0 4 T 60 4 T 120 4 T 180 4 L 180 160 L -60 160 Z"
+                            fill="#2D6A54"
+                            fillOpacity="0.45"
+                            animate={{ x: [0, -60] }}
+                            transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+                          />
+                          {/* Animated Front Liquid Wave */}
+                          <motion.path
+                            d="M -60 6 Q -30 12 0 6 T 60 6 T 120 6 T 180 6 L 180 160 L -60 160 Z"
+                            fill="url(#water-grad)"
+                            animate={{ x: [-60, 0] }}
+                            transition={{ duration: 3.4, repeat: Infinity, ease: "linear" }}
+                          />
+                        </motion.g>
+
+                        {/* Rising Bubbles */}
+                        {waterPct > 8 &&
+                          [
+                            { cx: 46, r: 2.5, delay: 0 },
+                            { cx: 64, r: 3.2, delay: 0.9 },
+                            { cx: 76, r: 2, delay: 1.7 },
+                          ].map((b, i) => (
+                            <motion.circle
+                              key={i}
+                              cx={b.cx}
+                              r={b.r}
+                              fill="#FFFFFF"
+                              fillOpacity="0.55"
+                              initial={{ cy: 142, opacity: 0 }}
+                              animate={{ cy: [142, 148 - (waterPct / 100) * 110], opacity: [0, 0.75, 0] }}
+                              transition={{
+                                duration: 2.6,
+                                delay: b.delay,
+                                repeat: Infinity,
+                                ease: "easeOut",
+                              }}
+                            />
+                          ))}
+                      </g>
+
+                      {/* Tapered Glass Outline & Rim Highlight */}
+                      <path
+                        d="M 18 14 L 102 14 L 90 142 Q 89 148 82 148 L 38 148 Q 31 148 30 142 Z"
+                        fill="none"
+                        stroke="#1F4E3D"
+                        strokeOpacity="0.32"
+                        strokeWidth="3"
+                        strokeLinejoin="round"
+                      />
+                      <line
+                        x1="28"
+                        y1="26"
+                        x2="36"
+                        y2="132"
+                        stroke="#FFFFFF"
+                        strokeOpacity="0.45"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                      />
+                      <text
+                        x="60"
+                        y="92"
+                        textAnchor="middle"
+                        fontSize="14"
+                        fontWeight="800"
+                        fill={waterPct > 42 ? "#FFFFFF" : "#173A2E"}
+                        fontFamily="Manrope, sans-serif"
+                      >
                         {waterPct}%
-                      </span>
-                    </div>
+                      </text>
+                    </svg>
 
                     <div>
                       <span className="block font-heading text-2xl font-extrabold text-[#173A2E]">

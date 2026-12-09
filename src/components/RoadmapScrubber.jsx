@@ -26,8 +26,18 @@ const STEP_ICONS = [
   RefreshCw,
 ];
 
-// Alternating y-offsets for the organic undulating wave path
-const WAVE_OFFSETS = [22, 6, 20, 4, 24, 6, 20, 4, 22];
+// Y positions along a smooth undulating wave inside a 1000x120 viewBox
+const WAVE_POINTS = [
+  { x: 55, y: 74, mt: 26 },
+  { x: 166, y: 34, mt: 2 },
+  { x: 277, y: 74, mt: 26 },
+  { x: 388, y: 34, mt: 2 },
+  { x: 500, y: 74, mt: 26 },
+  { x: 611, y: 34, mt: 2 },
+  { x: 722, y: 74, mt: 26 },
+  { x: 833, y: 34, mt: 2 },
+  { x: 945, y: 74, mt: 26 },
+];
 
 export default function RoadmapScrubber() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -45,50 +55,81 @@ export default function RoadmapScrubber() {
           </h2>
         </div>
 
-        {/* Desktop: Organic Undulating SVG Wave Timeline */}
-        <div className="hidden lg:block mt-12 relative">
-          {/* Undulating Connecting Wave SVG */}
+        {/* Desktop: Smooth Thick Sage-Green SVG Wave Path + Warm Amber Milestone Nodes */}
+        <div className="hidden lg:block mt-14 relative">
           <svg
             aria-hidden="true"
             viewBox="0 0 1000 110"
             preserveAspectRatio="none"
-            className="w-full h-24 pointer-events-none"
+            className="w-full h-28 pointer-events-none"
             fill="none"
           >
+            {/* Soft Sage Backing Glow */}
             <path
-              d="M 45 72 C 110 28, 130 28, 170 42 C 215 58, 240 82, 290 66 C 340 50, 360 24, 415 38 C 470 52, 490 84, 545 68 C 600 52, 620 26, 675 40 C 730 54, 750 82, 805 64 C 860 46, 895 28, 955 58"
-              stroke="#1F4E3D"
-              strokeOpacity="0.22"
-              strokeWidth="3"
-              strokeDasharray="6 6"
+              d="M 55 74 C 110 74, 111 34, 166 34 C 221 34, 222 74, 277 74 C 332 74, 333 34, 388 34 C 443 34, 444 74, 500 74 C 555 74, 556 34, 611 34 C 666 34, 667 74, 722 74 C 777 74, 778 34, 833 34 C 888 34, 889 74, 945 74"
+              stroke="#DCE7DF"
+              strokeWidth="12"
               strokeLinecap="round"
+            />
+            {/* Smooth Thick Sage-Green Wave Path */}
+            <path
+              d="M 55 74 C 110 74, 111 34, 166 34 C 221 34, 222 74, 277 74 C 332 74, 333 34, 388 34 C 443 34, 444 74, 500 74 C 555 74, 556 34, 611 34 C 666 34, 667 74, 722 74 C 777 74, 778 34, 833 34 C 888 34, 889 74, 945 74"
+              stroke="#2D6A54"
+              strokeOpacity="0.65"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            {/* Animated Active Progress Highlight */}
+            <motion.path
+              d="M 55 74 C 110 74, 111 34, 166 34 C 221 34, 222 74, 277 74 C 332 74, 333 34, 388 34 C 443 34, 444 74, 500 74 C 555 74, 556 34, 611 34 C 666 34, 667 74, 722 74 C 777 74, 778 34, 833 34 C 888 34, 889 74, 945 74"
+              stroke="#C88A4A"
+              strokeWidth="5"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: activeIdx / (ROADMAP_STEPS.length - 1) }}
+              transition={{ type: "spring", stiffness: 180, damping: 24 }}
             />
           </svg>
 
-          {/* 9 Interactive Wave Nodes */}
-          <div className="-mt-20 relative z-10 grid grid-cols-9 gap-2">
+          {/* 9 Interactive Milestone Nodes */}
+          <div className="-mt-24 relative z-10 grid grid-cols-9 gap-2">
             {ROADMAP_STEPS.map((item, idx) => {
               const Icon = STEP_ICONS[idx] || CheckCircle2;
               const isActive = idx === activeIdx;
+              const isPassed = idx < activeIdx;
               return (
-                <button
+                <motion.button
                   key={item.step}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  style={{ marginTop: `${WAVE_OFFSETS[idx]}px` }}
+                  style={{ marginTop: `${WAVE_POINTS[idx].mt}px` }}
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.95 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 22 }}
                   className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                 >
-                  <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center border transition-all duration-300 ${
-                      isActive
-                        ? "bg-[#1F4E3D] text-white border-[#1F4E3D] scale-110 shadow-md ring-4 ring-[#C88A4A]/30"
-                        : "bg-white text-[#173A2E] border-[#1F4E3D]/15 group-hover:border-[#1F4E3D] group-hover:-translate-y-1"
-                    }`}
-                  >
-                    <Icon className="w-5 h-5" />
+                  <div className="relative">
+                    {isActive && (
+                      <motion.span
+                        layoutId="wave-node-halo"
+                        transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                        className="absolute -inset-2 rounded-full bg-[#C88A4A]/25"
+                      />
+                    )}
+                    <div
+                      className={`relative w-14 h-14 rounded-full flex items-center justify-center border-2 transition-colors duration-300 shadow-sm ${
+                        isActive
+                          ? "bg-[#C88A4A] text-[#173A2E] border-[#173A2E]"
+                          : isPassed
+                            ? "bg-[#1F4E3D] text-[#C88A4A] border-[#1F4E3D]"
+                            : "bg-white text-[#173A2E] border-[#2D6A54]/35 group-hover:border-[#C88A4A]"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
                   </div>
                   <span
-                    className={`mt-2.5 text-[11px] font-bold tracking-wider ${
+                    className={`mt-2.5 text-[11px] font-extrabold tracking-wider ${
                       isActive ? "text-[#C88A4A]" : "text-[#747B76]"
                     }`}
                   >
@@ -101,24 +142,25 @@ export default function RoadmapScrubber() {
                   >
                     {item.name}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
           </div>
         </div>
 
         {/* Mobile / Tablet Compact Stepper */}
-        <div className="lg:hidden mt-8 grid grid-cols-3 sm:grid-cols-5 gap-2">
+        <div className="lg:hidden mt-8 grid grid-cols-3 sm:grid-cols-5 gap-2.5">
           {ROADMAP_STEPS.map((item, idx) => {
             const isActive = idx === activeIdx;
             return (
-              <button
+              <motion.button
                 key={item.step}
                 type="button"
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setActiveIdx(idx)}
                 className={`rounded-2xl p-3 text-left border transition-colors cursor-pointer ${
                   isActive
-                    ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
+                    ? "bg-[#1F4E3D] text-white border-[#C88A4A]"
                     : "bg-white text-[#252A27] border-[#1F4E3D]/12"
                 }`}
               >
@@ -130,17 +172,17 @@ export default function RoadmapScrubber() {
                   {item.step}
                 </span>
                 <span className="block font-heading text-xs font-bold mt-0.5">{item.name}</span>
-              </button>
+              </motion.button>
             );
           })}
         </div>
 
-        {/* Crisp Floating Callout Card */}
+        {/* Crisp Floating Callout Card with Spring Transition */}
         <motion.div
           key={current.step}
-          initial={{ opacity: 0.25, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
+          initial={{ opacity: 0, y: 12, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 280, damping: 24 }}
           className="mt-10 rounded-3xl bg-white border border-[#1F4E3D]/15 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         >
           <div className="space-y-1">
@@ -152,7 +194,7 @@ export default function RoadmapScrubber() {
             </p>
           </div>
           <span className="text-xs font-bold text-[#C88A4A] shrink-0">
-            Click any step 01–09
+            Click any milestone 01–09
           </span>
         </motion.div>
       </div>
