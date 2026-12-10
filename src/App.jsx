@@ -4,8 +4,8 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import AudienceSwitcher from "./components/AudienceSwitcher";
 import RoadmapScrubber from "./components/RoadmapScrubber";
-import PhotoGallery from "./components/PhotoGallery";
 import FirstVisitPass from "./components/FirstVisitPass";
+import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
 import PortalApp from "./components/PortalApp";
 
@@ -60,8 +60,8 @@ export default function App() {
               <Hero onBookGoal={scrollToPass} />
               <RoadmapScrubber />
               <AudienceSwitcher onRequestPass={scrollToPass} />
-              <PhotoGallery />
               <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
+              <LocationSection />
             </main>
             <LocationFooter onOpenPortal={openPortal} />
           </>

@@ -5,7 +5,6 @@ import { BRAND } from "../data/dhwajamData";
 const NAV_LINKS = [
   { label: "Programs", href: "#programs" },
   { label: "9-Step Method", href: "#roadmap" },
-  { label: "Gallery", href: "#gallery" },
   { label: "Location", href: "#location" },
 ];
 

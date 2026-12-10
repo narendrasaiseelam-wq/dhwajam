@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, ZoomIn } from "lucide-react";
 import { BRAND, GALLERY_ITEMS } from "../data/dhwajamData";
-import LightboxModal from "./common/LightboxModal";
+import LightboxModal from "./LightboxModal";
 
 export default function PhotoGallery() {
   const [lightboxIdx, setLightboxIdx] = useState(null);

@@ -1,13 +1,17 @@
 export const BRAND = {
   name: "DHWAJAM",
   subtitle: "Strength & Conditioning Centre",
-  address: "Botanical Garden, Kondapur, Gachibowli, Hyderabad",
+  address: "Inside Botanical Garden, Kondapur, Gachibowli, Hyderabad",
   mobileRaw: "919666692021",
   mobileDisplay: "9666692021",
   landlineDisplay: "040-29392021",
-  timings: "Shared on enquiry",
+  timings: "Shared on 1-on-1 enquiry",
   founderUrl: "https://lomadaraju.com/",
   logo: "/images/dhwajam-logo.png",
+  mapsDirectUrl:
+    "https://www.google.com/maps/search/?api=1&query=Sri+Kotla+Vijayabhaskara+Reddy+Botanical+Garden,+Kondapur,+Hyderabad",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Sri+Kotla+Vijayabhaskara+Reddy+Botanical+Garden,+Kondapur,+Hyderabad&output=embed",
 };
 
 export const HERO_GOALS = [

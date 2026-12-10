@@ -11,7 +11,9 @@ import { BRAND, HERO_GOALS } from "../data/dhwajamData";
 
 export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
+  const [videoFailed, setVideoFailed] = useState(false);
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
+  const showHeroVideo = Boolean(import.meta.env.VITE_HAS_HERO_VIDEO) && !videoFailed;
 
   // Subtle mouse-tilt / parallax depth for the Botanical Garden artwork
   const mouseX = useMotionValue(0);
@@ -158,11 +160,23 @@ export default function Hero({ onBookGoal }) {
                 transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
                 className="w-full flex items-center justify-center"
               >
-                <img
-                  src="/images/hero-botanical.png"
-                  alt="Dhwajam Botanical Garden coaching, yoga, and athletic movement sanctuary"
-                  className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
-                />
+                {showHeroVideo ? (
+                  <video
+                    src="/videos/hero-loop.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    onError={() => setVideoFailed(true)}
+                    className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
+                  />
+                ) : (
+                  <img
+                    src="/images/hero-botanical.png"
+                    alt="Dhwajam Botanical Garden coaching, yoga, and athletic movement sanctuary"
+                    className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
+                  />
+                )}
               </motion.div>
             </motion.div>
 
