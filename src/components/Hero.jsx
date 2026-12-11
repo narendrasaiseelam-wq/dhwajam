@@ -27,135 +27,108 @@ const DISCIPLINE_PINS = [
   },
 ];
 
+const CROSSFADE_SECONDS = 1.2;
+
 export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
-  const [canvasReady, setCanvasReady] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
 
-  const canvasRef = useRef(null);
+  const videoARef = useRef(null);
+  const videoBRef = useRef(null);
+
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
 
-  // Seamless 30fps forward-and-reverse (0 -> N -> 0) HTML5 Canvas Boomerang Loop
-  // Avoids browser H.264 reverse-seek stutter and eliminates any flash/opacity dip at the seam
+  // Forward-only dual-layer crossfade:
+  // Standby video always sits underneath at solid opacity: 1 (z-index: 1),
+  // while only the top active video (z-index: 2) fades from 1 -> 0 over its final 1.2s.
+  // Combined opacity is strictly 1.0 at every frame -> zero white flash and zero backward motion.
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const vidA = videoARef.current;
+    const vidB = videoBRef.current;
+    if (!vidA || !vidB) return;
 
     let cancelled = false;
     let rafId = null;
-    const frames = [];
+    let active = vidA;
+    let standby = vidB;
+    let fading = false;
 
-    const video = document.createElement("video");
-    video.src = "/videos/hero-living.mp4";
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.crossOrigin = "anonymous";
-
-    const TARGET_FPS = 30;
-    const FRAME_INTERVAL = 1000 / TARGET_FPS;
-    let lastCaptureTime = 0;
-    let sized = false;
-    let mode = "capturing"; // "capturing" -> "boomerang"
-
-    // Boomerang playback state
-    let frameIndex = 0;
-    let direction = -1; // Start reversing smoothly from N-1 -> 0 once forward pass ends
-    let lastRenderTime = 0;
-
-    const ensureSize = () => {
-      if (sized || !video.videoWidth || !video.videoHeight) return;
-      const maxWidth = 1280;
-      const scale = Math.min(1, maxWidth / video.videoWidth);
-      canvas.width = Math.round(video.videoWidth * scale);
-      canvas.height = Math.round(video.videoHeight * scale);
-      sized = true;
+    const configureInitialLayers = () => {
+      active.style.zIndex = "2";
+      active.style.opacity = "1";
+      standby.style.zIndex = "1";
+      standby.style.opacity = "1";
+      active.playbackRate = 1;
+      standby.playbackRate = 1;
+      active.play().catch(() => {});
     };
 
-    const drawLoop = (now) => {
+    const completeSwap = () => {
+      const oldActive = active;
+      active = standby;
+      standby = oldActive;
+      fading = false;
+
+      // New active is already at opacity 1 and playing smoothly; promote to top layer
+      active.style.zIndex = "2";
+      active.style.opacity = "1";
+
+      // Reset faded-out layer underneath and hold ready at 0
+      standby.style.zIndex = "1";
+      standby.pause();
+      standby.currentTime = 0;
+      standby.style.opacity = "1";
+    };
+
+    const tick = () => {
       if (cancelled) return;
 
-      if (mode === "capturing") {
-        if (video.readyState >= 2 && !video.paused && !video.ended) {
-          ensureSize();
-          if (sized && now - lastCaptureTime >= FRAME_INTERVAL) {
-            lastCaptureTime = now;
-            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const duration = active.duration;
+      if (Number.isFinite(duration) && duration > CROSSFADE_SECONDS + 0.2) {
+        const remaining = duration - active.currentTime;
 
-            // Store lightweight offscreen frame for silky reverse playback
-            const frameCanvas = document.createElement("canvas");
-            frameCanvas.width = canvas.width;
-            frameCanvas.height = canvas.height;
-            const fCtx = frameCanvas.getContext("2d");
-            if (fCtx) {
-              fCtx.drawImage(canvas, 0, 0);
-              frames.push(frameCanvas);
-            }
-
-            if (frames.length === 1) {
-              setCanvasReady(true);
-            }
-          }
+        if (!fading && remaining <= CROSSFADE_SECONDS) {
+          fading = true;
+          standby.currentTime = 0;
+          standby.style.opacity = "1";
+          standby.style.zIndex = "1";
+          standby.play().catch(() => {});
         }
-      } else if (mode === "boomerang" && frames.length > 1) {
-        if (now - lastRenderTime >= FRAME_INTERVAL) {
-          lastRenderTime = now;
-          const frame = frames[frameIndex];
-          if (frame) {
-            ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
-          }
 
-          frameIndex += direction;
-          if (frameIndex >= frames.length - 1) {
-            frameIndex = frames.length - 1;
-            direction = -1;
-          } else if (frameIndex <= 0) {
-            frameIndex = 0;
-            direction = 1;
+        if (fading) {
+          const nextOpacity = Math.max(0, Math.min(1, remaining / CROSSFADE_SECONDS));
+          active.style.opacity = String(nextOpacity);
+
+          if (remaining <= 0.04 || active.ended) {
+            completeSwap();
           }
         }
       }
 
-      rafId = window.requestAnimationFrame(drawLoop);
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    const onEnded = () => {
+    const onEndedFallback = () => {
       if (cancelled) return;
-      if (frames.length > 2) {
-        mode = "boomerang";
-        frameIndex = frames.length - 2;
-        direction = -1;
-        lastRenderTime = performance.now();
-      } else {
-        // Fallback if very few frames captured
-        video.currentTime = 0;
-        video.play().catch(() => {});
+      if (!fading) {
+        standby.currentTime = 0;
+        standby.play().catch(() => {});
       }
+      completeSwap();
     };
 
-    const onLoadedData = () => {
-      if (cancelled) return;
-      ensureSize();
-      video.play().catch(() => {});
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(drawLoop);
-      }
-    };
-
-    video.addEventListener("loadeddata", onLoadedData);
-    video.addEventListener("ended", onEnded);
-    video.load();
+    configureInitialLayers();
+    vidA.addEventListener("ended", onEndedFallback);
+    vidB.addEventListener("ended", onEndedFallback);
+    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       cancelled = true;
       if (rafId) window.cancelAnimationFrame(rafId);
-      video.removeEventListener("loadeddata", onLoadedData);
-      video.removeEventListener("ended", onEnded);
-      video.pause();
-      video.removeAttribute("src");
-      video.load();
-      frames.length = 0;
+      vidA.removeEventListener("ended", onEndedFallback);
+      vidB.removeEventListener("ended", onEndedFallback);
+      vidA.pause();
+      vidB.pause();
     };
   }, []);
 
@@ -164,30 +137,48 @@ export default function Hero({ onBookGoal }) {
       id="top"
       className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 min-h-[640px] lg:min-h-[700px] flex flex-col justify-between overflow-hidden"
     >
-      {/* Seamless Infinite Boomerang Background (Zero Flash, Zero Opacity Dip) */}
+      {/* Dual-Layer Forward-Only Seamless Crossfade Background (Zero Flash, Zero Reverse) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Static Poster Underlay Shown Until First Video Frame Buffers */}
-        <img
-          src="/images/hero-sanctuary.png"
-          alt="Botanical Garden movement sanctuary"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
-        />
+        {!videoFailed ? (
+          <>
+            <video
+              ref={videoARef}
+              muted
+              playsInline
+              preload="auto"
+              poster="/images/hero-sanctuary.png"
+              onError={() => setVideoFailed(true)}
+              className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+            >
+              <source src="/videos/hero-living.mp4" type="video/mp4" />
+            </video>
 
-        {/* Continuous 30fps Forward + Reverse Canvas Layer */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.09] ${
-            canvasReady ? "opacity-100" : "opacity-0"
-          }`}
-        />
+            <video
+              ref={videoBRef}
+              muted
+              playsInline
+              preload="auto"
+              poster="/images/hero-sanctuary.png"
+              onError={() => setVideoFailed(true)}
+              className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+            >
+              <source src="/videos/hero-living.mp4" type="video/mp4" />
+            </video>
+          </>
+        ) : (
+          <img
+            src="/images/hero-sanctuary.png"
+            alt="Botanical Garden movement sanctuary"
+            className="w-full h-full object-cover object-center scale-[1.09]"
+          />
+        )}
 
         {/* Tightened Directional Warm Ivory Contrast Wash */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5]/90 to-[#FAF8F5]/30 lg:bg-gradient-to-r lg:from-[#FAF8F5] lg:via-[#FAF8F5]/92 lg:via-38% lg:to-transparent lg:to-72%" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5]/90 to-[#FAF8F5]/30 lg:bg-gradient-to-r lg:from-[#FAF8F5] lg:via-[#FAF8F5]/92 lg:via-38% lg:to-transparent lg:to-72%" />
       </div>
 
       {/* Foreground Content Layer (pt-24 clears sticky navbar cleanly) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 pb-8 sm:pt-24 sm:pb-10 w-full flex-1 flex flex-col justify-between gap-10">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-24 pb-8 sm:pt-24 sm:pb-10 w-full flex-1 flex flex-col justify-between gap-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Sharp Readable Copy & Interactive Goal Pills */}
           <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
