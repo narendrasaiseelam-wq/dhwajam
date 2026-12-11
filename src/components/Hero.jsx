@@ -29,96 +29,158 @@ const DISCIPLINE_PINS = [
 
 export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [activeSlot, setActiveSlot] = useState("A");
+  const [canvasReady, setCanvasReady] = useState(false);
 
-  const videoARef = useRef(null);
-  const videoBRef = useRef(null);
-  const crossfadingRef = useRef(false);
-
+  const canvasRef = useRef(null);
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
 
-  // Start primary layer A cleanly on mount
+  // Seamless 30fps forward-and-reverse (0 -> N -> 0) HTML5 Canvas Boomerang Loop
+  // Avoids browser H.264 reverse-seek stutter and eliminates any flash/opacity dip at the seam
   useEffect(() => {
-    const vidA = videoARef.current;
-    if (!vidA) return;
-    vidA.play().catch(() => {});
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let cancelled = false;
+    let rafId = null;
+    const frames = [];
+
+    const video = document.createElement("video");
+    video.src = "/videos/hero-living.mp4";
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.crossOrigin = "anonymous";
+
+    const TARGET_FPS = 30;
+    const FRAME_INTERVAL = 1000 / TARGET_FPS;
+    let lastCaptureTime = 0;
+    let sized = false;
+    let mode = "capturing"; // "capturing" -> "boomerang"
+
+    // Boomerang playback state
+    let frameIndex = 0;
+    let direction = -1; // Start reversing smoothly from N-1 -> 0 once forward pass ends
+    let lastRenderTime = 0;
+
+    const ensureSize = () => {
+      if (sized || !video.videoWidth || !video.videoHeight) return;
+      const maxWidth = 1280;
+      const scale = Math.min(1, maxWidth / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+      sized = true;
+    };
+
+    const drawLoop = (now) => {
+      if (cancelled) return;
+
+      if (mode === "capturing") {
+        if (video.readyState >= 2 && !video.paused && !video.ended) {
+          ensureSize();
+          if (sized && now - lastCaptureTime >= FRAME_INTERVAL) {
+            lastCaptureTime = now;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Store lightweight offscreen frame for silky reverse playback
+            const frameCanvas = document.createElement("canvas");
+            frameCanvas.width = canvas.width;
+            frameCanvas.height = canvas.height;
+            const fCtx = frameCanvas.getContext("2d");
+            if (fCtx) {
+              fCtx.drawImage(canvas, 0, 0);
+              frames.push(frameCanvas);
+            }
+
+            if (frames.length === 1) {
+              setCanvasReady(true);
+            }
+          }
+        }
+      } else if (mode === "boomerang" && frames.length > 1) {
+        if (now - lastRenderTime >= FRAME_INTERVAL) {
+          lastRenderTime = now;
+          const frame = frames[frameIndex];
+          if (frame) {
+            ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+          }
+
+          frameIndex += direction;
+          if (frameIndex >= frames.length - 1) {
+            frameIndex = frames.length - 1;
+            direction = -1;
+          } else if (frameIndex <= 0) {
+            frameIndex = 0;
+            direction = 1;
+          }
+        }
+      }
+
+      rafId = window.requestAnimationFrame(drawLoop);
+    };
+
+    const onEnded = () => {
+      if (cancelled) return;
+      if (frames.length > 2) {
+        mode = "boomerang";
+        frameIndex = frames.length - 2;
+        direction = -1;
+        lastRenderTime = performance.now();
+      } else {
+        // Fallback if very few frames captured
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }
+    };
+
+    const onLoadedData = () => {
+      if (cancelled) return;
+      ensureSize();
+      video.play().catch(() => {});
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(drawLoop);
+      }
+    };
+
+    video.addEventListener("loadeddata", onLoadedData);
+    video.addEventListener("ended", onEnded);
+    video.load();
+
+    return () => {
+      cancelled = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      video.removeEventListener("loadeddata", onLoadedData);
+      video.removeEventListener("ended", onEnded);
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      frames.length = 0;
+    };
   }, []);
-
-  const triggerCrossfade = (currentSlot) => {
-    if (crossfadingRef.current) return;
-    const nextSlot = currentSlot === "A" ? "B" : "A";
-    const nextVideo = nextSlot === "A" ? videoARef.current : videoBRef.current;
-    if (!nextVideo) return;
-
-    crossfadingRef.current = true;
-    nextVideo.currentTime = 0;
-    nextVideo.play().catch(() => {});
-    setActiveSlot(nextSlot);
-
-    setTimeout(() => {
-      crossfadingRef.current = false;
-    }, 950);
-  };
-
-  const handleTimeUpdate = (slot) => {
-    if (slot !== activeSlot || crossfadingRef.current) return;
-    const video = slot === "A" ? videoARef.current : videoBRef.current;
-    if (!video || !Number.isFinite(video.duration) || video.duration <= 1.2) return;
-
-    if (video.duration - video.currentTime <= 0.85) {
-      triggerCrossfade(slot);
-    }
-  };
 
   return (
     <section
       id="top"
       className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 min-h-[640px] lg:min-h-[700px] flex flex-col justify-between overflow-hidden"
     >
-      {/* Dual-Layer Seamless Crossfade Ambient Video + Corner Crop */}
+      {/* Seamless Infinite Boomerang Background (Zero Flash, Zero Opacity Dip) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {!videoFailed ? (
-          <>
-            <video
-              ref={videoARef}
-              muted
-              playsInline
-              preload="auto"
-              poster="/images/hero-sanctuary.png"
-              onTimeUpdate={() => handleTimeUpdate("A")}
-              onEnded={() => triggerCrossfade("A")}
-              onError={() => setVideoFailed(true)}
-              className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.09] transition-opacity duration-[800ms] ease-in-out ${
-                activeSlot === "A" ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <source src="/videos/hero-living.mp4" type="video/mp4" />
-            </video>
+        {/* Static Poster Underlay Shown Until First Video Frame Buffers */}
+        <img
+          src="/images/hero-sanctuary.png"
+          alt="Botanical Garden movement sanctuary"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+        />
 
-            <video
-              ref={videoBRef}
-              muted
-              playsInline
-              preload="auto"
-              poster="/images/hero-sanctuary.png"
-              onTimeUpdate={() => handleTimeUpdate("B")}
-              onEnded={() => triggerCrossfade("B")}
-              onError={() => setVideoFailed(true)}
-              className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.09] transition-opacity duration-[800ms] ease-in-out ${
-                activeSlot === "B" ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <source src="/videos/hero-living.mp4" type="video/mp4" />
-            </video>
-          </>
-        ) : (
-          <img
-            src="/images/hero-sanctuary.png"
-            alt="Botanical Garden movement sanctuary"
-            className="w-full h-full object-cover object-center scale-[1.09]"
-          />
-        )}
+        {/* Continuous 30fps Forward + Reverse Canvas Layer */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-cover object-center scale-[1.09] ${
+            canvasReady ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
         {/* Tightened Directional Warm Ivory Contrast Wash */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5]/90 to-[#FAF8F5]/30 lg:bg-gradient-to-r lg:from-[#FAF8F5] lg:via-[#FAF8F5]/92 lg:via-38% lg:to-transparent lg:to-72%" />
