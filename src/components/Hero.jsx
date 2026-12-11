@@ -1,11 +1,5 @@
 import { useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
 import { BRAND, HERO_GOALS } from "../data/dhwajamData";
 
@@ -13,43 +7,48 @@ export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
   const [videoFailed, setVideoFailed] = useState(false);
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
-  const showHeroVideo = Boolean(import.meta.env.VITE_HAS_HERO_VIDEO) && !videoFailed;
-
-  // Subtle mouse-tilt / parallax depth for the Botanical Garden artwork
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
-  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
-  const parallaxX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
-  const parallaxY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
 
   return (
     <section
       id="top"
-      className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-10 sm:py-16 lg:py-20 overflow-hidden"
+      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 min-h-[620px] lg:min-h-[680px] flex flex-col justify-between overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Staggered Entrance */}
+      {/* Full-Bleed Ambient Video + Corner Crop (Hides Corner Watermarks) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {!videoFailed ? (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster="/images/hero-sanctuary.png"
+            onError={() => setVideoFailed(true)}
+            className="w-full h-full object-cover object-center scale-[1.09]"
+          >
+            <source src="/videos/hero-living.mp4" type="video/mp4" />
+          </video>
+        ) : (
+          <img
+            src="/images/hero-sanctuary.png"
+            alt="Botanical Garden movement sanctuary"
+            className="w-full h-full object-cover object-center scale-[1.09]"
+          />
+        )}
+
+        {/* Warm Ivory Directional Contrast Wash */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/95 via-[#FAF8F5]/85 to-[#FAF8F5]/40 lg:bg-gradient-to-r lg:from-[#FAF8F5]/95 lg:via-[#FAF8F5]/80 lg:to-[#FAF8F5]/15" />
+      </div>
+
+      {/* Foreground Content Layer */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-8 sm:pt-16 sm:pb-10 w-full flex-1 flex flex-col justify-between gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          {/* Left Column: Sharp Readable Copy & Interactive Goal Pills */}
           <div className="lg:col-span-6 space-y-6">
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="font-heading text-4xl sm:text-5xl lg:text-[3.45rem] font-extrabold text-[#173A2E] leading-[1.08]"
+              className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#173A2E] leading-[1.07]"
             >
               Strength for Life. Move Better.{" "}
               <span className="text-[#1F4E3D]">Perform at Your Best.</span>
@@ -59,7 +58,7 @@ export default function Hero({ onBookGoal }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1 }}
-              className="text-base sm:text-lg text-[#252A27]/80 leading-relaxed max-w-xl"
+              className="text-base sm:text-lg text-[#252A27]/85 leading-relaxed max-w-xl font-medium"
             >
               Personal 1-on-1 coaching inside Botanical Garden, Kondapur, Hyderabad. Focused
               physical conditioning, pain-free mobility, and natural athletic development.
@@ -84,7 +83,7 @@ export default function Hero({ onBookGoal }) {
                       className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                         isActive
                           ? "text-white border-[#1F4E3D]"
-                          : "bg-white text-[#252A27] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/45"
+                          : "bg-white/95 text-[#252A27] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/45 shadow-2xs"
                       }`}
                     >
                       {isActive && (
@@ -108,7 +107,7 @@ export default function Hero({ onBookGoal }) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
                     transition={{ duration: 0.22 }}
-                    className="text-sm sm:text-base text-[#252A27]/75 leading-relaxed max-w-xl"
+                    className="text-sm sm:text-base text-[#252A27]/85 leading-relaxed max-w-xl"
                   >
                     {activeGoal.takeaway}
                   </motion.p>
@@ -126,7 +125,7 @@ export default function Hero({ onBookGoal }) {
               <button
                 type="button"
                 onClick={() => onBookGoal(activeGoal.passGoal)}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-7 py-4 text-sm sm:text-base font-semibold transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-7 py-4 text-sm sm:text-base font-semibold transition-all hover:-translate-y-0.5 cursor-pointer shadow-md"
               >
                 <span>Book Your 1-on-1 Session</span>
                 <ArrowRight className="w-4 h-4" />
@@ -136,7 +135,7 @@ export default function Hero({ onBookGoal }) {
                 href={BRAND.founderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white hover:bg-[#EEF3EF] text-[#173A2E] border border-[#1F4E3D]/20 px-6 py-4 text-sm sm:text-base font-semibold transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/95 hover:bg-[#EEF3EF] text-[#173A2E] border border-[#1F4E3D]/20 px-6 py-4 text-sm sm:text-base font-semibold transition-colors shadow-2xs"
               >
                 <span>Meet Coach Raju (lomadaraju.com)</span>
                 <ArrowUpRight className="w-4 h-4 text-[#C88A4A]" />
@@ -144,91 +143,35 @@ export default function Hero({ onBookGoal }) {
             </motion.div>
           </div>
 
-          {/* Right Column: Seamless Botanical Garden Artwork + Parallax Depth + Outer Badges */}
-          <div
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{ perspective: 900 }}
-            className="lg:col-span-6 relative pt-10 pb-10 sm:py-10 px-2"
-          >
-            <motion.div
-              style={{ rotateX, rotateY, x: parallaxX, y: parallaxY }}
-              className="relative w-full flex items-center justify-center"
-            >
-              <motion.div
-                animate={{ y: [-6, 6, -6] }}
-                transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
-                className="w-full flex items-center justify-center"
-              >
-                {showHeroVideo ? (
-                  <video
-                    src="/videos/hero-loop.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    onError={() => setVideoFailed(true)}
-                    className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
-                  />
-                ) : (
-                  <img
-                    src="/images/hero-botanical.png"
-                    alt="Dhwajam Botanical Garden coaching, yoga, and athletic movement sanctuary"
-                    className="w-full max-w-[620px] h-auto object-contain mix-blend-multiply select-none"
-                  />
-                )}
-              </motion.div>
-            </motion.div>
-
-            {/* 3 Staggered Floating Status Badges Around Outer Canopy/Corners */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: [0, -4, 0] }}
-              transition={{
-                opacity: { duration: 0.45, delay: 0.2 },
-                y: { duration: 4.6, repeat: Infinity, ease: "easeInOut" },
-              }}
-              className="absolute top-0 left-2 sm:top-2 sm:left-3 inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-xs border border-[#1F4E3D]/15 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
-            >
+          {/* Right Column: Clean Bottom-Right Sanctuary Badges Tucked Along Edge */}
+          <div className="lg:col-span-6 flex flex-wrap items-center justify-start lg:justify-end gap-2.5 pt-4 lg:pt-0 lg:self-end">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-xs border border-[#1F4E3D]/15 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#1F4E3D]" />
               <span>Coach Lomada Raju • NIS S&amp;C</span>
-            </motion.div>
+            </span>
 
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: [0, 4, 0] }}
-              transition={{
-                opacity: { duration: 0.45, delay: 0.3 },
-                y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
-              }}
-              className="absolute top-0 right-2 sm:top-2 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#C88A4A]/40 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm"
-            >
-              <span>1-on-1 Assessment</span>
-            </motion.div>
+            <span className="inline-flex items-center rounded-full bg-white/92 backdrop-blur-xs border border-[#C88A4A]/40 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold text-[#173A2E] shadow-sm">
+              1-on-1 Assessment
+            </span>
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: [0, -3, 0] }}
-              transition={{
-                opacity: { duration: 0.45, delay: 0.4 },
-                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
-              }}
-              className="absolute bottom-0 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:bottom-2 sm:right-3 inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-1.5 text-[11px] sm:text-xs font-semibold shadow-md whitespace-nowrap"
-            >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D]/95 backdrop-blur-xs text-white px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold shadow-sm">
               <MapPin className="w-3.5 h-3.5 text-[#C88A4A]" />
               <span>Botanical Garden, Hyderabad</span>
-            </motion.div>
+            </span>
           </div>
         </div>
 
         {/* Bottom Trust Strip */}
-        <div className="mt-10 pt-6 border-t border-[#1F4E3D]/10 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
+        <div className="pt-5 border-t border-[#1F4E3D]/15 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
           {[
             "2010+ Established",
             "SAI & NIS Patiala Certified",
             "9-Step Individual Progress",
           ].map((item) => (
-            <span key={item} className="inline-flex items-center gap-2">
+            <span
+              key={item}
+              className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5]/80 backdrop-blur-xs px-3 py-1"
+            >
               <CheckCircle2 className="w-4 h-4 text-[#C88A4A]" />
               <span>{item}</span>
             </span>
