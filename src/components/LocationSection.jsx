@@ -21,10 +21,10 @@ export default function LocationSection() {
             <div className="space-y-6">
               <div>
                 <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-                  VISIT DHWAJAM
+                  LOCATION &amp; CONTACT
                 </span>
                 <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E] leading-tight">
-                  Inside Botanical Garden, Kondapur.
+                  Train Inside Nature at Botanical Garden.
                 </h2>
               </div>
 
@@ -38,7 +38,8 @@ export default function LocationSection() {
                       Address
                     </span>
                     <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#173A2E] leading-snug">
-                      {BRAND.address}
+                      Inside Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Gachibowli,
+                      Hyderabad
                     </p>
                   </div>
                 </div>
@@ -86,7 +87,7 @@ export default function LocationSection() {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-7 py-4 text-sm font-semibold transition-all hover:-translate-y-0.5 shadow-sm"
               >
-                <span>Open in Google Maps</span>
+                <span>Open Directions in Google Maps</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
