@@ -121,18 +121,16 @@ export default function LocationSection() {
             </div>
           </div>
 
-          {/* Right Column: Theme-Matched Interactive Google Map */}
-          <div className="lg:col-span-7 p-4 sm:p-6 bg-[#FAF8F5] border-t lg:border-t-0 lg:border-l border-[#1F4E3D]/12 flex flex-col">
-            <div className="flex-1 min-h-[340px] sm:min-h-[400px] rounded-3xl border-2 border-[#1F4E3D]/20 bg-[#EEF3EF] overflow-hidden shadow-inner">
-              <iframe
-                title="Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Hyderabad"
-                src={BRAND.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[340px] sm:min-h-[400px] border-0 saturate-[0.85] contrast-[0.95]"
-                allowFullScreen
-              />
-            </div>
+          {/* Right Column: Full-Bleed Edge-to-Edge Interactive Google Map */}
+          <div className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-[#1F4E3D]/12 w-full overflow-hidden bg-[#EEF3EF]">
+            <iframe
+              title="Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Hyderabad"
+              src={BRAND.mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full h-[280px] sm:h-[360px] lg:h-full lg:min-h-[420px] block border-0 saturate-[0.85] contrast-[0.95]"
+              allowFullScreen
+            />
           </div>
         </motion.div>
 
@@ -161,8 +159,9 @@ export default function LocationSection() {
               const isOpen = openFaqIdx === idx;
               return (
                 <div key={item.q} className="py-3.5 first:pt-0 last:pb-0">
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
                     className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
@@ -175,7 +174,7 @@ export default function LocationSection() {
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
-                  </button>
+                  </motion.button>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (

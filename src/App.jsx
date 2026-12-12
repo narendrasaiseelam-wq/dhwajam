@@ -20,6 +20,7 @@ export default function App() {
   const [portalKey, setPortalKey] = useState(0);
   const [passGoal, setPassGoal] = useState("Back/Neck Relief");
   const [showMobileBar, setShowMobileBar] = useState(false);
+  const [isBookInView, setIsBookInView] = useState(false);
 
   useEffect(() => {
     if (view !== "public") return undefined;
@@ -29,7 +30,23 @@ export default function App() {
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    const bookEl = document.getElementById("book");
+    let observer = null;
+    if (bookEl && "IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          setIsBookInView(entries[0]?.isIntersecting ?? false);
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(bookEl);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (observer) observer.disconnect();
+    };
   }, [view]);
 
   const openPortal = () => {
@@ -71,7 +88,7 @@ export default function App() {
             onBackToWebsite={backToPublic}
           />
         ) : (
-          <div className="pb-20 md:pb-0">
+          <div>
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
               <Hero onBookGoal={scrollToPass} />
@@ -87,9 +104,9 @@ export default function App() {
             </main>
             <LocationFooter onOpenPortal={openPortal} />
 
-            {/* Mobile-Only Sticky Bottom Action Bar (fades in after scrolling past Hero) */}
+            {/* Mobile-Only Sticky Bottom Action Bar (fades in after Hero, auto-hides while viewing #book) */}
             <AnimatePresence>
-              {showMobileBar && (
+              {showMobileBar && !isBookInView && (
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}

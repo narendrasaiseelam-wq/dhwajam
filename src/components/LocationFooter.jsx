@@ -4,7 +4,7 @@ import { BRAND } from "../data/dhwajamData";
 export default function LocationFooter({ onOpenPortal }) {
   return (
     <footer className="bg-[#173A2E] text-[#FAF8F5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 md:pb-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         {/* Identity & Address */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">

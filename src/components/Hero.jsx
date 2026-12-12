@@ -202,90 +202,18 @@ export default function Hero({ onBookGoal }) {
       {/* Foreground Content Layer */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-24 md:pb-10 w-full flex-1 flex flex-col justify-between gap-7 md:gap-10">
         {/* Mobile-Only Vibrant Sanctuary Video Window (< md) */}
-        <div className="md:hidden space-y-3">
+        <div className="md:hidden">
           <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/18 shadow-md bg-[#173A2E]">
             <DualLayerSanctuaryVideo />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#173A2E]/70 to-transparent pointer-events-none" />
-            <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#C88A4A]/50 px-3 py-1 text-[10px] font-extrabold tracking-[0.14em] uppercase text-[#8A5A25] shadow-xs">
-              <MapPin className="w-3 h-3 text-[#C88A4A]" />
-              <span>BOTANICAL GARDEN • HYDERABAD</span>
-            </div>
-            {/* Mobile Interactive Discipline Pills tucked cleanly along bottom */}
-            <div className="absolute inset-x-2.5 bottom-2.5 z-10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {DISCIPLINE_PINS.map((pin) => {
-                const isOpen = activePinId === pin.id;
-                const isHighlighted = isOpen || pin.activeFor.includes(selectedId);
-                return (
-                  <button
-                    key={pin.id}
-                    type="button"
-                    onClick={() => handlePinClick(pin)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold backdrop-blur-md border transition-colors cursor-pointer ${
-                      isOpen
-                        ? "bg-[#173A2E] text-white border-[#C88A4A]"
-                        : isHighlighted
-                          ? "bg-[#FAF8F5] text-[#173A2E] border-[#C88A4A]"
-                          : "bg-[#FAF8F5]/88 text-[#252A27] border-white/60"
-                    }`}
-                  >
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        isHighlighted ? "bg-[#C88A4A]" : "bg-[#1F4E3D]"
-                      }`}
-                    />
-                    <span>{pin.shortLabel}</span>
-                  </button>
-                );
-              })}
+            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#173A2E]/65 to-transparent pointer-events-none" />
+            {/* Single Clean Centered Glass-Ivory Pill (Zero Clipping at 375px) */}
+            <div className="absolute inset-x-3 bottom-3 z-10 flex justify-center">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#C88A4A]/50 px-3.5 py-1.5 text-[11px] font-bold text-[#173A2E] shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-[#C88A4A] shrink-0" />
+                <span>Live at Botanical Garden • Kondapur</span>
+              </div>
             </div>
           </div>
-
-          {/* Mobile Sanctuary Focus Popover (renders cleanly below video window without overlapping text) */}
-          <AnimatePresence>
-            {activePin && (
-              <motion.div
-                key={`mob-${activePin.id}`}
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                className="rounded-2xl bg-white border border-[#1F4E3D]/20 shadow-md p-4 space-y-2.5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#C88A4A]">
-                      <Sparkles className="w-3 h-3" />
-                      <span>SANCTUARY FOCUS</span>
-                    </span>
-                    <h3 className="font-heading text-sm font-extrabold text-[#173A2E]">
-                      {activePin.label}
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActivePinId(null)}
-                    aria-label="Close focus details"
-                    className="w-8 h-8 rounded-full bg-[#EEF3EF] flex items-center justify-center text-[#173A2E] cursor-pointer shrink-0"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <p className="text-xs text-[#252A27]/85 leading-relaxed">
-                  {activePin.howCoachTrains}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActivePinId(null);
-                    onBookGoal(activePin.passGoal);
-                  }}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] text-white px-4 py-2.5 text-xs font-bold cursor-pointer"
-                >
-                  <span>Book This Focus</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">

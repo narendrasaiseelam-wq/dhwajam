@@ -352,6 +352,7 @@ export default function Programs({ onRequestPass }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.12 }}
                   whileHover={{ y: -8, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
                     duration: 0.4,
