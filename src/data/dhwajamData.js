@@ -116,56 +116,74 @@ export const ROADMAP_STEPS = [
   {
     step: "01",
     name: "Assess",
+    cadence: "Session 1 • 60 Minutes",
     callout:
-      "Comprehensive 60-min personal movement, posture, and baseline review with Coach Raju.",
+      "Coach Raju evaluates your spine posture, joint mobility, breathing mechanics, injury history, and daily stamina in a calm 1-on-1 checkup.",
+    deliverable: "Baseline Movement & Posture Report",
   },
   {
     step: "02",
     name: "Analyse",
+    cadence: "Within 24 Hours",
     callout:
-      "Interpret baseline data to spot strengths, imbalances, and key areas to improve.",
+      "Your baseline findings are mapped to spot hidden stiffness, left-right imbalances, and the root cause behind fatigue or recurring pain.",
+    deliverable: "Clear Priority Focus Breakdown",
   },
   {
     step: "03",
     name: "Plan",
+    cadence: "Week 1 Onboarding",
     callout:
-      "Design a personalised training plan with clear methods, timelines, and daily focus.",
+      "Coach Raju builds a realistic training schedule, practical home-cooked Indian diet blueprint, and hydration target around your daily life.",
+    deliverable: "Custom Diet & Hydration Plan + Member Portal Login",
   },
   {
     step: "04",
     name: "Train",
+    cadence: "2–4 Sessions / Week",
     callout:
-      "Execute structured sessions with proper technique, discipline, and steady progression.",
+      "Execute guided 1-on-1 strength, sports yoga, and conditioning sessions with crisp technique, zero ego-lifting, and steady progression.",
+    deliverable: "Guided In-Person or Live Online Coaching",
   },
   {
     step: "05",
     name: "Monitor",
+    cadence: "Daily & Bi-Weekly",
     callout:
-      "Track workload, consistency, and feedback so every week stays on target.",
+      "Log your daily mobility drills, meal habits, and hydration in seconds inside the Dhwajam Portal so Coach Raju sees your real consistency.",
+    deliverable: "Live Consistency Score & Portal Progress Log",
   },
   {
     step: "06",
     name: "Recover",
+    cadence: "Every Training Cycle",
     callout:
-      "Restore body and mind through sleep, nutrition, mobility, and active recovery.",
+      "Pair physical effort with structured nasal breathwork, evening joint decompression, and restorative sleep routines so your body rebuilds stronger.",
+    deliverable: "Evening Mobility & Breathwork Recovery Cues",
   },
   {
     step: "07",
     name: "Adapt",
+    cadence: "Every 2–4 Weeks",
     callout:
-      "Adjust and refine training load based on how your body responds and grows.",
+      "As stiffness fades and strength climbs, Coach Raju smoothly adjusts your drills, workload, and nutrition—never letting you plateau.",
+    deliverable: "Updated Exercise & Diet Revisions in Portal",
   },
   {
     step: "08",
     name: "Perform",
+    cadence: "Months 2–3+",
     callout:
-      "Deliver peak readiness, stamina, and movement confidence when it counts.",
+      "Translate gym-free strength into real life—whether pain-free surgical shifts, calmer leadership days, or sharper match-day agility.",
+    deliverable: "Peak Readiness & Pain-Free Stamina",
   },
   {
     step: "09",
-    name: "Review",
+    name: "Sustain",
+    cadence: "Long-Term Longevity",
     callout:
-      "Review results, reassess goals, and begin the next cycle stronger than before.",
+      "Re-assess your baseline scores, celebrate measurable gains, and lock in sustainable movement and nutrition habits for life.",
+    deliverable: "Re-Assessment Comparison & Next-Phase Blueprint",
   },
 ];
 

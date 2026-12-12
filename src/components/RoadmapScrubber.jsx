@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Activity,
   BarChart3,
   CheckCircle2,
   ClipboardCheck,
+  Clock,
   Compass,
   Dumbbell,
+  Gift,
   HeartHandshake,
+  Pause,
+  Play,
   RefreshCw,
   SlidersHorizontal,
   Trophy,
@@ -26,7 +30,7 @@ const STEP_ICONS = [
   RefreshCw,
 ];
 
-// Y positions along a smooth undulating wave inside a 1000x120 viewBox
+// Y positions along a smooth undulating wave inside a 1000x110 viewBox
 const WAVE_POINTS = [
   { x: 55, y: 74, mt: 26 },
   { x: 166, y: 34, mt: 2 },
@@ -41,18 +45,51 @@ const WAVE_POINTS = [
 
 export default function RoadmapScrubber() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    if (!isPlaying) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % ROADMAP_STEPS.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
+
+  const handleManualStep = (idx) => {
+    setIsPlaying(false);
+    setActiveIdx(idx);
+  };
+
   const current = ROADMAP_STEPS[activeIdx];
 
   return (
-    <section id="roadmap" className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-16 sm:py-24">
+    <section
+      id="roadmap"
+      className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-16 sm:py-24 scroll-mt-20"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="max-w-2xl">
-          <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-            9-STEP WAVE ROADMAP
-          </span>
-          <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E]">
-            Assess to Review. An organic path to lasting progress.
-          </h2>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+          <div className="max-w-2xl">
+            <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
+              9-STEP WAVE ROADMAP
+            </span>
+            <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E]">
+              Assess to Sustain. An organic path to lasting progress.
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsPlaying((p) => !p)}
+            className={`inline-flex items-center justify-center gap-2 self-start sm:self-end rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+              isPlaying
+                ? "bg-[#C88A4A] text-[#173A2E] border-[#C88A4A] shadow-sm"
+                : "bg-white text-[#1F4E3D] border-[#1F4E3D]/25 hover:border-[#1F4E3D]"
+            }`}
+          >
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            <span>{isPlaying ? "Pause Guided Tour" : "Play Guided Tour"}</span>
+          </button>
         </div>
 
         {/* Desktop: Smooth Thick Sage-Green SVG Wave Path + Warm Amber Milestone Nodes */}
@@ -101,7 +138,7 @@ export default function RoadmapScrubber() {
                 <motion.button
                   key={item.step}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => handleManualStep(idx)}
                   style={{ marginTop: `${WAVE_POINTS[idx].mt}px` }}
                   whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.95 }}
@@ -157,7 +194,7 @@ export default function RoadmapScrubber() {
                 key={item.step}
                 type="button"
                 whileTap={{ scale: 0.96 }}
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => handleManualStep(idx)}
                 className={`rounded-2xl p-3 text-left border transition-colors cursor-pointer ${
                   isActive
                     ? "bg-[#1F4E3D] text-white border-[#C88A4A]"
@@ -177,25 +214,51 @@ export default function RoadmapScrubber() {
           })}
         </div>
 
-        {/* Crisp Floating Callout Card with Spring Transition */}
+        {/* Upgraded Rich Detail Panel */}
         <motion.div
           key={current.step}
-          initial={{ opacity: 0, y: 12, scale: 0.98 }}
+          initial={{ opacity: 0, y: 12, scale: 0.99 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 280, damping: 24 }}
-          className="mt-10 rounded-3xl bg-white border border-[#1F4E3D]/15 shadow-sm p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="mt-10 rounded-3xl bg-white border border-[#1F4E3D]/15 shadow-sm p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
         >
-          <div className="space-y-1">
-            <span className="inline-block rounded-full bg-[#EEF3EF] text-[#1F4E3D] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider">
-              STEP {current.step}: {current.name.toUpperCase()}
+          {/* Left: Milestone Title, Cadence & What Happens */}
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-block rounded-full bg-[#1F4E3D] text-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider">
+                STEP {current.step}: {current.name.toUpperCase()}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5] border border-[#1F4E3D]/15 px-3 py-1 text-xs font-bold text-[#747B76]">
+                <Clock className="w-3.5 h-3.5 text-[#C88A4A]" />
+                <span>{current.cadence}</span>
+              </span>
+            </div>
+
+            <div>
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-[#747B76]">
+                What Happens in This Step
+              </span>
+              <p className="mt-1 text-base sm:text-lg font-semibold text-[#173A2E] leading-relaxed">
+                {current.callout}
+              </p>
+            </div>
+          </div>
+
+          {/* Right: What You Receive Deliverable Card */}
+          <div className="lg:col-span-5 rounded-2xl bg-[#EEF3EF] border border-[#1F4E3D]/15 p-5 space-y-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#1F4E3D]">
+              <Gift className="w-4 h-4 text-[#C88A4A]" />
+              <span>What You Receive</span>
             </span>
-            <p className="pt-2 text-base sm:text-lg font-semibold text-[#173A2E] leading-relaxed">
-              {current.callout}
+            <p className="font-heading text-base sm:text-lg font-extrabold text-[#173A2E]">
+              {current.deliverable}
+            </p>
+            <p className="text-xs text-[#52635C]">
+              {isPlaying
+                ? "Guided tour playing — click any milestone 01–09 to inspect manually."
+                : "Click any milestone 01–09 or tap Play Guided Tour above."}
             </p>
           </div>
-          <span className="text-xs font-bold text-[#C88A4A] shrink-0">
-            Click any milestone 01–09
-          </span>
         </motion.div>
       </div>
     </section>

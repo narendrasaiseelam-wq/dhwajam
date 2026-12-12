@@ -2,8 +2,10 @@ import { useState } from "react";
 import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import DhwajamDifference from "./components/DhwajamDifference";
 import AudienceSwitcher from "./components/AudienceSwitcher";
 import RoadmapScrubber from "./components/RoadmapScrubber";
+import StrengthEcosystem from "./components/StrengthEcosystem";
 import FirstVisitPass from "./components/FirstVisitPass";
 import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
@@ -55,8 +57,13 @@ export default function App() {
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
               <Hero onBookGoal={scrollToPass} />
+              <DhwajamDifference />
               <RoadmapScrubber />
               <AudienceSwitcher onRequestPass={scrollToPass} />
+              <StrengthEcosystem
+                onOpenPortal={openPortal}
+                onBookSession={() => scrollToPass()}
+              />
               <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
               <LocationSection />
             </main>

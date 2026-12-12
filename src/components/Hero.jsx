@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, MapPin, Sparkles, X } from "lucide-react";
 import { BRAND, HERO_GOALS } from "../data/dhwajamData";
 
 const DISCIPLINE_PINS = [
@@ -8,22 +8,34 @@ const DISCIPLINE_PINS = [
     id: "mobility-posture",
     label: "1-on-1 Mobility & Posture",
     targetGoalId: "mobility",
+    passGoal: "Back/Neck Relief",
     activeFor: ["mobility", "executive"],
     desktopPos: "lg:top-6 lg:left-4",
+    howCoachTrains:
+      "Coach Raju screens spinal alignment, hip-flexor range, and shoulder mechanics—then prescribes targeted decompression and stability drills.",
+    bestFor: "Doctors, desk professionals, parents & anyone tired of daily neck, back, or knee stiffness.",
   },
   {
     id: "sports-yoga",
     label: "Sports Yoga & Breathwork",
-    targetGoalId: "mobility",
-    activeFor: ["mobility"],
+    targetGoalId: "executive",
+    passGoal: "General Strength",
+    activeFor: ["mobility", "executive"],
     desktopPos: "lg:top-16 lg:right-4",
+    howCoachTrains:
+      "Blends M.Sc. Sports Yoga postures with structured nasal breathing under fresh morning air to calm the nervous system and restore joint ease.",
+    bestFor: "IAS/IPS officers, leaders, and busy adults seeking deep sleep, calm focus, and sustainable energy.",
   },
   {
     id: "strength-agility",
     label: "Functional Strength & Agility",
     targetGoalId: "athletic",
+    passGoal: "Sports Performance",
     activeFor: ["athletic", "youth"],
     desktopPos: "lg:bottom-4 lg:right-6",
+    howCoachTrains:
+      "Applies SAI & NIS Patiala strength science—building unilateral power, clean landing mechanics, and injury-proof stamina without ego-lifting.",
+    bestFor: "Competitive athletes, sports teams, and youth/students (ages 6–18) building lifelong athleticism.",
   },
 ];
 
@@ -31,17 +43,18 @@ const CROSSFADE_SECONDS = 1.2;
 
 export default function Hero({ onBookGoal }) {
   const [selectedId, setSelectedId] = useState(HERO_GOALS[0].id);
+  const [activePinId, setActivePinId] = useState(null);
   const [videoFailed, setVideoFailed] = useState(false);
 
   const videoARef = useRef(null);
   const videoBRef = useRef(null);
 
   const activeGoal = HERO_GOALS.find((g) => g.id === selectedId) || HERO_GOALS[0];
+  const activePin = DISCIPLINE_PINS.find((p) => p.id === activePinId) || null;
 
   // Forward-only dual-layer crossfade:
-  // Standby video always sits underneath at solid opacity: 1 (z-index: 1),
+  // Standby video sits underneath at solid opacity: 1 (z-index: 1),
   // while only the top active video (z-index: 2) fades from 1 -> 0 over its final 1.2s.
-  // Combined opacity is strictly 1.0 at every frame -> zero white flash and zero backward motion.
   useEffect(() => {
     const vidA = videoARef.current;
     const vidB = videoBRef.current;
@@ -60,7 +73,7 @@ export default function Hero({ onBookGoal }) {
       standby.style.opacity = "1";
       active.playbackRate = 1;
       standby.playbackRate = 1;
-      active.play().catch(() => {});
+      active.play().catch(() => { });
     };
 
     const completeSwap = () => {
@@ -69,11 +82,9 @@ export default function Hero({ onBookGoal }) {
       standby = oldActive;
       fading = false;
 
-      // New active is already at opacity 1 and playing smoothly; promote to top layer
       active.style.zIndex = "2";
       active.style.opacity = "1";
 
-      // Reset faded-out layer underneath and hold ready at 0
       standby.style.zIndex = "1";
       standby.pause();
       standby.currentTime = 0;
@@ -92,14 +103,14 @@ export default function Hero({ onBookGoal }) {
           standby.currentTime = 0;
           standby.style.opacity = "1";
           standby.style.zIndex = "1";
-          standby.play().catch(() => {});
+          standby.play().catch(() => { });
         }
 
         if (fading) {
           const nextOpacity = Math.max(0, Math.min(1, remaining / CROSSFADE_SECONDS));
           active.style.opacity = String(nextOpacity);
 
-          if (remaining <= 0.04 || active.ended) {
+          if (remaining <= 0.05 || active.ended) {
             completeSwap();
           }
         }
@@ -112,7 +123,7 @@ export default function Hero({ onBookGoal }) {
       if (cancelled) return;
       if (!fading) {
         standby.currentTime = 0;
-        standby.play().catch(() => {});
+        standby.play().catch(() => { });
       }
       completeSwap();
     };
@@ -131,6 +142,11 @@ export default function Hero({ onBookGoal }) {
       vidB.pause();
     };
   }, []);
+
+  const handlePinClick = (pin) => {
+    setSelectedId(pin.targetGoalId);
+    setActivePinId((prev) => (prev === pin.id ? null : pin.id));
+  };
 
   return (
     <section
@@ -228,11 +244,10 @@ export default function Hero({ onBookGoal }) {
                       type="button"
                       whileTap={{ scale: 0.96 }}
                       onClick={() => setSelectedId(goal.id)}
-                      className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
-                        isActive
+                      className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${isActive
                           ? "text-white border-[#1F4E3D]"
                           : "bg-white/95 text-[#252A27] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/45 shadow-2xs"
-                      }`}
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -291,43 +306,106 @@ export default function Hero({ onBookGoal }) {
             </motion.div>
           </div>
 
-          {/* Right Column: Interactive Sanctuary Discipline Pins (Synced With Goal Pills) */}
-          <div className="lg:col-span-6 relative flex flex-wrap lg:block gap-2.5 lg:min-h-[420px] pt-2 lg:pt-0">
-            {DISCIPLINE_PINS.map((pin, idx) => {
-              const isHighlighted = pin.activeFor.includes(selectedId);
-              return (
-                <motion.button
-                  key={pin.id}
-                  type="button"
-                  onClick={() => setSelectedId(pin.targetGoalId)}
-                  animate={{
-                    y: isHighlighted ? [-2, 2, -2] : [0, -3, 0],
-                    scale: isHighlighted ? 1.03 : 1,
-                  }}
-                  transition={{
-                    y: { duration: 4.2 + idx * 0.6, repeat: Infinity, ease: "easeInOut" },
-                    scale: { type: "spring", stiffness: 320, damping: 24 },
-                  }}
-                  className={`lg:absolute ${pin.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${
-                    isHighlighted
-                      ? "bg-[#FAF8F5] text-[#173A2E] border-[#C88A4A] ring-4 ring-[#C88A4A]/25 shadow-lg"
-                      : "bg-[#FAF8F5]/85 text-[#252A27]/85 border-[#1F4E3D]/18 hover:border-[#1F4E3D]/50 shadow-sm"
-                  }`}
-                >
-                  <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    {isHighlighted && (
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C88A4A] opacity-75" />
-                    )}
-                    <span
-                      className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                        isHighlighted ? "bg-[#C88A4A]" : "bg-[#1F4E3D]/70"
+          {/* Right Column: Interactive Sanctuary Hotspot Pins + Focus Popover */}
+          <div className="lg:col-span-6 relative flex flex-col justify-between lg:block gap-3 lg:min-h-[430px] pt-2 lg:pt-0">
+            <div className="flex flex-wrap gap-2.5 lg:contents">
+              {DISCIPLINE_PINS.map((pin, idx) => {
+                const isOpen = activePinId === pin.id;
+                const isHighlighted = isOpen || pin.activeFor.includes(selectedId);
+                return (
+                  <motion.button
+                    key={pin.id}
+                    type="button"
+                    onClick={() => handlePinClick(pin)}
+                    aria-expanded={isOpen}
+                    animate={{
+                      y: isOpen ? 0 : isHighlighted ? [-2, 2, -2] : [0, -3, 0],
+                      scale: isOpen ? 1.04 : isHighlighted ? 1.02 : 1,
+                    }}
+                    transition={{
+                      y: { duration: 4.2 + idx * 0.6, repeat: Infinity, ease: "easeInOut" },
+                      scale: { type: "spring", stiffness: 320, damping: 24 },
+                    }}
+                    className={`lg:absolute ${pin.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${isOpen
+                        ? "bg-[#173A2E] text-white border-[#C88A4A] ring-4 ring-[#C88A4A]/30 shadow-xl"
+                        : isHighlighted
+                          ? "bg-[#FAF8F5] text-[#173A2E] border-[#C88A4A] ring-4 ring-[#C88A4A]/20 shadow-lg"
+                          : "bg-[#FAF8F5]/88 text-[#252A27]/85 border-[#1F4E3D]/18 hover:border-[#1F4E3D]/50 shadow-sm"
                       }`}
-                    />
-                  </span>
-                  <span>{pin.label}</span>
-                </motion.button>
-              );
-            })}
+                  >
+                    <span className="relative flex h-2.5 w-2.5 shrink-0">
+                      {isHighlighted && (
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C88A4A] opacity-75" />
+                      )}
+                      <span
+                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isHighlighted ? "bg-[#C88A4A]" : "bg-[#1F4E3D]/70"
+                          }`}
+                      />
+                    </span>
+                    <span>{pin.label}</span>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Interactive Sanctuary Focus Popover Card */}
+            <AnimatePresence>
+              {activePin && (
+                <motion.div
+                  key={activePin.id}
+                  initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                  className="lg:absolute lg:bottom-16 lg:left-4 w-full lg:max-w-sm rounded-3xl bg-[#FAF8F5]/95 backdrop-blur-xl border border-[#1F4E3D]/20 shadow-2xl p-5 space-y-3 z-30"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#C88A4A]">
+                        <Sparkles className="w-3 h-3" />
+                        <span>SANCTUARY FOCUS</span>
+                      </span>
+                      <h3 className="font-heading text-base font-extrabold text-[#173A2E] mt-0.5">
+                        {activePin.label}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActivePinId(null)}
+                      aria-label="Close focus details"
+                      className="w-7 h-7 rounded-full bg-[#EEF3EF] hover:bg-[#1F4E3D]/15 flex items-center justify-center text-[#173A2E] cursor-pointer shrink-0"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#252A27]/85 leading-relaxed">
+                    {activePin.howCoachTrains}
+                  </p>
+
+                  <div className="rounded-2xl bg-[#EEF3EF]/80 border border-[#1F4E3D]/12 px-3.5 py-2.5">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#1F4E3D]">
+                      Best For
+                    </span>
+                    <p className="text-xs text-[#252A27] mt-0.5 leading-snug">
+                      {activePin.bestFor}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePinId(null);
+                      onBookGoal(activePin.passGoal);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-4 py-2.5 text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    <span>Book This Focus</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
