@@ -165,7 +165,7 @@ export default function LocationSection() {
                     type="button"
                     onClick={() => setOpenFaqIdx(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
-                    className="w-full flex items-center justify-between gap-4 text-left py-1 cursor-pointer group"
+                    className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
                   >
                     <span className="font-heading text-sm sm:text-base font-bold text-[#173A2E] group-hover:text-[#1F4E3D] transition-colors">
                       {item.q}

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Leaf } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Leaf } from "lucide-react";
 
 const FILTER_TABS = [
   { id: "all", label: "ALL PROGRAMS", code: "01" },
@@ -17,7 +17,7 @@ const PROGRAM_CARDS = [
     title: "Athletes & Teams",
     image: "/images/programs/athletes.png",
     imageAlt: "Coach Lomada Raju guiding an athlete with kettlebell and agility ladder",
-    frameShape: "circle",
+    frameShape: "arch-round",
     overlayPill: "Explosive Power • Agility • Injury Prevention",
     checklist: [
       "Sport-Specific Biomechanics",
@@ -82,21 +82,21 @@ const PROGRAM_CARDS = [
 ];
 
 const OCTAGON_CLIP =
-  "polygon(14% 0%, 86% 0%, 100% 14%, 100% 86%, 86% 100%, 14% 100%, 0% 86%, 0% 14%)";
+  "polygon(12% 0%, 88% 0%, 100% 14%, 100% 86%, 88% 100%, 12% 100%, 0% 86%, 0% 14%)";
 
 function CardArtwork({ card }) {
-  if (card.frameShape === "circle") {
+  // Clean framing: object-[50%_88%] + scale-[1.28] cleanly crops out the top baked-in banner
+  // so only the coach + trainee Botanical Garden scene fills the frame, with zero overlap onto the pill below.
+  const imgClass =
+    "w-full h-full object-cover object-[50%_88%] scale-[1.28]";
+
+  if (card.frameShape === "arch-round") {
     return (
-      <div className="relative mx-auto w-full max-w-[240px]">
-        <div className="aspect-square w-full rounded-full overflow-hidden border-2 border-[#1F4E3D]/30 bg-[#EEF3EF] shadow-inner">
-          <img
-            src={card.image}
-            alt={card.imageAlt}
-            loading="lazy"
-            className="w-full h-full object-cover object-bottom scale-[1.18]"
-          />
+      <div className="w-full flex flex-col items-center gap-3">
+        <div className="w-full aspect-[4/3] rounded-[2rem] overflow-hidden border-2 border-[#1F4E3D]/25 bg-[#EEF3EF] shadow-inner">
+          <img src={card.image} alt={card.imageAlt} loading="lazy" className={imgClass} />
         </div>
-        <div className="-mt-4 relative z-10 mx-auto w-fit max-w-full rounded-full bg-white/95 backdrop-blur-xs border border-[#1F4E3D]/20 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-xs text-center">
+        <div className="w-fit max-w-full rounded-full bg-white border border-[#1F4E3D]/20 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-2xs text-center">
           {card.overlayPill}
         </div>
       </div>
@@ -105,16 +105,11 @@ function CardArtwork({ card }) {
 
   if (card.frameShape === "arch-soft") {
     return (
-      <div className="relative mx-auto w-full max-w-[250px]">
-        <div className="aspect-[4/3.6] w-full rounded-t-[2.75rem] rounded-b-2xl overflow-hidden border-2 border-[#1F4E3D]/25 bg-white shadow-inner">
-          <img
-            src={card.image}
-            alt={card.imageAlt}
-            loading="lazy"
-            className="w-full h-full object-cover object-bottom scale-[1.18]"
-          />
+      <div className="w-full flex flex-col items-center gap-3">
+        <div className="w-full aspect-[4/3] rounded-t-[2.5rem] rounded-b-2xl overflow-hidden border-2 border-[#1F4E3D]/25 bg-white shadow-inner">
+          <img src={card.image} alt={card.imageAlt} loading="lazy" className={imgClass} />
         </div>
-        <div className="-mt-4 relative z-10 mx-auto w-fit max-w-full rounded-full bg-white/95 backdrop-blur-xs border border-[#1F4E3D]/20 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-xs text-center">
+        <div className="w-fit max-w-full rounded-full bg-white border border-[#1F4E3D]/20 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-2xs text-center">
           {card.overlayPill}
         </div>
       </div>
@@ -123,16 +118,11 @@ function CardArtwork({ card }) {
 
   if (card.frameShape === "dome") {
     return (
-      <div className="relative mx-auto w-full max-w-[250px]">
-        <div className="aspect-[4/3.8] w-full rounded-t-full rounded-b-xl overflow-hidden border-2 border-[#C88A4A]/50 bg-[#FAF8F5] shadow-inner">
-          <img
-            src={card.image}
-            alt={card.imageAlt}
-            loading="lazy"
-            className="w-full h-full object-cover object-bottom scale-[1.18]"
-          />
+      <div className="w-full flex flex-col items-center gap-3">
+        <div className="w-full aspect-[4/3] rounded-t-[3rem] rounded-b-2xl overflow-hidden border-2 border-[#C88A4A]/50 bg-[#FAF8F5] shadow-inner">
+          <img src={card.image} alt={card.imageAlt} loading="lazy" className={imgClass} />
         </div>
-        <div className="-mt-4 relative z-10 mx-auto w-fit max-w-full rounded-full bg-[#FAF8F5]/95 backdrop-blur-xs border border-[#C88A4A]/45 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-xs text-center">
+        <div className="w-fit max-w-full rounded-full bg-[#FAF8F5] border border-[#C88A4A]/45 px-3 py-1 text-[10px] font-bold text-[#173A2E] shadow-2xs text-center">
           {card.overlayPill}
         </div>
       </div>
@@ -141,24 +131,19 @@ function CardArtwork({ card }) {
 
   // Octagonal / faceted frame for Card 4 (Executives)
   return (
-    <div className="relative mx-auto w-full max-w-[250px]">
+    <div className="w-full flex flex-col items-center gap-3">
       <div
-        className="aspect-[4/3.6] w-full p-[2px] bg-[#C88A4A]/70 shadow-md"
+        className="w-full aspect-[4/3] p-[2px] bg-[#C88A4A]/70 shadow-md"
         style={{ clipPath: OCTAGON_CLIP }}
       >
         <div
           className="w-full h-full overflow-hidden bg-[#173A2E]"
           style={{ clipPath: OCTAGON_CLIP }}
         >
-          <img
-            src={card.image}
-            alt={card.imageAlt}
-            loading="lazy"
-            className="w-full h-full object-cover object-bottom scale-[1.18]"
-          />
+          <img src={card.image} alt={card.imageAlt} loading="lazy" className={imgClass} />
         </div>
       </div>
-      <div className="-mt-4 relative z-10 mx-auto w-fit max-w-full rounded-full bg-[#F4EFE6] border border-[#C88A4A] px-3 py-1 text-[10px] font-extrabold text-[#173A2E] shadow-sm text-center">
+      <div className="w-fit max-w-full rounded-full bg-[#F4EFE6] border border-[#C88A4A] px-3 py-1 text-[10px] font-extrabold text-[#173A2E] shadow-2xs text-center">
         {card.overlayPill}
       </div>
     </div>
@@ -167,6 +152,8 @@ function CardArtwork({ card }) {
 
 export default function Programs({ onRequestPass }) {
   const [activeFilter, setActiveFilter] = useState("all");
+  const [mobileSlideIdx, setMobileSlideIdx] = useState(0);
+  const carouselRef = useRef(null);
 
   const visibleCards =
     activeFilter === "all"
@@ -175,10 +162,39 @@ export default function Programs({ onRequestPass }) {
 
   const isFilteredSingle = activeFilter !== "all";
 
+  const scrollToSlide = (targetIdx) => {
+    const clamped = Math.max(0, Math.min(visibleCards.length - 1, targetIdx));
+    setMobileSlideIdx(clamped);
+    const el = carouselRef.current;
+    if (!el) return;
+    const child = el.children[clamped];
+    if (child) {
+      child.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  };
+
+  const handleCarouselScroll = () => {
+    const el = carouselRef.current;
+    if (!el || visibleCards.length <= 1) return;
+    const itemWidth = el.scrollWidth / visibleCards.length;
+    if (itemWidth > 0) {
+      const nextIdx = Math.round(el.scrollLeft / itemWidth);
+      setMobileSlideIdx(Math.max(0, Math.min(visibleCards.length - 1, nextIdx)));
+    }
+  };
+
+  const handleSelectFilter = (filterId) => {
+    setActiveFilter(filterId);
+    setMobileSlideIdx(0);
+    if (carouselRef.current) {
+      carouselRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       id="programs"
-      className="relative bg-[#EEF3EF]/75 border-b border-[#1F4E3D]/10 py-16 sm:py-24 overflow-hidden scroll-mt-20"
+      className="relative bg-[#EEF3EF]/75 border-b border-[#1F4E3D]/10 py-14 sm:py-24 overflow-hidden scroll-mt-20"
     >
       {/* Subtle Botanical Ambient Backdrop */}
       <div
@@ -200,23 +216,23 @@ export default function Programs({ onRequestPass }) {
 
           <h2
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            className="mt-2.5 text-4xl md:text-5xl font-bold text-[#1F4E3D] tracking-tight leading-[1.12]"
+            className="mt-2.5 text-3xl sm:text-4xl md:text-5xl font-bold text-[#1F4E3D] tracking-tight leading-[1.12]"
           >
             Choose Your Focus. Rebuild Your Strength.
           </h2>
         </div>
 
-        {/* Horizontal Pill Filter Bar on Soft Sage Track */}
-        <div className="mt-8 flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-white/90 border border-[#1F4E3D]/15 p-1.5 shadow-sm">
+        {/* Mobile-First Touch-Scrollable Single-Row Filter Strip */}
+        <div className="mt-7 -mx-4 px-4 md:mx-0 md:px-0 flex md:justify-center">
+          <div className="flex md:inline-flex overflow-x-auto no-scrollbar items-center gap-1.5 rounded-full bg-white/95 border border-[#1F4E3D]/15 p-1.5 shadow-sm max-w-full">
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
               return (
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveFilter(tab.id)}
-                  className={`relative rounded-full px-3.5 sm:px-4 py-2 text-[11px] font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                  onClick={() => handleSelectFilter(tab.id)}
+                  className={`relative min-h-[44px] rounded-full px-4 py-2 text-[11px] font-bold tracking-wider transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? "text-white"
                       : "text-[#252A27]/80 hover:text-[#1F4E3D]"
@@ -238,13 +254,60 @@ export default function Programs({ onRequestPass }) {
           </div>
         </div>
 
-        {/* 4-Column Dynamic Editorial Bento Grid */}
+        {/* Mobile Swipe Controls + Progress Indicator (Hidden on md+) */}
+        {!isFilteredSingle && (
+          <div className="mt-6 flex md:hidden items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-extrabold text-[#173A2E] tracking-wider">
+                0{mobileSlideIdx + 1} / 0{visibleCards.length}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {visibleCards.map((c, idx) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-label={`View ${c.title}`}
+                    onClick={() => scrollToSlide(idx)}
+                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                      mobileSlideIdx === idx ? "w-6 bg-[#1F4E3D]" : "w-2 bg-[#1F4E3D]/25"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToSlide(mobileSlideIdx - 1)}
+                disabled={mobileSlideIdx === 0}
+                aria-label="Previous program"
+                className="min-h-[44px] min-w-[44px] rounded-full bg-white border border-[#1F4E3D]/18 flex items-center justify-center text-[#173A2E] disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSlide(mobileSlideIdx + 1)}
+                disabled={mobileSlideIdx === visibleCards.length - 1}
+                aria-label="Next program"
+                className="min-h-[44px] min-w-[44px] rounded-full bg-white border border-[#1F4E3D]/18 flex items-center justify-center text-[#173A2E] disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Mobile Horizontal Swipe Carousel (< md) + Desktop 4-Column Bento Grid (md+) */}
         <motion.div
+          ref={carouselRef}
+          onScroll={handleCarouselScroll}
           layout
-          className={`mt-12 grid gap-6 items-stretch ${
+          className={`mt-4 md:mt-12 ${
             isFilteredSingle
-              ? "grid-cols-1 max-w-md mx-auto"
-              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+              ? "grid grid-cols-1 max-w-md mx-auto gap-6"
+              : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 items-stretch"
           }`}
         >
           <AnimatePresence mode="popLayout">
@@ -292,17 +355,21 @@ export default function Programs({ onRequestPass }) {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
                     duration: 0.4,
-                    delay: idx * 0.06,
+                    delay: idx * 0.05,
                     scale: { type: "spring", stiffness: 320, damping: 24 },
                     y: { type: "spring", stiffness: 320, damping: 24 },
                   }}
-                  className={`rounded-[1.75rem] border p-2.5 shadow-sm hover:shadow-xl transition-shadow flex flex-col ${cardSurfaceClasses}`}
+                  className={`${
+                    isFilteredSingle
+                      ? "w-full"
+                      : "w-[84vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
+                  } rounded-[1.75rem] border p-2.5 shadow-sm hover:shadow-xl transition-shadow flex flex-col ${cardSurfaceClasses}`}
                 >
                   <div
-                    className={`rounded-[1.35rem] p-5 flex-1 flex flex-col justify-between gap-5 ${innerFrameClasses}`}
+                    className={`rounded-[1.35rem] p-5 flex-1 flex flex-col justify-between gap-4 ${innerFrameClasses}`}
                   >
                     {/* Top Badge & Serif Title */}
-                    <div className="text-center space-y-2.5">
+                    <div className="text-center space-y-2">
                       <span
                         className={`inline-block rounded-full border px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] ${badgeClasses}`}
                       >
@@ -318,7 +385,7 @@ export default function Programs({ onRequestPass }) {
                       </h3>
                     </div>
 
-                    {/* Shaped Botanical Artwork + Overlay Pill */}
+                    {/* Cleanly Framed Botanical Artwork + Non-Overlapping Pill */}
                     <CardArtwork card={card} />
 
                     {/* Checklist */}
@@ -340,11 +407,11 @@ export default function Programs({ onRequestPass }) {
                       ))}
                     </ul>
 
-                    {/* CTA Button */}
+                    {/* CTA Button (min-h-[44px] touch target) */}
                     <button
                       type="button"
                       onClick={() => onRequestPass(card.passGoal)}
-                      className={`w-full inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-bold transition-colors shadow-xs cursor-pointer ${ctaClasses}`}
+                      className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-bold transition-colors shadow-xs cursor-pointer ${ctaClasses}`}
                     >
                       <span>{card.ctaLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" />

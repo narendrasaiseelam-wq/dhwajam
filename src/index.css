@@ -14,11 +14,13 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     scroll-behavior: smooth;
     background-color: #FAF8F5;
     color: #252A27;
     font-family: var(--font-body);
+    overflow-x: clip;
   }
 
   h1,
@@ -30,6 +32,14 @@
     font-family: var(--font-heading);
     letter-spacing: -0.02em;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

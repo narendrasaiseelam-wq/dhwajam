@@ -100,8 +100,8 @@ export default function DhwajamDifference() {
           </a>
         </div>
 
-        {/* Interactive 4-Dimension Selector Pills */}
-        <div className="mt-8 flex flex-wrap gap-2.5">
+        {/* Interactive 4-Dimension Selector Pills (Touch-Scrollable on Mobile) */}
+        <div className="mt-7 -mx-4 px-4 sm:mx-0 sm:px-0 flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1">
           {DIMENSIONS.map((dim, idx) => {
             const Icon = dim.icon;
             const isActive = dim.id === activeId;
@@ -110,7 +110,7 @@ export default function DhwajamDifference() {
                 key={dim.id}
                 type="button"
                 onClick={() => setActiveId(dim.id)}
-                className={`relative inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border transition-colors cursor-pointer ${
+                className={`relative min-h-[44px] shrink-0 inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "text-white border-[#1F4E3D]"
                     : "bg-white text-[#252A27] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/45"
