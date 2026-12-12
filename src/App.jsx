@@ -13,12 +13,10 @@ export default function App() {
   const [view, setView] = useState(() =>
     window.location.pathname === "/portal" ? "portal" : "public"
   );
-  const [portalTab, setPortalTab] = useState("member");
   const [portalKey, setPortalKey] = useState(0);
   const [passGoal, setPassGoal] = useState("Back/Neck Relief");
 
-  const openPortal = (tab = "member") => {
-    setPortalTab(tab);
+  const openPortal = () => {
     setPortalKey((k) => k + 1);
     setView("portal");
     window.history.pushState({}, "", "/portal");
@@ -50,7 +48,6 @@ export default function App() {
         {view === "portal" ? (
           <PortalApp
             key={portalKey}
-            initialTab={portalTab}
             onBackToWebsite={backToPublic}
           />
         ) : (
