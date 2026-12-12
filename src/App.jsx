@@ -3,7 +3,7 @@ import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import DhwajamDifference from "./components/DhwajamDifference";
-import AudienceSwitcher from "./components/AudienceSwitcher";
+import Programs from "./components/Programs";
 import RoadmapScrubber from "./components/RoadmapScrubber";
 import StrengthEcosystem from "./components/StrengthEcosystem";
 import FirstVisitPass from "./components/FirstVisitPass";
@@ -59,7 +59,7 @@ export default function App() {
               <Hero onBookGoal={scrollToPass} />
               <DhwajamDifference />
               <RoadmapScrubber />
-              <AudienceSwitcher onRequestPass={scrollToPass} />
+              <Programs onRequestPass={scrollToPass} />
               <StrengthEcosystem
                 onOpenPortal={openPortal}
                 onBookSession={() => scrollToPass()}
