@@ -45,9 +45,10 @@ const DISCIPLINE_PINS = [
 const CROSSFADE_SECONDS = 1.2;
 
 function DualLayerSanctuaryVideo() {
-  const [videoFailed, setVideoFailed] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const videoARef = useRef(null);
   const videoBRef = useRef(null);
+  const snapshotCanvasRef = useRef(null);
 
   useEffect(() => {
     const vidA = videoARef.current;
@@ -59,6 +60,21 @@ function DualLayerSanctuaryVideo() {
     let active = vidA;
     let standby = vidB;
     let fading = false;
+    let capturedSnapshot = false;
+
+    const captureFirstFrame = () => {
+      if (capturedSnapshot || !vidA.videoWidth || !vidA.videoHeight) return;
+      const canvas = snapshotCanvasRef.current;
+      if (!canvas) return;
+      canvas.width = vidA.videoWidth;
+      canvas.height = vidA.videoHeight;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(vidA, 0, 0, canvas.width, canvas.height);
+        capturedSnapshot = true;
+      }
+      setVideoReady(true);
+    };
 
     const configureInitialLayers = () => {
       active.style.zIndex = "2";
@@ -123,6 +139,11 @@ function DualLayerSanctuaryVideo() {
     };
 
     configureInitialLayers();
+    if (vidA.readyState >= 2) {
+      window.requestAnimationFrame(captureFirstFrame);
+    }
+    vidA.addEventListener("loadeddata", captureFirstFrame);
+    vidA.addEventListener("playing", captureFirstFrame);
     vidA.addEventListener("ended", onEndedFallback);
     vidB.addEventListener("ended", onEndedFallback);
     rafId = window.requestAnimationFrame(tick);
@@ -130,6 +151,8 @@ function DualLayerSanctuaryVideo() {
     return () => {
       cancelled = true;
       if (rafId) window.cancelAnimationFrame(rafId);
+      vidA.removeEventListener("loadeddata", captureFirstFrame);
+      vidA.removeEventListener("playing", captureFirstFrame);
       vidA.removeEventListener("ended", onEndedFallback);
       vidB.removeEventListener("ended", onEndedFallback);
       vidA.pause();
@@ -137,42 +160,41 @@ function DualLayerSanctuaryVideo() {
     };
   }, []);
 
-  if (videoFailed) {
-    return (
-      <img
-        src="/images/hero-sanctuary.png"
-        alt="Botanical Garden movement sanctuary"
-        className="w-full h-full object-cover object-center scale-[1.09]"
-      />
-    );
-  }
-
   return (
-    <>
-      <video
-        ref={videoARef}
-        muted
-        playsInline
-        preload="auto"
-        poster="/images/hero-sanctuary.png"
-        onError={() => setVideoFailed(true)}
+    <div className="absolute inset-0 bg-gradient-to-br from-[#DCE8DF] via-[#E8EFE9] to-[#F4EFE6]">
+      {/* Exact Frame 0 Canvas Snapshot Layer (never flashes hero-sanctuary.png) */}
+      <canvas
+        ref={snapshotCanvasRef}
+        aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
-      >
-        <source src="/videos/hero-living.mp4" type="video/mp4" />
-      </video>
+      />
 
-      <video
-        ref={videoBRef}
-        muted
-        playsInline
-        preload="auto"
-        poster="/images/hero-sanctuary.png"
-        onError={() => setVideoFailed(true)}
-        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+      <div
+        className={`absolute inset-0 transition-opacity duration-300 ${
+          videoReady ? "opacity-100" : "opacity-0"
+        }`}
       >
-        <source src="/videos/hero-living.mp4" type="video/mp4" />
-      </video>
-    </>
+        <video
+          ref={videoARef}
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+        >
+          <source src="/videos/hero-living.mp4" type="video/mp4" />
+        </video>
+
+        <video
+          ref={videoBRef}
+          muted
+          playsInline
+          preload="auto"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+        >
+          <source src="/videos/hero-living.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
   );
 }
 

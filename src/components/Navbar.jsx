@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, LayoutDashboard, Menu, X } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
@@ -18,6 +18,12 @@ const MOBILE_NAV_LINKS = [
 
 export default function Navbar({ onOpenPortal, onBookSession }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   const handleMobileNavClick = (href) => {
     setMobileOpen(false);
@@ -156,6 +162,12 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
           </>
         )}
       </AnimatePresence>
+      {/* Global 2px Reading Progress Bar */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="h-[2px] w-full origin-left bg-gradient-to-r from-[#1F4E3D] to-[#C88A4A]"
+      />
     </header>
   );
 }

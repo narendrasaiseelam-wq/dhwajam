@@ -85,10 +85,9 @@ const OCTAGON_CLIP =
   "polygon(12% 0%, 88% 0%, 100% 14%, 100% 86%, 88% 100%, 12% 100%, 0% 86%, 0% 14%)";
 
 function CardArtwork({ card }) {
-  // Clean framing: object-[50%_88%] + scale-[1.28] cleanly crops out the top baked-in banner
-  // so only the coach + trainee Botanical Garden scene fills the frame, with zero overlap onto the pill below.
+  // Clean framing: object-[50%_75%] + scale-[1.16] keeps baked-in top headers neatly cropped out
   const imgClass =
-    "w-full h-full object-cover object-[50%_88%] scale-[1.28]";
+    "w-full h-full object-cover object-[50%_75%] scale-[1.16]";
 
   if (card.frameShape === "arch-round") {
     return (
@@ -300,17 +299,21 @@ export default function Programs({ onRequestPass }) {
         )}
 
         {/* Mobile Horizontal Swipe Carousel (< md) + Desktop 4-Column Bento Grid (md+) */}
-        <motion.div
-          ref={carouselRef}
-          onScroll={handleCarouselScroll}
-          layout
-          className={`mt-4 md:mt-12 ${
-            isFilteredSingle
-              ? "grid grid-cols-1 max-w-md mx-auto gap-6"
-              : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 items-stretch"
-          }`}
-        >
-          <AnimatePresence mode="popLayout">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeFilter}
+            ref={carouselRef}
+            onScroll={handleCarouselScroll}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className={`mt-4 md:mt-12 ${
+              isFilteredSingle
+                ? "grid grid-cols-1 max-w-md mx-auto gap-6"
+                : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 items-stretch"
+            }`}
+          >
             {visibleCards.map((card, idx) => {
               const isDark = card.theme === "forest";
 
@@ -347,15 +350,12 @@ export default function Programs({ onRequestPass }) {
               return (
                 <motion.article
                   key={card.id}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
                   whileHover={{ y: -8, scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
                   transition={{
-                    duration: 0.4,
+                    duration: 0.35,
                     delay: idx * 0.05,
                     scale: { type: "spring", stiffness: 320, damping: 24 },
                     y: { type: "spring", stiffness: 320, damping: 24 },
@@ -421,8 +421,8 @@ export default function Programs({ onRequestPass }) {
                 </motion.article>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

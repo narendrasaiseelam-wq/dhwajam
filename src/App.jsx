@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { MotionConfig } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -11,6 +11,7 @@ import FirstVisitPass from "./components/FirstVisitPass";
 import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
 import PortalApp from "./components/PortalApp";
+import RevealSection from "./components/RevealSection";
 import { BRAND } from "./data/dhwajamData";
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
   const [passGoal, setPassGoal] = useState("Back/Neck Relief");
   const [showMobileBar, setShowMobileBar] = useState(false);
   const [isBookInView, setIsBookInView] = useState(false);
+  const [isFooterInView, setIsFooterInView] = useState(false);
 
   useEffect(() => {
     if (view !== "public") return undefined;
@@ -31,21 +33,37 @@ export default function App() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    const bookEl = document.getElementById("book");
-    let observer = null;
-    if (bookEl && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          setIsBookInView(entries[0]?.isIntersecting ?? false);
-        },
-        { threshold: 0.2 }
-      );
-      observer.observe(bookEl);
+    let bookObserver = null;
+    let footerObserver = null;
+
+    if ("IntersectionObserver" in window) {
+      const bookEl = document.getElementById("book");
+      if (bookEl) {
+        bookObserver = new IntersectionObserver(
+          (entries) => {
+            setIsBookInView(entries[0]?.isIntersecting ?? false);
+          },
+          { threshold: 0.15 }
+        );
+        bookObserver.observe(bookEl);
+      }
+
+      const footerEl = document.querySelector("footer");
+      if (footerEl) {
+        footerObserver = new IntersectionObserver(
+          (entries) => {
+            setIsFooterInView(entries[0]?.isIntersecting ?? false);
+          },
+          { threshold: 0.1 }
+        );
+        footerObserver.observe(footerEl);
+      }
     }
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      if (observer) observer.disconnect();
+      if (bookObserver) bookObserver.disconnect();
+      if (footerObserver) footerObserver.disconnect();
     };
   }, [view]);
 
@@ -79,6 +97,8 @@ export default function App() {
     "Namaste Coach Lomada Raju, I would like to enquire about a 1-on-1 assessment session at Dhwajam."
   )}`;
 
+  const mobileBarVisible = showMobileBar && !isBookInView && !isFooterInView;
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAF8F5] text-[#252A27]">
@@ -92,49 +112,57 @@ export default function App() {
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
               <Hero onBookGoal={scrollToPass} />
-              <DhwajamDifference />
-              <RoadmapScrubber />
-              <Programs onRequestPass={scrollToPass} />
-              <StrengthEcosystem
-                onOpenPortal={openPortal}
-                onBookSession={() => scrollToPass()}
-              />
-              <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
-              <LocationSection />
+              <RevealSection>
+                <DhwajamDifference />
+              </RevealSection>
+              <RevealSection>
+                <RoadmapScrubber />
+              </RevealSection>
+              <RevealSection>
+                <Programs onRequestPass={scrollToPass} />
+              </RevealSection>
+              <RevealSection>
+                <StrengthEcosystem
+                  onOpenPortal={openPortal}
+                  onBookSession={() => scrollToPass()}
+                />
+              </RevealSection>
+              <RevealSection>
+                <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
+              </RevealSection>
+              <RevealSection>
+                <LocationSection />
+              </RevealSection>
             </main>
             <LocationFooter onOpenPortal={openPortal} />
 
-            {/* Mobile-Only Sticky Bottom Action Bar (fades in after Hero, auto-hides while viewing #book) */}
-            <AnimatePresence>
-              {showMobileBar && !isBookInView && (
-                <motion.div
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 24 }}
-                  transition={{ duration: 0.25 }}
-                  className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2"
-                >
-                  <button
-                    type="button"
-                    onClick={() => scrollToPass()}
-                    className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-2.5 text-xs font-bold border border-white/15 cursor-pointer"
-                  >
-                    <span>Book 1-on-1</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#C88A4A]" />
-                  </button>
+            {/* Mobile-Only Sticky Bottom Action Bar (auto-hides at #book and <footer>) */}
+            <div
+              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${
+                mobileBarVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4 pointer-events-none"
+              }`}
+            >
+              <button
+                type="button"
+                onClick={() => scrollToPass()}
+                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-2.5 text-xs font-bold border border-white/15 cursor-pointer"
+              >
+                <span>Book 1-on-1</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#C88A4A]" />
+              </button>
 
-                  <a
-                    href={quickWhatsAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#C88A4A] text-[#173A2E] px-4 py-2.5 text-xs font-extrabold shrink-0"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>WhatsApp</span>
-                  </a>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              <a
+                href={quickWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#C88A4A] text-[#173A2E] px-4 py-2.5 text-xs font-extrabold shrink-0"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
           </div>
         )}
       </div>
