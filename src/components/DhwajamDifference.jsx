@@ -34,7 +34,7 @@ const DIMENSIONS = [
       "Copy-paste routines handed out without checking your spine, past injuries, workday fatigue, or breathing mechanics.",
     dhwajamTitle: "100% 1-on-1 coaching with Coach Lomada Raju",
     dhwajamText:
-      "Personal biomechanical assessment and hands-on guidance from a SAI & NIS Patiala certified S&C coach actively coaching since 2010.",
+      "Personal biomechanical assessment and hands-on guidance from SAI & NIS Patiala certified S&C coach Lomada Raju—established at Botanical Garden in 2024.",
     badge: "SAI & NIS Patiala Certified",
   },
   {

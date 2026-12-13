@@ -77,7 +77,7 @@ function DualLayerSanctuaryVideo() {
       standby.style.opacity = "1";
       active.playbackRate = 1;
       standby.playbackRate = 1;
-      active.play().catch(() => {});
+      active.play().catch(() => { });
     };
 
     const completeSwap = () => {
@@ -107,7 +107,7 @@ function DualLayerSanctuaryVideo() {
           standby.currentTime = 0;
           standby.style.opacity = "1";
           standby.style.zIndex = "1";
-          standby.play().catch(() => {});
+          standby.play().catch(() => { });
         }
 
         if (fading) {
@@ -127,7 +127,7 @@ function DualLayerSanctuaryVideo() {
       if (cancelled) return;
       if (!fading) {
         standby.currentTime = 0;
-        standby.play().catch(() => {});
+        standby.play().catch(() => { });
       }
       completeSwap();
     };
@@ -164,9 +164,8 @@ function DualLayerSanctuaryVideo() {
       />
 
       <div
-        className={`absolute inset-0 transition-opacity duration-300 ${
-          videoReady ? "opacity-100" : "opacity-0"
-        }`}
+        className={`absolute inset-0 transition-opacity duration-300 ${videoReady ? "opacity-100" : "opacity-0"
+          }`}
       >
         <video
           ref={videoARef}
@@ -260,10 +259,10 @@ export default function Hero() {
               transition={{ duration: 0.45, delay: 0.12 }}
               className="text-sm sm:text-base text-[#252A27]/85 leading-relaxed max-w-xl"
             >
-              Founded in 2010 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
-              open-air strength, mobility, and sports yoga sanctuary inside Hyderabad&rsquo;s
-              Botanical Garden&mdash;built to help everyday bodies, athletes, and focused minds move
-              pain-free without crowded gyms or loud machines.
+              Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
+              open-air strength, mobility, and sports yoga centre inside Sri Kotla Vijayabhaskara
+              Reddy Botanical Garden, Hyderabad&mdash;built to help everyday bodies, athletes, and
+              focused minds move pain-free without crowded gyms or loud machines.
             </motion.p>
 
             {/* Interactive "Three Pillars of Dhwajam" Switcher */}
@@ -287,11 +286,10 @@ export default function Hero() {
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setActivePillarId(pillar.id)}
-                      className={`relative min-h-[44px] rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
-                        isActive
+                      className={`relative min-h-[44px] rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${isActive
                           ? "text-white border-[#1F4E3D]"
                           : "bg-white/95 text-[#252A27] border-[#1F4E3D]/18 hover:border-[#1F4E3D]/50 shadow-2xs"
-                      }`}
+                        }`}
                     >
                       {isActive && (
                         <motion.span
@@ -378,20 +376,18 @@ export default function Hero() {
                       y: { duration: 4.2 + idx * 0.6, repeat: Infinity, ease: "easeInOut" },
                       scale: { type: "spring", stiffness: 320, damping: 24 },
                     }}
-                    className={`lg:absolute ${pillar.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${
-                      isSelected
+                    className={`lg:absolute ${pillar.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${isSelected
                         ? "bg-[#173A2E] text-white border-[#C88A4A] ring-4 ring-[#C88A4A]/25 shadow-xl"
                         : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/20 hover:border-[#C88A4A] shadow-sm"
-                    }`}
+                      }`}
                   >
                     <span className="relative flex h-2.5 w-2.5 shrink-0">
                       {isSelected && (
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C88A4A] opacity-75" />
                       )}
                       <span
-                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${
-                          isSelected ? "bg-[#C88A4A]" : "bg-[#1F4E3D]/70"
-                        }`}
+                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isSelected ? "bg-[#C88A4A]" : "bg-[#1F4E3D]/70"
+                          }`}
                       />
                     </span>
                     <span>{pillar.label}</span>
@@ -405,7 +401,7 @@ export default function Hero() {
         {/* Quiet 3-Item Heritage Strip */}
         <div className="pt-4 border-t border-[#1F4E3D]/15 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
           {[
-            "Est. 2010 in Hyderabad",
+            "Est. 2024 • Botanical Garden, Hyderabad",
             "SAI & NIS Patiala Certified",
             "100% Personal 1-on-1 Guidance",
           ].map((item) => (
