@@ -78,14 +78,14 @@ export default function DhwajamDifference() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
               <Compass className="w-3.5 h-3.5" />
-              <span>THE DHWAJAM DIFFERENCE</span>
+              <span>WHY DHWAJAM</span>
             </span>
             <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E] leading-tight">
-              Why sanctuary coaching beats crowded gyms.
+              Personal coaching in nature, not a crowded gym floor.
             </h2>
             <p className="mt-2.5 text-sm sm:text-base text-[#252A27]/80 leading-relaxed">
-              Dhwajam is built for people who want real physical progress—without loud gym
-              intimidation, guesswork, or joint strain.
+              Most people quit fitness because generic workouts leave them sore, confused, or
+              ignored. Here is what changes when you train at Dhwajam.
             </p>
           </div>
 

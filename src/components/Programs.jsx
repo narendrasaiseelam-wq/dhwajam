@@ -24,7 +24,7 @@ const PROGRAM_CARDS = [
       "Power & Speed",
       "Strong, Pain-Free Joints",
     ],
-    ctaLabel: "Request 1-on-1 Pass",
+    ctaLabel: "Book 1-on-1 Session",
     passGoal: "Sports Performance",
     theme: "ivory",
   },
@@ -41,7 +41,7 @@ const PROGRAM_CARDS = [
       "Back, Neck & Shoulder Relief",
       "All-Day Energy & Stamina",
     ],
-    ctaLabel: "Claim Assessment Pass",
+    ctaLabel: "Book 1-on-1 Session",
     passGoal: "Back/Neck Relief",
     theme: "sage",
   },
@@ -58,14 +58,14 @@ const PROGRAM_CARDS = [
       "Active Play & Agility",
       "Low-Pressure Coaching",
     ],
-    ctaLabel: "Request 1-on-1 Pass",
+    ctaLabel: "Book 1-on-1 Session",
     passGoal: "Kids/Youth",
     theme: "sand",
   },
   {
     id: "executives",
     badge: "04 • LEADERS & RESILIENCE",
-    title: "Executives & Online 1-on-1",
+    title: "Executives & Online Coaching",
     image: "/images/programs/executives.png",
     imageAlt: "Coach guiding an executive with resistance bands and heart-rate monitor outdoors",
     frameShape: "octagon",
@@ -75,7 +75,7 @@ const PROGRAM_CARDS = [
       "Breathing Habits for Calm & Focus",
       "Botanical Garden / Online Hybrid",
     ],
-    ctaLabel: "Secure 1-on-1 Pass",
+    ctaLabel: "Book 1-on-1 Session",
     passGoal: "General Strength",
     theme: "forest",
   },
@@ -217,7 +217,7 @@ export default function Programs({ onRequestPass }) {
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             className="mt-2.5 text-3xl sm:text-4xl md:text-5xl font-bold text-[#1F4E3D] tracking-tight leading-[1.12]"
           >
-            Choose Your Focus. Rebuild Your Strength.
+            Find the right training for your life.
           </h2>
         </div>
 

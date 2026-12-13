@@ -10,9 +10,9 @@ const SANCTUARY_PILLARS = [
     shortLabel: "Body & Posture",
     desktopPos: "lg:top-8 lg:left-4",
     practice:
-      "We check how your back, neck, shoulders, and knees move—then use gentle stretches and posture drills to take away daily stiffness and pain.",
+      "We check how your back, neck, shoulders, and knees move—then use gentle stretches and posture drills to ease daily stiffness.",
     bestFor:
-      "Desk workers, doctors, seniors, and anyone who wants to move freely again.",
+      "Desk workers, doctors, seniors, and anyone wanting comfortable daily movement.",
   },
   {
     id: "sports-yoga",
@@ -20,9 +20,9 @@ const SANCTUARY_PILLARS = [
     shortLabel: "Yoga & Breathing",
     desktopPos: "lg:top-20 lg:right-4",
     practice:
-      "Simple breathing and flexibility sessions under the trees that calm a busy mind, improve balance, and help your body recover faster.",
+      "Guided breathing and flexibility sessions under the trees that calm a busy mind, improve balance, and help your body recover.",
     bestFor:
-      "Anyone dealing with stress, tight muscles, or low energy.",
+      "Anyone dealing with work stress, tight muscles, or low energy.",
   },
   {
     id: "strength-agility",
@@ -30,9 +30,9 @@ const SANCTUARY_PILLARS = [
     shortLabel: "Strength & Fitness",
     desktopPos: "lg:bottom-8 lg:right-6",
     practice:
-      "Step-by-step bodyweight, kettlebell, and agility training tailored to your body so you build lasting stamina, speed, and power safely.",
+      "Step-by-step bodyweight, kettlebell, and agility training tailored to your level so you build stamina, speed, and strength safely.",
     bestFor:
-      "Athletes, kids, and beginners who want true fitness without getting injured.",
+      "Athletes, kids, and beginners who want a fit, strong body without injuries.",
   },
 ];
 
@@ -260,9 +260,9 @@ export default function Hero() {
               className="text-sm sm:text-base text-[#252A27]/85 leading-relaxed max-w-xl"
             >
               Started in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
-              open-air fitness and sports yoga centre inside Hyderabad&rsquo;s Botanical Garden. We
-              help everyday people and athletes build real strength, fix body stiffness, and improve
-              focus&mdash;with personal 1-on-1 coaching in fresh air instead of crowded gyms.
+              open-air strength, mobility, and sports yoga centre inside Hyderabad&rsquo;s Botanical
+              Garden. Whether you want relief from daily body stiffness or better fitness for your
+              sport, you train 1-on-1 in fresh air with a plan built around your body.
             </motion.p>
 
             {/* Interactive 3-Pillar Switcher */}
@@ -403,9 +403,9 @@ export default function Hero() {
         {/* Quiet 3-Item Heritage Strip */}
         <div className="pt-4 border-t border-[#1F4E3D]/15 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
           {[
-            "Est. 2024 • Botanical Garden, Hyderabad",
-            "SAI & NIS Patiala Certified",
-            "100% Personal 1-on-1 Guidance",
+            "Started 2024 • Botanical Garden, Hyderabad",
+            "SAI & NIS Patiala Certified Coach",
+            "Personal 1-on-1 Guidance",
           ].map((item) => (
             <span
               key={item}

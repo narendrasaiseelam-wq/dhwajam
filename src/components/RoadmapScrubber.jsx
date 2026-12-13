@@ -71,11 +71,15 @@ export default function RoadmapScrubber() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
           <div className="max-w-2xl">
             <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-              9-STEP WAVE ROADMAP
+              OUR 9-STEP PROCESS
             </span>
             <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E]">
-              Assess to Sustain. An organic path to lasting progress.
+              How we build your fitness, step by step.
             </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#252A27]/80 leading-relaxed">
+              Tap any step below to see how Coach Raju takes you from your first check-up to lasting
+              strength and healthy habits.
+            </p>
           </div>
 
           <button
