@@ -6,7 +6,7 @@ import { BRAND } from "../data/dhwajamData";
 const FIRST_VISIT_FAQS = [
   {
     q: "What happens during my very first 1-on-1 session?",
-    a: "Your first 60-minute visit is a calm, zero-pressure personal assessment with Coach Lomada Raju. He evaluates your posture, spine and joint mobility, breathing pattern, and health goals—then creates your tailored training roadmap, Indian diet guidance, and private Member Portal login.",
+    a: "Your first 60-minute visit is a relaxed personal movement & posture check with Coach Lomada Raju. He checks how your back, neck, shoulders, knees, and breathing feel—then prepares your personal exercise plan, practical Indian diet guide, and Member Portal login.",
   },
   {
     q: "I'm a complete beginner or have back/knee stiffness—is Dhwajam right for me?",

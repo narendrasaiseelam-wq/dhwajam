@@ -118,23 +118,23 @@ export const ROADMAP_STEPS = [
     name: "Assess",
     cadence: "Session 1 • 60 Minutes",
     callout:
-      "Coach Raju evaluates your spine posture, joint mobility, breathing mechanics, injury history, and daily stamina in a calm 1-on-1 checkup.",
-    deliverable: "Baseline Movement & Posture Report",
+      "Coach Raju does a relaxed personal movement & posture check—looking at how your back, joints, and breathing feel today.",
+    deliverable: "Personal Movement & Posture Report",
   },
   {
     step: "02",
     name: "Analyse",
     cadence: "Within 24 Hours",
     callout:
-      "Your baseline findings are mapped to spot hidden stiffness, left-right imbalances, and the root cause behind fatigue or recurring pain.",
-    deliverable: "Clear Priority Focus Breakdown",
+      "We turn your checkup notes into a clear picture of what is causing stiffness, low energy, or recurring aches.",
+    deliverable: "Clear Priority Focus Summary",
   },
   {
     step: "03",
     name: "Plan",
     cadence: "Week 1 Onboarding",
     callout:
-      "Coach Raju builds a realistic training schedule, practical home-cooked Indian diet blueprint, and hydration target around your daily life.",
+      "Coach Raju builds a realistic training routine, practical home-cooked Indian diet guide, and daily water goal around your schedule.",
     deliverable: "Custom Diet & Hydration Plan + Member Portal Login",
   },
   {
@@ -142,7 +142,7 @@ export const ROADMAP_STEPS = [
     name: "Train",
     cadence: "2–4 Sessions / Week",
     callout:
-      "Execute guided 1-on-1 strength, sports yoga, and conditioning sessions with crisp technique, zero ego-lifting, and steady progression.",
+      "Practice guided 1-on-1 strength, sports yoga, and movement sessions at your own pace—with safe form and zero gym pressure.",
     deliverable: "Guided In-Person or Live Online Coaching",
   },
   {
@@ -150,7 +150,7 @@ export const ROADMAP_STEPS = [
     name: "Monitor",
     cadence: "Daily & Bi-Weekly",
     callout:
-      "Log your daily mobility drills, meal habits, and hydration in seconds inside the Dhwajam Portal so Coach Raju sees your real consistency.",
+      "Tick off your daily exercises, meals, and water in seconds inside your Member Portal so Coach Raju can track your real progress.",
     deliverable: "Live Consistency Score & Portal Progress Log",
   },
   {
@@ -158,15 +158,15 @@ export const ROADMAP_STEPS = [
     name: "Recover",
     cadence: "Every Training Cycle",
     callout:
-      "Pair physical effort with structured nasal breathwork, evening joint decompression, and restorative sleep routines so your body rebuilds stronger.",
-    deliverable: "Evening Mobility & Breathwork Recovery Cues",
+      "Pair your workouts with breathing habits for calm & focus, gentle evening stretches, and better sleep so your body bounces back fast.",
+    deliverable: "Evening Mobility & Breathing Recovery Cues",
   },
   {
     step: "07",
     name: "Adapt",
     cadence: "Every 2–4 Weeks",
     callout:
-      "As stiffness fades and strength climbs, Coach Raju smoothly adjusts your drills, workload, and nutrition—never letting you plateau.",
+      "As stiffness fades and your stamina grows, Coach Raju updates your exercises and meals so you keep improving steadily.",
     deliverable: "Updated Exercise & Diet Revisions in Portal",
   },
   {
@@ -174,16 +174,16 @@ export const ROADMAP_STEPS = [
     name: "Perform",
     cadence: "Months 2–3+",
     callout:
-      "Translate gym-free strength into real life—whether pain-free surgical shifts, calmer leadership days, or sharper match-day agility.",
-    deliverable: "Peak Readiness & Pain-Free Stamina",
+      "Feel the difference in everyday life—pain-free workdays, calmer focus, strong pain-free joints, and sharper sports speed.",
+    deliverable: "Everyday Stamina & Movement Confidence",
   },
   {
     step: "09",
     name: "Sustain",
-    cadence: "Long-Term Longevity",
+    cadence: "Long-Term Habits",
     callout:
-      "Re-assess your baseline scores, celebrate measurable gains, and lock in sustainable movement and nutrition habits for life.",
-    deliverable: "Re-Assessment Comparison & Next-Phase Blueprint",
+      "Re-check your posture and fitness scores, celebrate your progress, and keep simple, lasting strength habits for life.",
+    deliverable: "Progress Comparison & Next-Phase Plan",
   },
 ];
 

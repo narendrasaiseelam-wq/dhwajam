@@ -31,23 +31,23 @@ const DIMENSIONS = [
     icon: UserCheck,
     gymTitle: "Generic workout charts",
     gymText:
-      "Copy-paste routines handed out without checking your spine, past injuries, workday fatigue, or breathing mechanics.",
+      "Copy-paste routines handed out without checking your posture, past injuries, workday fatigue, or breathing habits.",
     dhwajamTitle: "100% 1-on-1 coaching with Coach Lomada Raju",
     dhwajamText:
-      "Personal biomechanical assessment and hands-on guidance from SAI & NIS Patiala certified S&C coach Lomada Raju—established at Botanical Garden in 2024.",
+      "A personal movement & posture check with hands-on guidance from SAI & NIS Patiala certified coach Lomada Raju—founded at Botanical Garden in 2024.",
     badge: "SAI & NIS Patiala Certified",
   },
   {
     id: "approach",
     label: "Approach",
     icon: HeartPulse,
-    gymTitle: "Heavy ego-lifting that strains joints",
+    gymTitle: "Heavy lifting that strains joints",
     gymText:
-      "Pushing heavy loads onto stiff hips, tight necks, and weak stabilizers—often leading to burnout or recurring pain.",
-    dhwajamTitle: "Pain-free mobility, sports yoga & functional strength",
+      "Pushing heavy weights onto stiff hips, tight necks, and tired backs—often leading to burnout or recurring aches.",
+    dhwajamTitle: "Pain-free movement, sports yoga & real strength",
     dhwajamText:
-      "First restore joint range and breath control, then layer progressive strength built for lifelong durability and real-world performance.",
-    badge: "M.Sc. Yoga + S&C Science",
+      "First ease joint stiffness and build calm breathing habits, then add steady strength for strong, pain-free joints and everyday energy.",
+    badge: "Sports Yoga + S&C",
   },
   {
     id: "follow-through",

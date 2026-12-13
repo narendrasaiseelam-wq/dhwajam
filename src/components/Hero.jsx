@@ -6,33 +6,33 @@ import { BRAND } from "../data/dhwajamData";
 const SANCTUARY_PILLARS = [
   {
     id: "mobility-posture",
-    label: "1-on-1 Mobility & Posture",
-    shortLabel: "Mobility & Posture",
+    label: "Pain-Free Body & Posture",
+    shortLabel: "Body & Posture",
     desktopPos: "lg:top-8 lg:left-4",
     practice:
-      "Every journey begins with unhurried spine, hip, and shoulder screening—using gentle stall-bar decompression and joint-range drills to unwind years of desk stiffness.",
-    whyItWorks:
-      "Restoring clean alignment before adding load lets stiff backs, necks, and knees heal naturally instead of compensating.",
+      "We check how your back, neck, shoulders, and knees move—then use gentle stretches and posture drills to take away daily stiffness and pain.",
+    bestFor:
+      "Desk workers, doctors, seniors, and anyone who wants to move freely again.",
   },
   {
     id: "sports-yoga",
-    label: "Sports Yoga & Breathwork",
-    shortLabel: "Sports Yoga",
+    label: "Sports Yoga & Breathing",
+    shortLabel: "Yoga & Breathing",
     desktopPos: "lg:top-20 lg:right-4",
     practice:
-      "Rooted in M.Sc. Sports Yoga and open-air nasal pranayama beneath Botanical Garden's canopy—pairing active flexibility with calm nervous-system recovery.",
-    whyItWorks:
-      "Slow, structured breathing lowers workday cortisol, deepens sleep quality, and accelerates tissue recovery between sessions.",
+      "Simple breathing and flexibility sessions under the trees that calm a busy mind, improve balance, and help your body recover faster.",
+    bestFor:
+      "Anyone dealing with stress, tight muscles, or low energy.",
   },
   {
     id: "strength-agility",
-    label: "Functional Strength & Agility",
-    shortLabel: "Strength & Agility",
+    label: "Strength & Sports Fitness",
+    shortLabel: "Strength & Fitness",
     desktopPos: "lg:bottom-8 lg:right-6",
     practice:
-      "Applies SAI & NIS Patiala conditioning science through bodyweight mastery, kettlebells, resistance bands, and natural outdoor footwork—never ego-lifting.",
-    whyItWorks:
-      "Builds resilient, balanced strength that translates directly into pain-free daily living, youth coordination, and athletic longevity.",
+      "Step-by-step bodyweight, kettlebell, and agility training tailored to your body so you build lasting stamina, speed, and power safely.",
+    bestFor:
+      "Athletes, kids, and beginners who want true fitness without getting injured.",
   },
 ];
 
@@ -206,7 +206,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[650px] lg:min-h-[720px] flex flex-col justify-between overflow-hidden"
+      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[600px] lg:min-h-[640px] flex flex-col justify-between overflow-hidden"
     >
       {/* Desktop Full-Bleed Living Botanical Garden Background */}
       <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
@@ -214,67 +214,67 @@ export default function Hero() {
         <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/94 via-42% to-transparent to-76%" />
       </div>
 
-      {/* Foreground Content Layer */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-24 md:pb-10 w-full flex-1 flex flex-col justify-between gap-7 md:gap-10">
+      {/* Foreground Content Layer (tighter spacing so everything sits comfortably above the fold) */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-6 md:pt-14 md:pb-8 w-full flex-1 flex flex-col justify-between gap-5 md:gap-7">
         {/* Mobile-Only Living Botanical Garden Window (< md) */}
         <div className="md:hidden">
           <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/18 shadow-md bg-[#E8EFE9]">
             <DualLayerSanctuaryVideo />
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#173A2E]/60 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-3 bottom-3 z-10 flex justify-center">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#C88A4A]/50 px-3.5 py-1.5 text-[11px] font-bold text-[#173A2E] shadow-sm">
+            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#173A2E]/60 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-3 bottom-2.5 z-10 flex justify-center">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#C88A4A]/50 px-3.5 py-1 text-[11px] font-bold text-[#173A2E] shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#C88A4A] shrink-0" />
-                <span>Botanical Garden • Kondapur, Hyderabad</span>
+                <span>Botanical Garden • Hyderabad</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Warm Story-First Editorial Introduction + 3-Pillar Explorer */}
-          <div className="lg:col-span-6 space-y-5 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left Column: Simple, Warm Everyday Introduction + 3-Pillar Explorer */}
+          <div className="lg:col-span-6 space-y-3.5 md:space-y-4 flex flex-col justify-center">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 self-start rounded-full bg-[#C88A4A]/14 border border-[#C88A4A]/45 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#8A5A25]"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-[#C88A4A]/14 border border-[#C88A4A]/45 px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#8A5A25]"
             >
               <MapPin className="w-3.5 h-3.5 text-[#C88A4A] shrink-0" />
-              <span>DHWAJAM SANCTUARY • BOTANICAL GARDEN, HYDERABAD</span>
+              <span>BOTANICAL GARDEN • HYDERABAD</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              className="text-4xl sm:text-5xl lg:text-[3.55rem] font-bold text-[#1F4E3D] leading-[1.1] tracking-tight"
+              className="text-3xl sm:text-5xl lg:text-[3.3rem] font-bold text-[#1F4E3D] leading-[1.08] tracking-tight"
             >
-              Where Breath Meets Natural Strength.
+              Real Strength. Pain-Free Movement.
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.12 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
               className="text-sm sm:text-base text-[#252A27]/85 leading-relaxed max-w-xl"
             >
-              Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
-              open-air strength, mobility, and sports yoga centre inside Sri Kotla Vijayabhaskara
-              Reddy Botanical Garden, Hyderabad&mdash;built to help everyday bodies, athletes, and
-              focused minds move pain-free without crowded gyms or loud machines.
+              Started in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
+              open-air fitness and sports yoga centre inside Hyderabad&rsquo;s Botanical Garden. We
+              help everyday people and athletes build real strength, fix body stiffness, and improve
+              focus&mdash;with personal 1-on-1 coaching in fresh air instead of crowded gyms.
             </motion.p>
 
-            {/* Interactive "Three Pillars of Dhwajam" Switcher */}
+            {/* Interactive 3-Pillar Switcher */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.18 }}
-              className="space-y-3 pt-1"
+              transition={{ duration: 0.45, delay: 0.16 }}
+              className="space-y-2.5 pt-0.5"
             >
               <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#747B76]">
                 <Leaf className="w-3.5 h-3.5 text-[#C88A4A]" />
-                <span>Three Pillars of Dhwajam</span>
+                <span>What We Focus On</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -286,10 +286,11 @@ export default function Hero() {
                       type="button"
                       whileTap={{ scale: 0.98 }}
                       onClick={() => setActivePillarId(pillar.id)}
-                      className={`relative min-h-[44px] rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${isActive
+                      className={`relative min-h-[42px] rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                        isActive
                           ? "text-white border-[#1F4E3D]"
                           : "bg-white/95 text-[#252A27] border-[#1F4E3D]/18 hover:border-[#1F4E3D]/50 shadow-2xs"
-                        }`}
+                      }`}
                     >
                       {isActive && (
                         <motion.span
@@ -304,44 +305,45 @@ export default function Hero() {
                 })}
               </div>
 
-              {/* Concise, Informative Sanctuary Insight Card */}
-              <div className="rounded-3xl bg-white/92 backdrop-blur-md border border-[#1F4E3D]/15 shadow-sm p-5">
+              {/* Plain-English Insight Card */}
+              <div className="rounded-2xl bg-white/94 backdrop-blur-md border border-[#1F4E3D]/15 shadow-sm p-4">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activePillar.id}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.22 }}
-                    className="space-y-2.5"
+                    transition={{ duration: 0.2 }}
+                    className="space-y-2"
                   >
                     <p className="text-sm text-[#173A2E] font-medium leading-relaxed">
+                      <span className="font-bold text-[#1F4E3D] mr-1.5">What we do:</span>
                       {activePillar.practice}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#52635C] leading-relaxed border-t border-[#1F4E3D]/10 pt-2.5">
+                    <p className="text-xs sm:text-sm text-[#52635C] leading-relaxed border-t border-[#1F4E3D]/10 pt-2">
                       <span className="font-bold text-[#C88A4A] uppercase tracking-wider text-[10px] mr-1.5">
-                        Why It Works:
+                        Best for:
                       </span>
-                      {activePillar.whyItWorks}
+                      {activePillar.bestFor}
                     </p>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </motion.div>
 
-            {/* Calm Invitation-Style Navigation Links (Zero Pushy Sales CTAs) */}
+            {/* Clean Action Links Below the Card */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.24 }}
-              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 pt-1"
+              transition={{ duration: 0.45, delay: 0.22 }}
+              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 pt-0.5"
             >
               <button
                 type="button"
                 onClick={scrollToMethod}
                 className="inline-flex items-center gap-2 self-start min-h-[44px] rounded-full bg-[#EEF3EF] hover:bg-[#1F4E3D] text-[#1F4E3D] hover:text-white border border-[#1F4E3D]/25 px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
               >
-                <span>See How We Rebuild Strength (9-Step Method)</span>
+                <span>See Our 9-Step Coaching Process</span>
                 <ArrowDown className="w-4 h-4 shrink-0" />
               </button>
 
@@ -377,8 +379,8 @@ export default function Hero() {
                       scale: { type: "spring", stiffness: 320, damping: 24 },
                     }}
                     className={`lg:absolute ${pillar.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${isSelected
-                        ? "bg-[#173A2E] text-white border-[#C88A4A] ring-4 ring-[#C88A4A]/25 shadow-xl"
-                        : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/20 hover:border-[#C88A4A] shadow-sm"
+                      ? "bg-[#173A2E] text-white border-[#C88A4A] ring-4 ring-[#C88A4A]/25 shadow-xl"
+                      : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/20 hover:border-[#C88A4A] shadow-sm"
                       }`}
                   >
                     <span className="relative flex h-2.5 w-2.5 shrink-0">
