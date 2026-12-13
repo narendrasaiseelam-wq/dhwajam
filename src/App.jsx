@@ -111,13 +111,15 @@ export default function App() {
           <div>
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
-              <Hero onBookGoal={scrollToPass} />
+              <Hero />
               <RevealSection>
                 <DhwajamDifference />
               </RevealSection>
-              <RevealSection>
-                <RoadmapScrubber />
-              </RevealSection>
+              <div id="method" className="scroll-mt-20">
+                <RevealSection>
+                  <RoadmapScrubber />
+                </RevealSection>
+              </div>
               <RevealSection>
                 <Programs onRequestPass={scrollToPass} />
               </RevealSection>
