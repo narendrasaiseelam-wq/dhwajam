@@ -111,7 +111,7 @@ export default function App() {
           <div>
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
-              <Hero />
+              <Hero onBookSession={() => scrollToPass()} />
               <RevealSection>
                 <DhwajamDifference />
               </RevealSection>
@@ -124,10 +124,7 @@ export default function App() {
                 <Programs onRequestPass={scrollToPass} />
               </RevealSection>
               <RevealSection>
-                <StrengthEcosystem
-                  onOpenPortal={openPortal}
-                  onBookSession={() => scrollToPass()}
-                />
+                <StrengthEcosystem onOpenPortal={openPortal} />
               </RevealSection>
               <RevealSection>
                 <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
@@ -140,11 +137,10 @@ export default function App() {
 
             {/* Mobile-Only Sticky Bottom Action Bar (auto-hides at #book and <footer>) */}
             <div
-              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${
-                mobileBarVisible
+              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${mobileBarVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4 pointer-events-none"
-              }`}
+                }`}
             >
               <button
                 type="button"

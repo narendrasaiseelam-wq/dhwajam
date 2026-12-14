@@ -33,12 +33,13 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
     <section id="book" className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-16 sm:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl mb-10">
-          <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-            FIRST-VISIT 1-ON-1 PASS
-          </span>
-          <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E]">
-            Build your 1-on-1 assessment pass in 3 taps.
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
+            Book your first 1-on-1 session in 3 taps.
           </h2>
+          <p className="mt-2.5 text-base text-[#252A27]/75 leading-relaxed">
+            Choose your goal, pick Botanical Garden or Online, and send your pass directly to Coach
+            Raju on WhatsApp.
+          </p>
         </div>
 
         <form

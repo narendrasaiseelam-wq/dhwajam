@@ -1,38 +1,28 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, CheckCircle2, Leaf, MapPin } from "lucide-react";
-import { BRAND } from "../data/dhwajamData";
+import { ArrowRight, CheckCircle2, MapPin, X } from "lucide-react";
 
-const SANCTUARY_PILLARS = [
+const GARDEN_PINS = [
   {
-    id: "mobility-posture",
-    label: "Pain-Free Body & Posture",
-    shortLabel: "Body & Posture",
-    desktopPos: "lg:top-8 lg:left-4",
-    practice:
-      "We check how your back, neck, shoulders, and knees move—then use gentle stretches and posture drills to ease daily stiffness.",
-    bestFor:
-      "Desk workers, doctors, seniors, and anyone wanting comfortable daily movement.",
+    id: "mobility",
+    label: "Pain-Free Mobility",
+    desktopPos: "lg:top-10 lg:left-8",
+    summary:
+      "Gentle posture checks, back and neck relief, and daily joint mobility tailored to stiff muscles.",
   },
   {
-    id: "sports-yoga",
-    label: "Sports Yoga & Breathing",
-    shortLabel: "Yoga & Breathing",
-    desktopPos: "lg:top-20 lg:right-4",
-    practice:
-      "Guided breathing and flexibility sessions under the trees that calm a busy mind, improve balance, and help your body recover.",
-    bestFor:
-      "Anyone dealing with work stress, tight muscles, or low energy.",
+    id: "yoga",
+    label: "Sports Yoga & Breath",
+    desktopPos: "lg:top-24 lg:right-6",
+    summary:
+      "Guided breathing and flexibility sessions under the trees for calmer focus, balance, and faster recovery.",
   },
   {
-    id: "strength-agility",
-    label: "Strength & Sports Fitness",
-    shortLabel: "Strength & Fitness",
-    desktopPos: "lg:bottom-8 lg:right-6",
-    practice:
-      "Step-by-step bodyweight, kettlebell, and agility training tailored to your level so you build stamina, speed, and strength safely.",
-    bestFor:
-      "Athletes, kids, and beginners who want a fit, strong body without injuries.",
+    id: "strength",
+    label: "Strength & Agility",
+    desktopPos: "lg:bottom-12 lg:right-8",
+    summary:
+      "Progressive bodyweight, kettlebell, and agility coaching built safely around your fitness level.",
   },
 ];
 
@@ -77,7 +67,7 @@ function DualLayerSanctuaryVideo() {
       standby.style.opacity = "1";
       active.playbackRate = 1;
       standby.playbackRate = 1;
-      active.play().catch(() => { });
+      active.play().catch(() => {});
     };
 
     const completeSwap = () => {
@@ -107,7 +97,7 @@ function DualLayerSanctuaryVideo() {
           standby.currentTime = 0;
           standby.style.opacity = "1";
           standby.style.zIndex = "1";
-          standby.play().catch(() => { });
+          standby.play().catch(() => {});
         }
 
         if (fading) {
@@ -127,7 +117,7 @@ function DualLayerSanctuaryVideo() {
       if (cancelled) return;
       if (!fading) {
         standby.currentTime = 0;
-        standby.play().catch(() => { });
+        standby.play().catch(() => {});
       }
       completeSwap();
     };
@@ -156,7 +146,6 @@ function DualLayerSanctuaryVideo() {
 
   return (
     <div className="absolute inset-0 bg-gradient-to-br from-[#DCE8DF] via-[#E8EFE9] to-[#F4EFE6]">
-      {/* Exact Frame 0 Canvas Snapshot Layer */}
       <canvas
         ref={snapshotCanvasRef}
         aria-hidden="true"
@@ -164,8 +153,9 @@ function DualLayerSanctuaryVideo() {
       />
 
       <div
-        className={`absolute inset-0 transition-opacity duration-300 ${videoReady ? "opacity-100" : "opacity-0"
-          }`}
+        className={`absolute inset-0 transition-opacity duration-300 ${
+          videoReady ? "opacity-100" : "opacity-0"
+        }`}
       >
         <video
           ref={videoARef}
@@ -191,11 +181,9 @@ function DualLayerSanctuaryVideo() {
   );
 }
 
-export default function Hero() {
-  const [activePillarId, setActivePillarId] = useState(SANCTUARY_PILLARS[0].id);
-
-  const activePillar =
-    SANCTUARY_PILLARS.find((p) => p.id === activePillarId) || SANCTUARY_PILLARS[0];
+export default function Hero({ onBookSession }) {
+  const [activePinId, setActivePinId] = useState(null);
+  const activePin = GARDEN_PINS.find((p) => p.id === activePinId) || null;
 
   const scrollToMethod = () => {
     const target =
@@ -206,210 +194,161 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[600px] lg:min-h-[640px] flex flex-col justify-between overflow-hidden"
+      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[600px] lg:min-h-[660px] flex flex-col justify-between overflow-hidden"
     >
       {/* Desktop Full-Bleed Living Botanical Garden Background */}
       <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
         <DualLayerSanctuaryVideo />
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/94 via-42% to-transparent to-76%" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-40% to-transparent to-72%" />
       </div>
 
-      {/* Foreground Content Layer (tighter spacing so everything sits comfortably above the fold) */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-4 pb-6 md:pt-14 md:pb-8 w-full flex-1 flex flex-col justify-between gap-5 md:gap-7">
-        {/* Mobile-Only Living Botanical Garden Window (< md) */}
+      {/* Foreground Content Layer */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-20 md:pb-10 w-full flex-1 flex flex-col justify-between gap-8">
+        {/* Mobile-Only Living Botanical Garden Video Window (< md) */}
         <div className="md:hidden">
-          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/18 shadow-md bg-[#E8EFE9]">
+          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/15 shadow-sm bg-[#E8EFE9]">
             <DualLayerSanctuaryVideo />
-            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#173A2E]/60 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-3 bottom-2.5 z-10 flex justify-center">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#C88A4A]/50 px-3.5 py-1 text-[11px] font-bold text-[#173A2E] shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-[#C88A4A] shrink-0" />
-                <span>Botanical Garden • Hyderabad</span>
+            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#173A2E]/55 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-3 bottom-3 z-10 flex justify-center">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#1F4E3D]/15 px-3.5 py-1 text-[11px] font-semibold text-[#173A2E] shadow-xs">
+                <MapPin className="w-3 h-3 text-[#C88A4A]" />
+                <span>Botanical Garden • Kondapur, Hyderabad</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left Column: Simple, Warm Everyday Introduction + 3-Pillar Explorer */}
-          <div className="lg:col-span-6 space-y-3.5 md:space-y-4 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left Column: Crisp, Airy, Uncluttered Introduction */}
+          <div className="lg:col-span-6 space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 self-start rounded-full bg-[#C88A4A]/14 border border-[#C88A4A]/45 px-3.5 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-[0.16em] uppercase text-[#8A5A25]"
+              className="hidden md:inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#1F4E3D]/15 px-3.5 py-1.5 text-xs font-medium text-[#173A2E] shadow-2xs"
             >
               <MapPin className="w-3.5 h-3.5 text-[#C88A4A] shrink-0" />
-              <span>BOTANICAL GARDEN • HYDERABAD</span>
+              <span>Botanical Garden • Kondapur, Hyderabad</span>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              className="text-3xl sm:text-5xl lg:text-[3.3rem] font-bold text-[#1F4E3D] leading-[1.08] tracking-tight"
+              className="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] font-bold tracking-[-0.025em] text-[#173A2E]"
             >
-              Real Strength. Pain-Free Movement.
+              Personal Strength, Mobility &amp; Sports Yoga.
             </motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1 }}
-              className="text-sm sm:text-base text-[#252A27]/85 leading-relaxed max-w-xl"
+              className="text-base sm:text-lg text-[#252A27]/80 leading-relaxed max-w-xl"
             >
-              Started in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is an
-              open-air strength, mobility, and sports yoga centre inside Hyderabad&rsquo;s Botanical
-              Garden. Whether you want relief from daily body stiffness or better fitness for your
-              sport, you train 1-on-1 in fresh air with a plan built around your body.
+              Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam offers
+              1-on-1 physical conditioning and sports yoga inside Hyderabad&rsquo;s Botanical
+              Garden&mdash;helping everyday people and athletes move pain-free, build real stamina,
+              and stay consistent.
             </motion.p>
 
-            {/* Interactive 3-Pillar Switcher */}
+            {/* Two Clean Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.16 }}
-              className="space-y-2.5 pt-0.5"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
             >
-              <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#747B76]">
-                <Leaf className="w-3.5 h-3.5 text-[#C88A4A]" />
-                <span>What We Focus On</span>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {SANCTUARY_PILLARS.map((pillar) => {
-                  const isActive = pillar.id === activePillarId;
-                  return (
-                    <motion.button
-                      key={pillar.id}
-                      type="button"
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => setActivePillarId(pillar.id)}
-                      className={`relative min-h-[42px] rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
-                        isActive
-                          ? "text-white border-[#1F4E3D]"
-                          : "bg-white/95 text-[#252A27] border-[#1F4E3D]/18 hover:border-[#1F4E3D]/50 shadow-2xs"
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="hero-pillar-pill"
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#1F4E3D]"
-                        />
-                      )}
-                      <span className="relative z-10">{pillar.label}</span>
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              {/* Plain-English Insight Card */}
-              <div className="rounded-2xl bg-white/94 backdrop-blur-md border border-[#1F4E3D]/15 shadow-sm p-4">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePillar.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="space-y-2"
-                  >
-                    <p className="text-sm text-[#173A2E] font-medium leading-relaxed">
-                      <span className="font-bold text-[#1F4E3D] mr-1.5">What we do:</span>
-                      {activePillar.practice}
-                    </p>
-                    <p className="text-xs sm:text-sm text-[#52635C] leading-relaxed border-t border-[#1F4E3D]/10 pt-2">
-                      <span className="font-bold text-[#C88A4A] uppercase tracking-wider text-[10px] mr-1.5">
-                        Best for:
-                      </span>
-                      {activePillar.bestFor}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </motion.div>
-
-            {/* Clean Action Links Below the Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.22 }}
-              className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 pt-0.5"
-            >
-              <button
+              <motion.button
                 type="button"
-                onClick={scrollToMethod}
-                className="inline-flex items-center gap-2 self-start min-h-[44px] rounded-full bg-[#EEF3EF] hover:bg-[#1F4E3D] text-[#1F4E3D] hover:text-white border border-[#1F4E3D]/25 px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onBookSession()}
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors shadow-sm cursor-pointer"
               >
-                <span>See Our 9-Step Coaching Process</span>
-                <ArrowDown className="w-4 h-4 shrink-0" />
-              </button>
+                <span>Book a 1-on-1 Session</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
 
-              <a
-                href={BRAND.founderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 self-start text-xs sm:text-sm font-semibold text-[#173A2E]/80 hover:text-[#C88A4A] transition-colors py-1"
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.98 }}
+                onClick={scrollToMethod}
+                className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-white/90 hover:bg-[#EEF3EF] border border-[#1F4E3D]/20 text-[#173A2E] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                <span>About Coach Lomada Raju</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C88A4A]" />
-              </a>
+                How Coaching Works
+              </motion.button>
             </motion.div>
           </div>
 
-          {/* Desktop Right Column: Synced Interactive Garden Pins */}
-          <div className="hidden md:flex lg:col-span-6 relative flex-col justify-between lg:block gap-3 lg:min-h-[430px] pt-2 lg:pt-0">
-            <div className="flex flex-wrap gap-2.5 lg:contents">
-              {SANCTUARY_PILLARS.map((pillar, idx) => {
-                const isSelected = pillar.id === activePillarId;
-                return (
-                  <motion.button
-                    key={pillar.id}
-                    type="button"
-                    onClick={() => setActivePillarId(pillar.id)}
-                    aria-pressed={isSelected}
-                    animate={{
-                      y: isSelected ? [-2, 2, -2] : [0, -3, 0],
-                      scale: isSelected ? 1.04 : 1,
-                    }}
-                    transition={{
-                      y: { duration: 4.2 + idx * 0.6, repeat: Infinity, ease: "easeInOut" },
-                      scale: { type: "spring", stiffness: 320, damping: 24 },
-                    }}
-                    className={`lg:absolute ${pillar.desktopPos} inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-xs font-bold backdrop-blur-md border transition-all cursor-pointer ${isSelected
-                      ? "bg-[#173A2E] text-white border-[#C88A4A] ring-4 ring-[#C88A4A]/25 shadow-xl"
-                      : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/20 hover:border-[#C88A4A] shadow-sm"
-                      }`}
-                  >
-                    <span className="relative flex h-2.5 w-2.5 shrink-0">
-                      {isSelected && (
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C88A4A] opacity-75" />
-                      )}
-                      <span
-                        className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isSelected ? "bg-[#C88A4A]" : "bg-[#1F4E3D]/70"
-                          }`}
-                      />
+          {/* Desktop Right Column: Subtle Interactive Pins & Compact Floating Focus Card */}
+          <div className="hidden md:block lg:col-span-6 relative lg:min-h-[380px]">
+            {GARDEN_PINS.map((pin) => {
+              const isOpen = activePinId === pin.id;
+              return (
+                <button
+                  key={pin.id}
+                  type="button"
+                  onClick={() => setActivePinId(isOpen ? null : pin.id)}
+                  onMouseEnter={() => setActivePinId(pin.id)}
+                  aria-expanded={isOpen}
+                  className={`lg:absolute ${pin.desktopPos} mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                    isOpen
+                      ? "bg-[#173A2E] text-white border-[#173A2E] shadow-md"
+                      : "bg-[#FAF8F5]/88 text-[#173A2E] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/40 shadow-xs"
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      isOpen ? "bg-[#C88A4A]" : "bg-[#1F4E3D]"
+                    }`}
+                  />
+                  <span>{pin.label}</span>
+                </button>
+              );
+            })}
+
+            <AnimatePresence>
+              {activePin && (
+                <motion.div
+                  key={activePin.id}
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.2 }}
+                  className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-white/95 backdrop-blur-md border border-[#1F4E3D]/15 shadow-lg p-4 space-y-1.5 z-30"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-heading text-sm font-bold text-[#173A2E]">
+                      {activePin.label}
                     </span>
-                    <span>{pillar.label}</span>
-                  </motion.button>
-                );
-              })}
-            </div>
+                    <button
+                      type="button"
+                      onClick={() => setActivePinId(null)}
+                      aria-label="Close focus card"
+                      className="w-6 h-6 rounded-full hover:bg-[#EEF3EF] flex items-center justify-center text-[#747B76] cursor-pointer"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                  <p className="text-xs text-[#252A27]/80 leading-relaxed">
+                    {activePin.summary}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
-        {/* Quiet 3-Item Heritage Strip */}
-        <div className="pt-4 border-t border-[#1F4E3D]/15 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-4 text-xs sm:text-sm font-semibold text-[#173A2E]">
+        {/* Quiet Factual Footer Bar */}
+        <div className="pt-4 border-t border-[#1F4E3D]/12 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs sm:text-sm font-medium text-[#173A2E]">
           {[
-            "Started 2024 • Botanical Garden, Hyderabad",
+            "Founded 2024 • Botanical Garden, Hyderabad",
             "SAI & NIS Patiala Certified Coach",
             "Personal 1-on-1 Guidance",
           ].map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5]/88 backdrop-blur-xs px-3 py-1"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5]/85 backdrop-blur-xs px-3 py-1"
             >
               <CheckCircle2 className="w-4 h-4 text-[#C88A4A] shrink-0" />
               <span>{item}</span>

@@ -9,7 +9,7 @@
   --color-charcoal: #252A27;
   --color-muted-grey: #747B76;
 
-  --font-heading: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
 }
 
@@ -30,7 +30,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }
 

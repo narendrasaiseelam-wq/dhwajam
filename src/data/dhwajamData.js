@@ -118,15 +118,15 @@ export const ROADMAP_STEPS = [
     name: "Assess",
     cadence: "Session 1 • 60 Minutes",
     callout:
-      "Coach Raju does a relaxed personal movement & posture check—looking at how your back, joints, and breathing feel today.",
-    deliverable: "Personal Movement & Posture Report",
+      "Coach Raju checks how your back, neck, shoulders, hips, knees, and breathing feel in a calm 1-on-1 garden session.",
+    deliverable: "Personal Movement & Posture Notes",
   },
   {
     step: "02",
-    name: "Analyse",
+    name: "Analyze",
     cadence: "Within 24 Hours",
     callout:
-      "We turn your checkup notes into a clear picture of what is causing stiffness, low energy, or recurring aches.",
+      "Your check-up notes are reviewed to pinpoint what is causing stiffness, low stamina, or movement limits.",
     deliverable: "Clear Priority Focus Summary",
   },
   {
@@ -134,56 +134,56 @@ export const ROADMAP_STEPS = [
     name: "Plan",
     cadence: "Week 1 Onboarding",
     callout:
-      "Coach Raju builds a realistic training routine, practical home-cooked Indian diet guide, and daily water goal around your schedule.",
-    deliverable: "Custom Diet & Hydration Plan + Member Portal Login",
+      "Coach Raju maps out a realistic weekly training schedule, home-cooked Indian meal tips, and daily water goals around your routine.",
+    deliverable: "Custom Routine, Food Guide & Portal Login",
   },
   {
     step: "04",
-    name: "Train",
-    cadence: "2–4 Sessions / Week",
+    name: "Guide",
+    cadence: "Hands-On Coaching",
     callout:
-      "Practice guided 1-on-1 strength, sports yoga, and movement sessions at your own pace—with safe form and zero gym pressure.",
-    deliverable: "Guided In-Person or Live Online Coaching",
+      "Learn every stretch, breathing habit, and strength exercise with direct 1-on-1 form coaching so you move safely and confidently.",
+    deliverable: "Personal 1-on-1 Technique Cues",
   },
   {
     step: "05",
-    name: "Monitor",
-    cadence: "Daily & Bi-Weekly",
+    name: "Train",
+    cadence: "2–4 Sessions / Week",
     callout:
-      "Tick off your daily exercises, meals, and water in seconds inside your Member Portal so Coach Raju can track your real progress.",
-    deliverable: "Live Consistency Score & Portal Progress Log",
+      "Build real strength, mobility, and sports yoga balance step by step in fresh air—at a pace suited to your body.",
+    deliverable: "In-Person or Live Online 1-on-1 Sessions",
   },
   {
     step: "06",
-    name: "Recover",
-    cadence: "Every Training Cycle",
+    name: "Track",
+    cadence: "Daily & Bi-Weekly",
     callout:
-      "Pair your workouts with breathing habits for calm & focus, gentle evening stretches, and better sleep so your body bounces back fast.",
-    deliverable: "Evening Mobility & Breathing Recovery Cues",
+      "Check off daily stretches, meals, and hydration in seconds inside your Member Portal so Coach Raju sees your real consistency.",
+    deliverable: "Live Consistency & Progress Log",
   },
   {
     step: "07",
-    name: "Adapt",
+    name: "Refine",
     cadence: "Every 2–4 Weeks",
     callout:
-      "As stiffness fades and your stamina grows, Coach Raju updates your exercises and meals so you keep improving steadily.",
-    deliverable: "Updated Exercise & Diet Revisions in Portal",
+      "As stiffness fades and energy climbs, Coach Raju updates your exercises and food tips so your body keeps progressing smoothly.",
+    deliverable: "Updated Drills & Meal Adjustments",
   },
   {
     step: "08",
-    name: "Perform",
+    name: "Evolve",
     cadence: "Months 2–3+",
     callout:
-      "Feel the difference in everyday life—pain-free workdays, calmer focus, strong pain-free joints, and sharper sports speed.",
-    deliverable: "Everyday Stamina & Movement Confidence",
+      "Step up from pain relief and basic stamina to stronger joints, sharper focus, and higher everyday or athletic performance.",
+    deliverable: "Higher Strength & Stamina Milestones",
   },
   {
     step: "09",
     name: "Sustain",
     cadence: "Long-Term Habits",
     callout:
-      "Re-check your posture and fitness scores, celebrate your progress, and keep simple, lasting strength habits for life.",
-    deliverable: "Progress Comparison & Next-Phase Plan",
+      "Re-check your posture and fitness progress, lock in simple daily habits, and keep moving pain-free for the long run.",
+    deliverable: "Progress Review & Long-Term Plan",
   },
 ];
 

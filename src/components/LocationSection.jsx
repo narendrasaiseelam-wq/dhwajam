@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Clock, HelpCircle, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock, MapPin, Phone } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
 const FIRST_VISIT_FAQS = [
@@ -42,12 +42,12 @@ export default function LocationSection() {
           <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div>
-                <span className="block text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-                  LOCATION &amp; CONTACT
-                </span>
-                <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-extrabold text-[#173A2E] leading-tight">
-                  Train Inside Nature at Botanical Garden.
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E] leading-tight">
+                  Train inside nature at Botanical Garden.
                 </h2>
+                <p className="mt-2 text-sm sm:text-base text-[#252A27]/75">
+                  Founded in 2024 • Personal 1-on-1 sessions in Kondapur, Hyderabad.
+                </p>
               </div>
 
               <div className="space-y-4">
@@ -147,12 +147,8 @@ export default function LocationSection() {
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[#C88A4A]">
-                <HelpCircle className="w-3.5 h-3.5" />
-                <span>FIRST-VISIT CLARITY FAQ</span>
-              </span>
-              <h3 className="mt-1.5 font-heading text-2xl font-extrabold text-[#173A2E]">
-                Quick answers before your first Botanical Garden visit.
+              <h3 className="font-heading text-2xl font-bold tracking-[-0.025em] text-[#173A2E]">
+                Quick answers before your first visit
               </h3>
             </div>
           </div>
