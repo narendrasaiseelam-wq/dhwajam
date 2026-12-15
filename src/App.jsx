@@ -3,23 +3,24 @@ import { MotionConfig } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import DhwajamDifference from "./components/DhwajamDifference";
+import AboutPhilosophy from "./components/AboutPhilosophy";
 import Programs from "./components/Programs";
-import RoadmapScrubber from "./components/RoadmapScrubber";
-import StrengthEcosystem from "./components/StrengthEcosystem";
+import TrainingSystem from "./components/TrainingSystem";
+import FounderAndTrainers from "./components/FounderAndTrainers";
+import VisionGallery from "./components/VisionGallery";
 import FirstVisitPass from "./components/FirstVisitPass";
 import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
 import PortalApp from "./components/PortalApp";
 import RevealSection from "./components/RevealSection";
-import { BRAND } from "./data/dhwajamData";
+import { BRAND, PASS_GOALS } from "./data/dhwajamData";
 
 export default function App() {
   const [view, setView] = useState(() =>
     window.location.pathname === "/portal" ? "portal" : "public"
   );
   const [portalKey, setPortalKey] = useState(0);
-  const [passGoal, setPassGoal] = useState("Back/Neck Relief");
+  const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training (1-on-1)
   const [showMobileBar, setShowMobileBar] = useState(false);
   const [isBookInView, setIsBookInView] = useState(false);
   const [isFooterInView, setIsFooterInView] = useState(false);
@@ -111,21 +112,35 @@ export default function App() {
           <div>
             <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
             <main>
+              {/* 1. Hero */}
               <Hero onBookSession={() => scrollToPass()} />
+
+              {/* 2. About Dhwajam & Our Philosophy */}
               <RevealSection>
-                <DhwajamDifference />
+                <AboutPhilosophy />
               </RevealSection>
-              <div id="method" className="scroll-mt-20">
-                <RevealSection>
-                  <RoadmapScrubber />
-                </RevealSection>
-              </div>
+
+              {/* 3. Our 5 Training Programs */}
               <RevealSection>
                 <Programs onRequestPass={scrollToPass} />
               </RevealSection>
+
+              {/* 4. The 5-Step Training Model */}
               <RevealSection>
-                <StrengthEcosystem onOpenPortal={openPortal} />
+                <TrainingSystem onOpenPortal={openPortal} />
               </RevealSection>
+
+              {/* 5. Meet the Founder & Trainers */}
+              <RevealSection>
+                <FounderAndTrainers />
+              </RevealSection>
+
+              {/* 6. Our Vision & Sanctuary Gallery */}
+              <RevealSection>
+                <VisionGallery />
+              </RevealSection>
+
+              {/* 7. First-Visit 1-on-1 Pass & Botanical Garden Location */}
               <RevealSection>
                 <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
               </RevealSection>
@@ -137,10 +152,11 @@ export default function App() {
 
             {/* Mobile-Only Sticky Bottom Action Bar (auto-hides at #book and <footer>) */}
             <div
-              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${mobileBarVisible
+              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${
+                mobileBarVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4 pointer-events-none"
-                }`}
+              }`}
             >
               <button
                 type="button"

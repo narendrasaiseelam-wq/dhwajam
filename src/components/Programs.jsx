@@ -3,65 +3,94 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 
 const FILTER_TABS = [
-  { id: "all", label: "All Programs" },
-  { id: "athletes", label: "Athletes & Teams" },
-  { id: "doctors", label: "Doctors & Healthcare" },
-  { id: "youth", label: "Kids & Youth" },
-  { id: "executives", label: "Executives & Online" },
+  { id: "all", label: "All 5 Programs" },
+  { id: "ath-pro", label: "ATH Pro" },
+  { id: "youth", label: "Youth Development" },
+  { id: "general", label: "General Fitness" },
+  { id: "personal", label: "Personal Training" },
+  { id: "yoga", label: "Yoga & Recovery" },
 ];
 
 const PROGRAM_CARDS = [
   {
-    id: "athletes",
-    category: "Sport & Competition",
-    title: "Athletes & Teams",
+    id: "ath-pro",
+    category: "01 • Competitive Athletes",
+    title: "ATH Pro (Athletic Performance)",
+    description:
+      "Sport-specific strength, speed, agility, and injury prevention for competitive athletes.",
     image: "/images/programs/athletes.png",
     imageAlt: "Coach Lomada Raju guiding an athlete with kettlebell and agility ladder",
+    imagePos: "object-[50%_75%] scale-[1.16]",
     checklist: [
-      "Sport-specific movement & form",
-      "Explosive speed, power & stamina",
-      "Strong, pain-free joints across seasons",
+      "Sport-specific strength & explosive power",
+      "Speed, agility & clean landing mechanics",
+      "Joint durability & injury prevention across seasons",
     ],
-    passGoal: "Sports Performance",
-  },
-  {
-    id: "doctors",
-    category: "Clinical Stamina & Posture",
-    title: "Doctors & Healthcare",
-    image: "/images/programs/doctors.png",
-    imageAlt: "Coach guiding a doctor in spinal mobility on wooden stall bars",
-    checklist: [
-      "Posture care for long standing hours",
-      "Back, neck & shoulder relief",
-      "All-day energy & recovery habits",
-    ],
-    passGoal: "Back/Neck Relief",
+    passGoal: "ATH Pro (Athletic Performance)",
   },
   {
     id: "youth",
-    category: "Ages 6–16 & Students",
-    title: "Kids & Youth",
+    category: "02 • Kids & Students",
+    title: "Youth Development",
+    description:
+      "Coordination, balance, posture habits, and safe athletic foundations for kids and students.",
     image: "/images/programs/youth.png",
     imageAlt: "Coach guiding kids on balance beam and agility ladder in Botanical Garden",
+    imagePos: "object-[50%_75%] scale-[1.16]",
     checklist: [
-      "Balance, coordination & posture habits",
-      "Active outdoor play & natural agility",
-      "Supportive, low-pressure coaching",
+      "Coordination, balance & healthy posture habits",
+      "Safe athletic foundations & active outdoor agility",
+      "Supportive, age-appropriate coaching pace",
     ],
-    passGoal: "Kids/Youth",
+    passGoal: "Youth Development",
   },
   {
-    id: "executives",
-    category: "Leaders & Online Hybrid",
-    title: "Executives & Online Coaching",
+    id: "general",
+    category: "03 • Everyday Fitness",
+    title: "General Fitness & Weight Loss",
+    description:
+      "Sustainable stamina, fat loss, core strength, and daily energy without joint overload.",
     image: "/images/programs/executives.png",
-    imageAlt: "Coach guiding an executive with resistance bands outdoors",
+    imageAlt: "Coach guiding outdoor functional conditioning with resistance bands",
+    imagePos: "object-[50%_75%] scale-[1.16]",
     checklist: [
-      "1-on-1 personal training plan",
-      "Breathing habits for calm & focus",
-      "Botanical Garden or live online sessions",
+      "Sustainable fat loss & steady daily stamina",
+      "Core strength without harsh joint impact",
+      "Practical Indian food & hydration habits",
     ],
-    passGoal: "General Strength",
+    passGoal: "General Fitness & Weight Loss",
+  },
+  {
+    id: "personal",
+    category: "04 • Dedicated 1-on-1",
+    title: "Personal Training (1-on-1)",
+    description:
+      "Dedicated individual coaching tailored to your schedule, goals, and current fitness level.",
+    image: "/images/academy-gym-conditioning.jpg",
+    imageAlt: "Structured 1-on-1 strength and conditioning floor",
+    imagePos: "object-center",
+    checklist: [
+      "100% private 1-on-1 coaching attention",
+      "Flexible Botanical Garden or live online slots",
+      "Member Portal tracking for exercises & diet",
+    ],
+    passGoal: "Personal Training (1-on-1)",
+  },
+  {
+    id: "yoga",
+    category: "05 • Sports Yoga & Mobility",
+    title: "Yoga, Mobility & Recovery",
+    description:
+      "Sports yoga, breathwork, and joint flexibility to relieve back/neck stiffness and speed up recovery.",
+    image: "/images/programs/doctors.png",
+    imageAlt: "Coach guiding spinal mobility and posture relief on wooden stall bars",
+    imagePos: "object-[50%_75%] scale-[1.16]",
+    checklist: [
+      "Back, neck & shoulder stiffness relief",
+      "Guided breathing for calm focus & sleep",
+      "Joint flexibility & faster post-workout recovery",
+    ],
+    passGoal: "Yoga, Mobility & Recovery",
   },
 ];
 
@@ -109,21 +138,22 @@ export default function Programs({ onRequestPass }) {
   return (
     <section
       id="programs"
-      className="bg-[#EEF3EF]/65 border-b border-[#1F4E3D]/10 py-16 sm:py-24 scroll-mt-20"
+      className="bg-[#FAF8F5] border-b border-[#1F4E3D]/10 py-16 sm:py-24 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Clean Modern Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-xl">
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
-              Find the right training for your life.
+              Our 5 training programs
             </h2>
             <p className="mt-2.5 text-base text-[#252A27]/75 leading-relaxed">
-              Every program starts with a 1-on-1 check-up and adapts to your schedule and comfort.
+              Every program starts with a personal baseline check and adapts to your goals and
+              daily schedule.
             </p>
           </div>
 
-          {/* Clean Touch-Scrollable Filter Strip */}
+          {/* Touch-Scrollable Filter Pills */}
           <div className="-mx-4 px-4 lg:mx-0 lg:px-0 flex overflow-x-auto no-scrollbar gap-1.5 pb-1">
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab.id;
@@ -132,7 +162,7 @@ export default function Programs({ onRequestPass }) {
                   key={tab.id}
                   type="button"
                   onClick={() => handleSelectFilter(tab.id)}
-                  className={`relative min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                     isActive
                       ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
                       : "bg-white text-[#252A27]/80 border-[#1F4E3D]/12 hover:border-[#1F4E3D]/35"
@@ -145,7 +175,7 @@ export default function Programs({ onRequestPass }) {
           </div>
         </div>
 
-        {/* Uniform Modern 4-Column Cards (Horizontal Snap-Carousel on Mobile) */}
+        {/* 5 Uniform Modern Cards (Swipe Carousel on Mobile, Clean Grid on Desktop) */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
@@ -158,7 +188,7 @@ export default function Programs({ onRequestPass }) {
             className={`mt-10 ${
               isFilteredSingle
                 ? "grid grid-cols-1 max-w-md mx-auto gap-6"
-                : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 items-stretch"
+                : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 items-stretch"
             }`}
           >
             {visibleCards.map((card) => (
@@ -173,17 +203,15 @@ export default function Programs({ onRequestPass }) {
                     : "w-[84vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
                 } rounded-2xl overflow-hidden bg-white border border-[#1F4E3D]/10 shadow-sm hover:shadow-md transition-shadow flex flex-col`}
               >
-                {/* Edge-to-Edge 16:10 Artwork Container */}
                 <div className="aspect-[16/10] w-full overflow-hidden bg-[#EEF3EF]">
                   <img
                     src={card.image}
                     alt={card.imageAlt}
                     loading="lazy"
-                    className="w-full h-full object-cover object-[50%_75%] scale-[1.16]"
+                    className={`w-full h-full object-cover ${card.imagePos}`}
                   />
                 </div>
 
-                {/* Card Body */}
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
                   <div className="space-y-3">
                     <div>
@@ -193,13 +221,16 @@ export default function Programs({ onRequestPass }) {
                       <h3 className="mt-1 font-heading text-lg font-bold text-[#173A2E] leading-snug">
                         {card.title}
                       </h3>
+                      <p className="mt-1.5 text-sm text-[#252A27]/75 leading-relaxed">
+                        {card.description}
+                      </p>
                     </div>
 
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5 pt-1">
                       {card.checklist.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-[#252A27]/80 leading-snug"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#252A27]/85 leading-snug"
                         >
                           <Check className="w-4 h-4 text-[#1F4E3D] shrink-0 mt-0.5" />
                           <span>{item}</span>

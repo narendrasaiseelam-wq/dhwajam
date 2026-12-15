@@ -240,10 +240,11 @@ export const GALLERY_ITEMS = [
 ];
 
 export const PASS_GOALS = [
-  "Back/Neck Relief",
-  "Sports Performance",
-  "General Strength",
-  "Kids/Youth",
+  "ATH Pro (Athletic Performance)",
+  "Youth Development",
+  "General Fitness & Weight Loss",
+  "Personal Training (1-on-1)",
+  "Yoga, Mobility & Recovery",
 ];
 
 export const PASS_MODES = [

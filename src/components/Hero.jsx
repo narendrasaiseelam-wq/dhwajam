@@ -185,9 +185,9 @@ export default function Hero({ onBookSession }) {
   const [activePinId, setActivePinId] = useState(null);
   const activePin = GARDEN_PINS.find((p) => p.id === activePinId) || null;
 
-  const scrollToMethod = () => {
+  const scrollToStory = () => {
     const target =
-      document.getElementById("method") || document.getElementById("roadmap");
+      document.getElementById("about") || document.getElementById("system");
     target?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -272,10 +272,10 @@ export default function Hero({ onBookSession }) {
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.98 }}
-                onClick={scrollToMethod}
+                onClick={scrollToStory}
                 className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-white/90 hover:bg-[#EEF3EF] border border-[#1F4E3D]/20 text-[#173A2E] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                How Coaching Works
+                Explore About &amp; Philosophy
               </motion.button>
             </motion.div>
           </div>
