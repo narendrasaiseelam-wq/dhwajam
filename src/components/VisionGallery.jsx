@@ -1,7 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Compass, X, ZoomIn } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  HeartPulse,
+  LayoutDashboard,
+  Trees,
+  X,
+  ZoomIn,
+} from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
+
+const VISION_PILLARS = [
+  {
+    icon: Trees,
+    title: "Nature as the Training Floor",
+    description:
+      "Fresh air, open space, and focused 1-on-1 coaching inside Hyderabad's Botanical Garden.",
+  },
+  {
+    icon: HeartPulse,
+    title: "Longevity Before Intensity",
+    description:
+      "Fixing posture, joint mobility, and breathing first so strength stays with you for decades.",
+  },
+  {
+    icon: LayoutDashboard,
+    title: "Habits That Last Beyond the Hour",
+    description:
+      "Practical Indian nutrition, daily mobility drills, and continuous coach tracking through your Member Portal.",
+  },
+];
 
 /* Non-identifiable training-form & facility photos only */
 const SANCTUARY_GALLERY = [
@@ -32,39 +63,103 @@ const SANCTUARY_GALLERY = [
 ];
 
 export default function VisionGallery() {
-  const [lightboxItem, setLightboxItem] = useState(null);
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+
+  const activeItem = lightboxIdx !== null ? SANCTUARY_GALLERY[lightboxIdx] : null;
+
+  const showPrev = () => {
+    setLightboxIdx((prev) =>
+      prev === null ? null : (prev - 1 + SANCTUARY_GALLERY.length) % SANCTUARY_GALLERY.length
+    );
+  };
+
+  const showNext = () => {
+    setLightboxIdx((prev) =>
+      prev === null ? null : (prev + 1) % SANCTUARY_GALLERY.length
+    );
+  };
+
+  useEffect(() => {
+    if (lightboxIdx === null) return undefined;
+    const handleKey = (e) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightboxIdx]);
 
   return (
     <section
       id="vision"
       className="bg-[#EEF3EF]/65 border-b border-[#1F4E3D]/10 py-16 sm:py-24 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        {/* Our Vision Statement */}
-        <div className="rounded-2xl bg-white border border-[#1F4E3D]/12 shadow-xs p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 space-y-2.5">
-            <div className="w-10 h-10 rounded-xl bg-[#EEF3EF] text-[#1F4E3D] flex items-center justify-center">
-              <Compass className="w-5 h-5 text-[#C88A4A]" />
-            </div>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
-              Our vision
-            </h2>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
+        {/* Signature Deep Forest Green "Our Vision" Showcase Card */}
+        <div className="relative rounded-3xl bg-[#1F4E3D] text-white border border-[#173A2E] shadow-xl overflow-hidden p-7 sm:p-10 lg:p-12">
+          {/* Subtle Botanical Contour Lines */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 800 400"
+            className="pointer-events-none absolute -right-24 -top-24 w-[520px] h-[520px] opacity-[0.09] text-[#C88A4A]"
+            fill="none"
+          >
+            <circle cx="400" cy="200" r="110" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="400" cy="200" r="180" stroke="currentColor" strokeWidth="1.2" />
+            <circle cx="400" cy="200" r="250" stroke="currentColor" strokeWidth="1" />
+            <path
+              d="M120 340 C 260 220, 440 220, 680 80"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="6 8"
+            />
+          </svg>
 
-          <div className="lg:col-span-7 space-y-3">
-            <p className="text-base sm:text-lg font-medium text-[#173A2E] leading-relaxed">
-              To make disciplined, science-backed strength training and sports yoga accessible in a
-              calm, natural environment—so athletes perform longer and everyday people live
-              stronger without pain.
-            </p>
-            <p className="text-sm text-[#252A27]/75 leading-relaxed">
-              Every session inside Botanical Garden focuses on sustainable habits you can carry for
-              life: moving cleanly, breathing deeply, eating simply, and recovering well.
-            </p>
+          <div className="relative z-10 space-y-8">
+            <div className="max-w-4xl space-y-4">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-[#C88A4A]/45 px-3.5 py-1.5 text-xs font-semibold text-[#C88A4A]">
+                <Compass className="w-3.5 h-3.5" />
+                <span>Our Vision</span>
+              </span>
+
+              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[2.15rem] font-bold tracking-[-0.02em] text-white leading-snug">
+                To bring disciplined, science-backed strength and sports yoga out of crowded gyms
+                and into nature&mdash;so athletes perform longer and everyday people live stronger
+                without pain.
+              </h2>
+            </div>
+
+            {/* 3 Concrete Vision Pillars */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+              {VISION_PILLARS.map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <motion.div
+                    key={pillar.title}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.12 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08 }}
+                    className="rounded-2xl bg-white/[0.08] backdrop-blur-xs border border-white/12 p-5 sm:p-6 space-y-3"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#C88A4A]/20 border border-[#C88A4A]/40 text-[#C88A4A] flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="font-heading text-base sm:text-lg font-bold text-white">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#EEF3EF]/85 leading-relaxed">
+                      {pillar.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Sanctuary & Training Atmosphere Gallery Strip */}
+        {/* Interactive Sanctuary Gallery */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#173A2E]">
@@ -82,13 +177,17 @@ export default function VisionGallery() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {SANCTUARY_GALLERY.map((item) => (
+            {SANCTUARY_GALLERY.map((item, idx) => (
               <motion.button
                 key={item.id}
                 type="button"
-                whileHover={{ y: -3 }}
-                whileTap={{ scale: 0.99 }}
-                onClick={() => setLightboxItem(item)}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setLightboxIdx(idx)}
                 className="group text-left rounded-2xl overflow-hidden bg-white border border-[#1F4E3D]/10 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF3EF]">
@@ -96,7 +195,7 @@ export default function VisionGallery() {
                     src={item.image}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
                   />
                   <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-[#173A2E] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
                     <ZoomIn className="w-4 h-4" />
@@ -116,43 +215,70 @@ export default function VisionGallery() {
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Interactive Lightbox Modal with Prev / Next Navigation */}
       <AnimatePresence>
-        {lightboxItem && (
+        {activeItem && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 bg-[#173A2E]/80 backdrop-blur-xs p-4 flex items-center justify-center"
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-50 bg-[#173A2E]/85 backdrop-blur-xs p-4 flex items-center justify-center"
           >
             <motion.div
+              key={activeItem.id}
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-3xl rounded-2xl overflow-hidden bg-white shadow-2xl"
             >
               <button
                 type="button"
-                onClick={() => setLightboxItem(null)}
+                onClick={() => setLightboxIdx(null)}
                 aria-label="Close image preview"
-                className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/95 text-[#173A2E] flex items-center justify-center shadow-md cursor-pointer"
+                className="absolute top-3 right-3 z-20 min-w-[40px] min-h-[40px] rounded-full bg-white/95 hover:bg-white text-[#173A2E] flex items-center justify-center shadow-md cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
+
+              {/* Prev / Next Navigation Arrows */}
+              <button
+                type="button"
+                onClick={showPrev}
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] rounded-full bg-white/92 hover:bg-white text-[#173A2E] flex items-center justify-center shadow-md cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] rounded-full bg-white/92 hover:bg-white text-[#173A2E] flex items-center justify-center shadow-md cursor-pointer"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+
               <img
-                src={lightboxItem.image}
-                alt={lightboxItem.title}
+                src={activeItem.image}
+                alt={activeItem.title}
                 className="w-full max-h-[70vh] object-contain bg-[#FAF8F5]"
               />
-              <div className="p-4 sm:p-5 bg-white border-t border-[#1F4E3D]/10">
-                <p className="font-heading text-base font-bold text-[#173A2E]">
-                  {lightboxItem.title}
-                </p>
-                <p className="text-xs sm:text-sm text-[#52635C] mt-0.5">
-                  {lightboxItem.caption}
-                </p>
+
+              <div className="p-4 sm:p-5 bg-white border-t border-[#1F4E3D]/10 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-heading text-base font-bold text-[#173A2E]">
+                    {activeItem.title}
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#52635C] mt-0.5">
+                    {activeItem.caption}
+                  </p>
+                </div>
+                <span className="text-xs font-semibold text-[#C88A4A] shrink-0">
+                  0{lightboxIdx + 1} / 0{SANCTUARY_GALLERY.length}
+                </span>
               </div>
             </motion.div>
           </motion.div>

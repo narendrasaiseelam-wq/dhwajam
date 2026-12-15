@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, CheckCircle2, MapPin, X } from "lucide-react";
 
 const GARDEN_PINS = [
@@ -183,23 +183,32 @@ function DualLayerSanctuaryVideo() {
 
 export default function Hero({ onBookSession }) {
   const [activePinId, setActivePinId] = useState(null);
+  const heroRef = useRef(null);
   const activePin = GARDEN_PINS.find((p) => p.id === activePinId) || null;
 
-  const scrollToStory = () => {
-    const target =
-      document.getElementById("about") || document.getElementById("system");
-    target?.scrollIntoView({ behavior: "smooth" });
+  // Subtle scroll-linked parallax on desktop Botanical Garden scene
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
+      ref={heroRef}
       id="top"
       className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[600px] lg:min-h-[660px] flex flex-col justify-between overflow-hidden"
     >
-      {/* Desktop Full-Bleed Living Botanical Garden Background */}
+      {/* Desktop Full-Bleed Living Botanical Garden Background with Subtle Parallax */}
       <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
-        <DualLayerSanctuaryVideo />
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-40% to-transparent to-72%" />
+        <motion.div style={{ y: parallaxY }} className="absolute inset-0">
+          <DualLayerSanctuaryVideo />
+        </motion.div>
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-42% to-transparent to-74%" />
       </div>
 
       {/* Foreground Content Layer */}
@@ -219,7 +228,7 @@ export default function Hero({ onBookSession }) {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column: Crisp, Airy, Uncluttered Introduction */}
+          {/* Left Column: Brand-Defining Headline & Clean Actions */}
           <div className="lg:col-span-6 space-y-5">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -235,9 +244,13 @@ export default function Hero({ onBookSession }) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05 }}
-              className="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] font-bold tracking-[-0.025em] text-[#173A2E]"
+              className="font-heading text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.1] font-bold tracking-[-0.025em] text-[#173A2E]"
             >
-              Personal Strength, Mobility &amp; Sports Yoga.
+              Open-Air Strength,{" "}
+              <span className="text-[#1F4E3D] underline decoration-[#C88A4A]/60 decoration-2 underline-offset-4">
+                Mobility &amp; Sports Yoga
+              </span>{" "}
+              in Hyderabad.
             </motion.h1>
 
             <motion.p
@@ -246,10 +259,10 @@ export default function Hero({ onBookSession }) {
               transition={{ duration: 0.45, delay: 0.1 }}
               className="text-base sm:text-lg text-[#252A27]/80 leading-relaxed max-w-xl"
             >
-              Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam offers
-              1-on-1 physical conditioning and sports yoga inside Hyderabad&rsquo;s Botanical
-              Garden&mdash;helping everyday people and athletes move pain-free, build real stamina,
-              and stay consistent.
+              Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is a
+              personal training and sports yoga centre inside Sri Kotla Vijayabhaskara Reddy
+              Botanical Garden&mdash;helping everyday people and athletes build lasting strength,
+              ease body stiffness, and move pain-free.
             </motion.p>
 
             {/* Two Clean Action Buttons */}
@@ -261,6 +274,7 @@ export default function Hero({ onBookSession }) {
             >
               <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onBookSession()}
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors shadow-sm cursor-pointer"
@@ -271,8 +285,9 @@ export default function Hero({ onBookSession }) {
 
               <motion.button
                 type="button"
+                whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                onClick={scrollToStory}
+                onClick={() => scrollToSection("about")}
                 className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-white/90 hover:bg-[#EEF3EF] border border-[#1F4E3D]/20 text-[#173A2E] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
                 Explore About &amp; Philosophy
@@ -280,21 +295,23 @@ export default function Hero({ onBookSession }) {
             </motion.div>
           </div>
 
-          {/* Desktop Right Column: Subtle Interactive Pins & Compact Floating Focus Card */}
+          {/* Desktop Right Column: Interactive Floating Garden Pins & Glass-Ivory Preview Card */}
           <div className="hidden md:block lg:col-span-6 relative lg:min-h-[380px]">
             {GARDEN_PINS.map((pin) => {
               const isOpen = activePinId === pin.id;
               return (
-                <button
+                <motion.button
                   key={pin.id}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => setActivePinId(isOpen ? null : pin.id)}
                   onMouseEnter={() => setActivePinId(pin.id)}
                   aria-expanded={isOpen}
                   className={`lg:absolute ${pin.desktopPos} mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
                     isOpen
-                      ? "bg-[#173A2E] text-white border-[#173A2E] shadow-md"
-                      : "bg-[#FAF8F5]/88 text-[#173A2E] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/40 shadow-xs"
+                      ? "bg-[#173A2E] text-white border-[#C88A4A] shadow-md"
+                      : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/18 hover:border-[#C88A4A] shadow-xs"
                   }`}
                 >
                   <span
@@ -303,7 +320,7 @@ export default function Hero({ onBookSession }) {
                     }`}
                   />
                   <span>{pin.label}</span>
-                </button>
+                </motion.button>
               );
             })}
 
@@ -315,7 +332,7 @@ export default function Hero({ onBookSession }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.98 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-white/95 backdrop-blur-md border border-[#1F4E3D]/15 shadow-lg p-4 space-y-1.5 z-30"
+                  className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-[#FAF8F5]/95 backdrop-blur-md border border-[#1F4E3D]/18 shadow-xl p-4 space-y-2.5 z-30"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-heading text-sm font-bold text-[#173A2E]">
@@ -333,6 +350,17 @@ export default function Hero({ onBookSession }) {
                   <p className="text-xs text-[#252A27]/80 leading-relaxed">
                     {activePin.summary}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePinId(null);
+                      scrollToSection("programs");
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F4E3D] hover:text-[#C88A4A] transition-colors cursor-pointer"
+                  >
+                    <span>Explore Program</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>

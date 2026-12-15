@@ -20,7 +20,7 @@ const PROGRAM_CARDS = [
       "Sport-specific strength, speed, agility, and injury prevention for competitive athletes.",
     image: "/images/programs/athletes.png",
     imageAlt: "Coach Lomada Raju guiding an athlete with kettlebell and agility ladder",
-    imagePos: "object-[50%_75%] scale-[1.16]",
+    imagePos: "object-[50%_80%] scale-[1.22]",
     checklist: [
       "Sport-specific strength & explosive power",
       "Speed, agility & clean landing mechanics",
@@ -36,7 +36,7 @@ const PROGRAM_CARDS = [
       "Coordination, balance, posture habits, and safe athletic foundations for kids and students.",
     image: "/images/programs/youth.png",
     imageAlt: "Coach guiding kids on balance beam and agility ladder in Botanical Garden",
-    imagePos: "object-[50%_75%] scale-[1.16]",
+    imagePos: "object-[50%_80%] scale-[1.22]",
     checklist: [
       "Coordination, balance & healthy posture habits",
       "Safe athletic foundations & active outdoor agility",
@@ -52,7 +52,7 @@ const PROGRAM_CARDS = [
       "Sustainable stamina, fat loss, core strength, and daily energy without joint overload.",
     image: "/images/programs/executives.png",
     imageAlt: "Coach guiding outdoor functional conditioning with resistance bands",
-    imagePos: "object-[50%_75%] scale-[1.16]",
+    imagePos: "object-[50%_80%] scale-[1.22]",
     checklist: [
       "Sustainable fat loss & steady daily stamina",
       "Core strength without harsh joint impact",
@@ -66,9 +66,9 @@ const PROGRAM_CARDS = [
     title: "Personal Training (1-on-1)",
     description:
       "Dedicated individual coaching tailored to your schedule, goals, and current fitness level.",
-    image: "/images/academy-gym-conditioning.jpg",
-    imageAlt: "Structured 1-on-1 strength and conditioning floor",
-    imagePos: "object-center",
+    image: "/images/hero-botanical.png",
+    imageAlt: "Open-air 1-on-1 personal coaching inside Botanical Garden",
+    imagePos: "object-[50%_55%] scale-[1.08]",
     checklist: [
       "100% private 1-on-1 coaching attention",
       "Flexible Botanical Garden or live online slots",
@@ -84,7 +84,7 @@ const PROGRAM_CARDS = [
       "Sports yoga, breathwork, and joint flexibility to relieve back/neck stiffness and speed up recovery.",
     image: "/images/programs/doctors.png",
     imageAlt: "Coach guiding spinal mobility and posture relief on wooden stall bars",
-    imagePos: "object-[50%_75%] scale-[1.16]",
+    imagePos: "object-[50%_80%] scale-[1.22]",
     checklist: [
       "Back, neck & shoulder stiffness relief",
       "Guided breathing for calm focus & sleep",

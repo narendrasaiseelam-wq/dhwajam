@@ -109,16 +109,25 @@ export default function TrainingSystem({ onOpenPortal }) {
                     onClick={() => setActiveIdx(idx)}
                     className="group flex flex-col items-center text-center cursor-pointer focus:outline-none"
                   >
-                    <span
-                      className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-all ${
-                        isActive
-                          ? "bg-[#1F4E3D] text-white border-[#1F4E3D] ring-4 ring-[#1F4E3D]/15 shadow-sm"
-                          : isPassed
-                            ? "bg-white text-[#1F4E3D] border-[#1F4E3D]"
-                            : "bg-white text-[#747B76] border-[#1F4E3D]/20 group-hover:border-[#1F4E3D]/50"
-                      }`}
-                    >
-                      {item.step}
+                    <span className="relative inline-flex items-center justify-center w-10 h-10">
+                      {isActive && (
+                        <motion.span
+                          layoutId="activeStepIndicator"
+                          transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                          className="absolute -inset-1 rounded-full bg-[#1F4E3D]/18"
+                        />
+                      )}
+                      <span
+                        className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-colors ${
+                          isActive
+                            ? "bg-[#1F4E3D] text-white border-[#1F4E3D] shadow-sm"
+                            : isPassed
+                              ? "bg-white text-[#1F4E3D] border-[#1F4E3D]"
+                              : "bg-white text-[#747B76] border-[#1F4E3D]/20 group-hover:border-[#1F4E3D]/50"
+                        }`}
+                      >
+                        {item.step}
+                      </span>
                     </span>
                     <span
                       className={`mt-2.5 text-xs sm:text-sm font-semibold transition-colors ${

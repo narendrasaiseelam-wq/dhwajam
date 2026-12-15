@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Activity, HeartPulse, Trees, UserCheck } from "lucide-react";
 
 const PHILOSOPHY_PILLARS = [
@@ -61,11 +62,16 @@ export default function AboutPhilosophy() {
 
         {/* Our Philosophy — 3 Clear Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {PHILOSOPHY_PILLARS.map((pillar) => {
+          {PHILOSOPHY_PILLARS.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div
+              <motion.div
                 key={pillar.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -4 }}
                 className="rounded-2xl bg-white border border-[#1F4E3D]/10 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow flex flex-col gap-4"
               >
                 <div className="flex items-center justify-between">
@@ -82,7 +88,7 @@ export default function AboutPhilosophy() {
                     {pillar.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>

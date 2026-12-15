@@ -32,7 +32,7 @@ export default function FounderAndTrainers() {
                 src="/images/founder-portrait.jpg"
                 alt="Founder and Head Coach Lomada Raju"
                 loading="lazy"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover object-[50%_18%]"
               />
             </div>
 

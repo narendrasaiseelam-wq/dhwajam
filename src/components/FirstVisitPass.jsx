@@ -56,11 +56,12 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
                 {PASS_GOALS.map((item) => {
                   const active = goal === item;
                   return (
-                    <button
+                    <motion.button
                       key={item}
                       type="button"
+                      whileTap={{ scale: 0.98 }}
                       onClick={() => onChangeGoal(item)}
-                      className={`text-left rounded-2xl px-4 py-3 text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer ${
+                      className={`text-left min-h-[44px] rounded-2xl px-4 py-3 text-sm font-semibold border transition-all flex items-center justify-between cursor-pointer ${
                         active
                           ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
                           : "bg-[#FAF8F5] text-[#252A27] border-[#1F4E3D]/12 hover:border-[#1F4E3D]/40"
@@ -68,7 +69,7 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
                     >
                       <span>{item}</span>
                       {active && <CheckCircle2 className="w-4 h-4 shrink-0" />}
-                    </button>
+                    </motion.button>
                   );
                 })}
               </div>
@@ -80,18 +81,19 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {PASS_MODES.map((m) => (
-                  <button
+                  <motion.button
                     key={m}
                     type="button"
+                    whileTap={{ scale: 0.98 }}
                     onClick={() => setMode(m)}
-                    className={`text-left rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
+                    className={`text-left min-h-[44px] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                       mode === m
                         ? "bg-[#EEF3EF] text-[#1F4E3D] border-[#1F4E3D]"
                         : "bg-[#FAF8F5] text-[#747B76] border-[#1F4E3D]/12 hover:border-[#1F4E3D]/40"
                     }`}
                   >
                     {m}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -171,14 +173,16 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
             </div>
 
             <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
-              <button
+              <motion.button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#C88A4A] hover:bg-[#b5793b] text-[#173A2E] px-6 py-3.5 text-sm font-bold transition-colors cursor-pointer"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#C88A4A] hover:bg-[#b5793b] text-[#173A2E] px-6 py-3.5 text-sm font-bold transition-colors cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Send Pass on WhatsApp</span>
                 <ArrowUpRight className="w-4 h-4" />
-              </button>
+              </motion.button>
               <p className="text-center text-[11px] text-[#EEF3EF]/70">
                 Opens WhatsApp to Coach Raju ({BRAND.mobileDisplay})
               </p>

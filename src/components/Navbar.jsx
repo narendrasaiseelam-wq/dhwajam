@@ -1,24 +1,50 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, LayoutDashboard, Menu, X } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
 const NAV_LINKS = [
-  { label: "About & Philosophy", href: "#about" },
-  { label: "Programs", href: "#programs" },
-  { label: "Training System", href: "#system" },
-  { label: "Founder & Trainers", href: "#founder" },
-  { label: "Vision & Location", href: "#location" },
+  { id: "about", label: "About & Philosophy", href: "#about" },
+  { id: "programs", label: "Programs", href: "#programs" },
+  { id: "system", label: "Training System", href: "#system" },
+  { id: "founder", label: "Founder & Trainers", href: "#founder" },
+  { id: "location", label: "Vision & Location", href: "#location" },
 ];
 
 export default function Navbar({ onOpenPortal, onBookSession }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
     damping: 28,
     restDelta: 0.001,
   });
+
+  // Active section scroll spy for animated navbar highlight pill
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return undefined;
+    const sectionIds = ["about", "programs", "system", "founder", "vision", "location"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    if (elements.length === 0) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible?.target?.id) {
+          const id = visible.target.id === "vision" ? "location" : visible.target.id;
+          setActiveSection(id);
+        }
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0.05 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   const handleMobileNavClick = (href) => {
     setMobileOpen(false);
@@ -46,37 +72,51 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
           </div>
         </a>
 
-        {/* Center Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#252A27]/80 hover:text-[#1F4E3D] transition-colors whitespace-nowrap"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Center Links (Desktop) with Animated Active Section Pill */}
+        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
+                  isActive ? "text-[#173A2E] font-semibold" : "text-[#252A27]/75 hover:text-[#1F4E3D]"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-[#EEF3EF] border border-[#1F4E3D]/15"
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             onClick={() => onOpenPortal()}
             className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#EEF3EF] hover:bg-[#1F4E3D]/12 text-[#1F4E3D] border border-[#1F4E3D]/20 px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             <LayoutDashboard className="w-3.5 h-3.5" />
             <span>Portal</span>
-          </button>
+          </motion.button>
 
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.97 }}
             onClick={() => onBookSession()}
             className="hidden sm:inline-flex items-center justify-center min-h-[40px] rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
             Book 1-on-1
-          </button>
+          </motion.button>
 
           <motion.button
             type="button"
