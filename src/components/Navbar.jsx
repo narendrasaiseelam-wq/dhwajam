@@ -56,7 +56,7 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#1F4E3D]/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         {/* Left: Emblem + DHWAJAM */}
         <a href="#top" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#1F4E3D]/15 p-1 flex items-center justify-center">
@@ -140,7 +140,7 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 z-40 bg-[#173A2E]/25 backdrop-blur-[2px]"
+              className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#173A2E]/25 backdrop-blur-[2px]"
             />
 
             <motion.div
@@ -148,7 +148,7 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="lg:hidden fixed inset-x-0 top-16 sm:top-20 z-50 bg-[#FAF8F5]/98 backdrop-blur-md border-b border-[#1F4E3D]/15 shadow-xl px-4 py-5 space-y-4"
+              className="lg:hidden fixed inset-x-0 top-16 z-50 bg-[#FAF8F5]/98 backdrop-blur-md border-b border-[#1F4E3D]/15 shadow-xl px-4 py-5 space-y-4"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
                 {NAV_LINKS.map((link) => (

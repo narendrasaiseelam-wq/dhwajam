@@ -145,15 +145,15 @@ function DualLayerSanctuaryVideo() {
   }, []);
 
   return (
-    <div className="absolute inset-0 bg-gradient-to-br from-[#DCE8DF] via-[#E8EFE9] to-[#F4EFE6]">
+    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#DCE8DF] via-[#E8EFE9] to-[#F4EFE6]">
       <canvas
         ref={snapshotCanvasRef}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+        className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
       />
 
       <div
-        className={`absolute inset-0 transition-opacity duration-300 ${
+        className={`absolute inset-0 w-full h-full transition-opacity duration-300 ${
           videoReady ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -162,7 +162,7 @@ function DualLayerSanctuaryVideo() {
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+          className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
         >
           <source src="/videos/hero-living.mp4" type="video/mp4" />
         </video>
@@ -172,7 +172,7 @@ function DualLayerSanctuaryVideo() {
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.09]"
+          className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
         >
           <source src="/videos/hero-living.mp4" type="video/mp4" />
         </video>
@@ -201,18 +201,18 @@ export default function Hero({ onBookSession }) {
     <section
       ref={heroRef}
       id="top"
-      className="relative bg-[#FAF8F5] border-b border-[#1F4E3D]/10 md:min-h-[600px] lg:min-h-[660px] flex flex-col justify-between overflow-hidden"
+      className="relative w-full bg-[#FAF8F5] border-b border-[#1F4E3D]/10 min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:min-h-[680px] flex flex-col justify-between overflow-hidden"
     >
-      {/* Desktop Full-Bleed Living Botanical Garden Background with Subtle Parallax */}
-      <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div style={{ y: parallaxY }} className="absolute inset-0">
+      {/* Desktop Full-Height Living Botanical Garden Background with Subtle Parallax */}
+      <div className="hidden md:block absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
+        <motion.div style={{ y: parallaxY }} className="absolute inset-0 w-full h-full">
           <DualLayerSanctuaryVideo />
         </motion.div>
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-42% to-transparent to-74%" />
+        <div className="absolute inset-0 h-full z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-42% to-transparent to-74%" />
       </div>
 
       {/* Foreground Content Layer */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 pb-8 md:pt-20 md:pb-10 w-full flex-1 flex flex-col justify-between gap-8">
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-5 md:pt-10 w-full flex-1 flex flex-col justify-between gap-6">
         {/* Mobile-Only Living Botanical Garden Video Window (< md) */}
         <div className="md:hidden">
           <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/15 shadow-sm bg-[#E8EFE9]">
@@ -227,7 +227,8 @@ export default function Hero({ onBookSession }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="flex-1 flex items-center">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Brand-Defining Headline & Clean Actions */}
           <div className="lg:col-span-6 space-y-5">
             <motion.div
@@ -365,10 +366,11 @@ export default function Hero({ onBookSession }) {
               )}
             </AnimatePresence>
           </div>
+          </div>
         </div>
 
-        {/* Quiet Factual Footer Bar */}
-        <div className="pt-4 border-t border-[#1F4E3D]/12 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs sm:text-sm font-medium text-[#173A2E]">
+        {/* Flush Bottom Heritage Strip */}
+        <div className="relative z-10 pb-5 pt-4 border-t border-[#1F4E3D]/10 flex flex-wrap items-center justify-center sm:justify-between gap-3 text-xs sm:text-sm font-medium text-[#173A2E]">
           {[
             "Founded 2024 • Botanical Garden, Hyderabad",
             "SAI & NIS Patiala Certified Coach",
