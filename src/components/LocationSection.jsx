@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronDown, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Search,
+  X,
+} from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
 const FAQ_CATEGORIES = [
@@ -8,6 +18,14 @@ const FAQ_CATEGORIES = [
   "First Visit",
   "Training & Health",
   "Online & Timings",
+];
+
+const QUESTION_TOPICS = [
+  "General Enquiry",
+  "Fees & Sessions",
+  "Back / Joint Pain",
+  "Kids & Youth",
+  "Online Coaching",
 ];
 
 const FIRST_VISIT_FAQS = [
@@ -51,12 +69,26 @@ const FIRST_VISIT_FAQS = [
 
 export default function LocationSection() {
   const [faqCategory, setFaqCategory] = useState("All Questions");
+  const [searchQuery, setSearchQuery] = useState("");
   const [openFaqId, setOpenFaqId] = useState("q1");
 
-  const visibleFaqs =
-    faqCategory === "All Questions"
-      ? FIRST_VISIT_FAQS
-      : FIRST_VISIT_FAQS.filter((item) => item.category === faqCategory);
+  // Custom WhatsApp question state
+  const [selectedTopic, setSelectedTopic] = useState("General Enquiry");
+  const [customQuestion, setCustomQuestion] = useState("");
+
+  const cleanQuery = searchQuery.trim().toLowerCase();
+
+  const visibleFaqs = FIRST_VISIT_FAQS.filter((item) => {
+    const matchesCategory =
+      faqCategory === "All Questions" || item.category === faqCategory;
+    if (!matchesCategory) return false;
+    if (!cleanQuery) return true;
+    return (
+      item.q.toLowerCase().includes(cleanQuery) ||
+      item.a.toLowerCase().includes(cleanQuery) ||
+      item.category.toLowerCase().includes(cleanQuery)
+    );
+  });
 
   const handleCategoryChange = (cat) => {
     setFaqCategory(cat);
@@ -67,9 +99,21 @@ export default function LocationSection() {
     setOpenFaqId(firstMatch ? firstMatch.id : "");
   };
 
-  const askCoachUrl = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(
-    "Namaste Coach Lomada Raju, I have a quick question about starting 1-on-1 sessions at Dhwajam."
-  )}`;
+  const handleSendCustomQuestion = (e) => {
+    e.preventDefault();
+    const trimmed = customQuestion.trim();
+    const message = trimmed
+      ? [
+          "Namaste Coach Lomada Raju,",
+          `I have a question regarding *${selectedTopic}* at Dhwajam:`,
+          "",
+          `"${trimmed}"`,
+        ].join("\n")
+      : `Namaste Coach Lomada Raju, I have a quick question regarding *${selectedTopic}* and 1-on-1 sessions at Dhwajam.`;
+
+    const url = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <section
@@ -182,7 +226,7 @@ export default function LocationSection() {
           </div>
         </motion.div>
 
-        {/* Interactive Categorized FAQ Section */}
+        {/* Interactive Searchable FAQ + Custom WhatsApp Question Section */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -190,106 +234,186 @@ export default function LocationSection() {
           transition={{ duration: 0.45 }}
           className="rounded-3xl bg-[#FAF8F5] border border-[#1F4E3D]/15 shadow-sm p-6 sm:p-8 lg:p-10 space-y-6"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-4">
             <div className="max-w-xl">
               <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#173A2E]">
                 Quick answers before your first visit
               </h3>
               <p className="mt-1.5 text-sm sm:text-base text-[#252A27]/75">
-                Clear, honest answers about starting 1-on-1 coaching at Dhwajam.
+                Search common questions below or message Coach Raju directly on WhatsApp.
               </p>
             </div>
 
-            {/* Category Filter Tabs */}
-            <div className="-mx-2 px-2 lg:mx-0 lg:px-0 flex overflow-x-auto no-scrollbar gap-1.5 pb-1">
-              {FAQ_CATEGORIES.map((cat) => {
-                const isActive = faqCategory === cat;
-                return (
+            {/* Instant Search Bar + Category Filter Pills */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="relative w-full lg:max-w-md">
+                <Search className="w-4 h-4 text-[#747B76] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search questions (e.g., timings, back pain, beginner, online)..."
+                  aria-label="Search frequently asked questions"
+                  className="w-full min-h-[44px] rounded-full bg-white border border-[#1F4E3D]/15 focus:border-[#1F4E3D] focus:outline-none pl-10 pr-10 py-2.5 text-sm text-[#252A27] placeholder:text-[#747B76]"
+                />
+                {searchQuery && (
                   <button
-                    key={cat}
                     type="button"
-                    onClick={() => handleCategoryChange(cat)}
-                    className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
-                      isActive
-                        ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
-                        : "bg-white text-[#252A27]/80 border-[#1F4E3D]/12 hover:border-[#1F4E3D]/35"
-                    }`}
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#EEF3EF] flex items-center justify-center text-[#173A2E] cursor-pointer"
                   >
-                    {cat}
+                    <X className="w-3.5 h-3.5" />
                   </button>
-                );
-              })}
+                )}
+              </div>
+
+              <div className="-mx-2 px-2 lg:mx-0 lg:px-0 flex overflow-x-auto no-scrollbar gap-1.5 pb-1 lg:pb-0">
+                {FAQ_CATEGORIES.map((cat) => {
+                  const isActive = faqCategory === cat;
+                  return (
+                    <motion.button
+                      key={cat}
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => handleCategoryChange(cat)}
+                      className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                        isActive
+                          ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
+                          : "bg-white text-[#252A27]/80 border-[#1F4E3D]/12 hover:border-[#1F4E3D]/35"
+                      }`}
+                    >
+                      {cat}
+                    </motion.button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           {/* Accordion List */}
-          <div className="divide-y divide-[#1F4E3D]/12">
-            {visibleFaqs.map((item) => {
-              const isOpen = openFaqId === item.id;
-              return (
-                <div key={item.id} className="py-3.5 first:pt-0 last:pb-0">
-                  <motion.button
-                    type="button"
-                    whileTap={{ scale: 0.99 }}
-                    onClick={() => setOpenFaqId(isOpen ? "" : item.id)}
-                    aria-expanded={isOpen}
-                    className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
-                  >
-                    <div className="flex flex-wrap items-center gap-2.5">
+          {visibleFaqs.length > 0 ? (
+            <div className="divide-y divide-[#1F4E3D]/12">
+              {visibleFaqs.map((item) => {
+                const isOpen = openFaqId === item.id;
+                return (
+                  <div key={item.id} className="py-3.5 first:pt-0 last:pb-0">
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.99 }}
+                      onClick={() => setOpenFaqId(isOpen ? "" : item.id)}
+                      aria-expanded={isOpen}
+                      className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
+                    >
                       <span className="font-heading text-sm sm:text-base font-bold text-[#173A2E] group-hover:text-[#1F4E3D] transition-colors">
                         {item.q}
                       </span>
-                    </div>
-                    <ChevronDown
-                      className={`w-4 h-4 text-[#C88A4A] shrink-0 transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </motion.button>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#C88A4A] shrink-0 transition-transform duration-300 ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </motion.button>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pt-2 pb-1 text-sm text-[#252A27]/80 leading-relaxed max-w-4xl">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* "Still have a question?" WhatsApp Footer Card */}
-          <div className="rounded-2xl bg-white border border-[#1F4E3D]/12 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p className="font-heading text-base font-bold text-[#173A2E]">
-                Still have a question?
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.24 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pt-2 pb-1 text-sm text-[#252A27]/80 leading-relaxed max-w-4xl">
+                            {item.a}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-white border border-[#1F4E3D]/12 p-5 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#173A2E]">
+                No matching FAQ found for &ldquo;{searchQuery}&rdquo;.
               </p>
-              <p className="text-xs sm:text-sm text-[#52635C] mt-0.5">
-                Message Coach Lomada Raju directly and get a clear answer about your goals or timings.
+              <p className="text-xs text-[#52635C]">
+                Type your question in the box below and send it straight to Coach Raju on WhatsApp.
               </p>
             </div>
-            <motion.a
-              href={askCoachUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors shrink-0 shadow-xs"
-            >
-              <MessageCircle className="w-4 h-4 text-[#C88A4A]" />
-              <span>Ask Coach Raju on WhatsApp</span>
-              <ArrowRight className="w-4 h-4" />
-            </motion.a>
-          </div>
+          )}
+
+          {/* Interactive "Ask a Custom Question on WhatsApp" Card */}
+          <form
+            onSubmit={handleSendCustomQuestion}
+            className="rounded-2xl bg-white border border-[#1F4E3D]/15 p-5 sm:p-7 space-y-4 shadow-2xs"
+          >
+            <div className="space-y-1">
+              <h4 className="font-heading text-lg font-bold text-[#173A2E]">
+                Ask Coach Raju Directly on WhatsApp
+              </h4>
+              <p className="text-xs sm:text-sm text-[#52635C]">
+                Have a specific question not listed above? Pick a topic, type your question, and send
+                it directly to Coach Lomada Raju ({BRAND.mobileDisplay}).
+              </p>
+            </div>
+
+            {/* Quick Topic Pills */}
+            <div className="flex flex-wrap gap-2">
+              {QUESTION_TOPICS.map((topic) => {
+                const active = selectedTopic === topic;
+                return (
+                  <motion.button
+                    key={topic}
+                    type="button"
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setSelectedTopic(topic)}
+                    className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
+                        : "bg-[#FAF8F5] text-[#252A27]/85 border-[#1F4E3D]/15 hover:border-[#1F4E3D]/40"
+                    }`}
+                  >
+                    {topic}
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Custom Question Textarea */}
+            <div>
+              <label htmlFor="custom-whatsapp-question" className="sr-only">
+                Type your question for Coach Raju
+              </label>
+              <textarea
+                id="custom-whatsapp-question"
+                rows={3}
+                value={customQuestion}
+                onChange={(e) => setCustomQuestion(e.target.value)}
+                placeholder="Type your question about programs, timings, or your fitness goals..."
+                className="w-full rounded-2xl bg-[#FAF8F5] border border-[#1F4E3D]/15 focus:border-[#1F4E3D] focus:outline-none px-4 py-3 text-sm text-[#252A27] placeholder:text-[#747B76]"
+              />
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span className="text-xs text-[#747B76]">
+                Selected topic: <strong className="text-[#173A2E]">{selectedTopic}</strong>
+              </span>
+
+              <motion.button
+                type="submit"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-6 py-3 text-xs sm:text-sm font-semibold transition-colors shadow-xs cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4 text-[#C88A4A]" />
+                <span>Send Question on WhatsApp</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </div>
+          </form>
         </motion.div>
       </div>
     </section>
