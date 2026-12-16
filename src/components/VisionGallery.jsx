@@ -41,24 +41,28 @@ const SANCTUARY_GALLERY = [
     title: "Controlled Strength Technique",
     caption: "Focused strength work built around clean alignment and joint safety.",
     image: "/images/barbell-strength-session.jpg",
+    objectPos: "object-[50%_20%]",
   },
   {
     id: "sg2",
     title: "Conditioning Floor",
     caption: "Structured 1-on-1 conditioning environment free from crowded gym rush.",
     image: "/images/academy-gym-conditioning.jpg",
+    objectPos: "object-[50%_20%]",
   },
   {
     id: "sg3",
     title: "Outdoor Speed & Endurance",
     caption: "Open-air movement, agility, and stamina sessions.",
     image: "/images/academy-track-conditioning.jpg",
+    objectPos: "object-[50%_20%]",
   },
   {
     id: "sg4",
     title: "Guided Recovery & Mobility",
     caption: "Post-session stretching and sports yoga to restore ease of movement.",
     image: "/images/court-recovery-stretch.jpg",
+    objectPos: "object-[20%_50%]",
   },
 ];
 
@@ -190,16 +194,18 @@ export default function VisionGallery() {
                 onClick={() => setLightboxIdx(idx)}
                 className="group text-left rounded-2xl overflow-hidden bg-white border border-[#1F4E3D]/10 shadow-xs hover:shadow-md transition-shadow cursor-pointer flex flex-col"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF3EF]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-[#173A2E] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
-                    <ZoomIn className="w-4 h-4" />
-                  </span>
+                <div className="p-2 pb-0">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EEF3EF]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className={`w-full h-full object-cover ${item.objectPos} group-hover:scale-105 transition-transform duration-500`}
+                    />
+                    <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-[#173A2E] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-xs">
+                      <ZoomIn className="w-4 h-4" />
+                    </span>
+                  </div>
                 </div>
                 <div className="p-4 space-y-1">
                   <span className="block font-heading text-sm font-bold text-[#173A2E]">

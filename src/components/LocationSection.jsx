@@ -36,10 +36,10 @@ export default function LocationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.45 }}
-          className="rounded-3xl bg-[#FAF8F5] border border-[#1F4E3D]/15 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          className="rounded-3xl overflow-hidden border border-[#1F4E3D]/12 bg-white shadow-sm grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Left Column: Visit Dhwajam */}
-          <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-8">
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E] leading-tight">
@@ -121,19 +121,17 @@ export default function LocationSection() {
             </div>
           </div>
 
-          {/* Right Column: Full-Bleed Edge-to-Edge Interactive Google Map */}
-          <div className="lg:col-span-7 min-w-0 w-full block border-t lg:border-t-0 lg:border-l border-[#1F4E3D]/12 bg-[#EEF3EF]">
-            <div className="w-full block overflow-hidden rounded-2xl border border-[#1F4E3D]/15 bg-[#EEF3EF]">
-              <iframe
-                title="Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Hyderabad"
-                src={BRAND.mapsEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-[260px] sm:h-[340px] lg:h-full lg:min-h-[380px] block border-0 saturate-[0.85] contrast-[0.95]"
-                style={{ width: "100%", display: "block" }}
-                allowFullScreen
-              />
-            </div>
+          {/* Right Column: Full-Bleed Edge-to-Edge Interactive Google Map (No intermediate wrapper) */}
+          <div className="lg:col-span-7 relative w-full h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[440px] bg-[#EEF3EF] overflow-hidden border-t lg:border-t-0 lg:border-l border-[#1F4E3D]/12">
+            <iframe
+              title="Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Hyderabad"
+              src={BRAND.mapsEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="!w-full !h-full block border-0 saturate-[0.85] contrast-[0.95]"
+              style={{ width: "100%", height: "100%", minHeight: "280px", display: "block" }}
+              allowFullScreen
+            />
           </div>
         </motion.div>
 
