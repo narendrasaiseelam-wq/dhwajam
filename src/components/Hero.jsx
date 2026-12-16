@@ -149,7 +149,7 @@ function DualLayerSanctuaryVideo() {
       <canvas
         ref={snapshotCanvasRef}
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
+        className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
       />
 
       <div
@@ -162,7 +162,7 @@ function DualLayerSanctuaryVideo() {
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
+          className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
         >
           <source src="/videos/hero-living.mp4" type="video/mp4" />
         </video>
@@ -172,7 +172,7 @@ function DualLayerSanctuaryVideo() {
           muted
           playsInline
           preload="auto"
-          className="absolute inset-0 w-full h-full object-cover object-right-bottom scale-[1.09]"
+          className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
         >
           <source src="/videos/hero-living.mp4" type="video/mp4" />
         </video>
@@ -309,7 +309,7 @@ export default function Hero({ onBookSession }) {
                   onClick={() => setActivePinId(isOpen ? null : pin.id)}
                   onMouseEnter={() => setActivePinId(pin.id)}
                   aria-expanded={isOpen}
-                  className={`lg:absolute ${pin.desktopPos} mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
+                  className={`lg:absolute ${pin.desktopPos} z-10 mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
                     isOpen
                       ? "bg-[#173A2E] text-white border-[#C88A4A] shadow-md"
                       : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/18 hover:border-[#C88A4A] shadow-xs"

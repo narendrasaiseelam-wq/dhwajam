@@ -84,7 +84,7 @@ const PROGRAM_CARDS = [
       "Sports yoga, breathwork, and joint flexibility to relieve back/neck stiffness and speed up recovery.",
     image: "/images/programs/doctors.png",
     imageAlt: "Coach guiding spinal mobility and posture relief on wooden stall bars",
-    imagePos: "object-[50%_80%] scale-[1.22]",
+    imagePos: "object-[50%_82%] scale-[1.26]",
     checklist: [
       "Back, neck & shoulder stiffness relief",
       "Guided breathing for calm focus & sleep",
