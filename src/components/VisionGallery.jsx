@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -68,6 +68,13 @@ const SANCTUARY_GALLERY = [
 
 export default function VisionGallery() {
   const [lightboxIdx, setLightboxIdx] = useState(null);
+  const visionCardRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: visionCardRef,
+    offset: ["start end", "end start"],
+  });
+  const contourY = useTransform(scrollYProgress, [0, 1], [-24, 24]);
 
   const activeItem = lightboxIdx !== null ? SANCTUARY_GALLERY[lightboxIdx] : null;
 
@@ -101,9 +108,13 @@ export default function VisionGallery() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         {/* Signature Deep Forest Green "Our Vision" Showcase Card */}
-        <div className="relative rounded-3xl bg-[#1F4E3D] text-white border border-[#173A2E] shadow-xl overflow-hidden p-7 sm:p-10 lg:p-12">
-          {/* Subtle Botanical Contour Lines */}
-          <svg
+        <div
+          ref={visionCardRef}
+          className="relative rounded-3xl bg-[#1F4E3D] text-white border border-[#173A2E] shadow-xl overflow-hidden p-7 sm:p-10 lg:p-12"
+        >
+          {/* Subtle Botanical Contour Lines with Scroll-Linked Depth */}
+          <motion.svg
+            style={{ y: contourY }}
             aria-hidden="true"
             viewBox="0 0 800 400"
             className="pointer-events-none absolute -right-24 -top-24 w-[520px] h-[520px] opacity-[0.09] text-[#C88A4A]"
@@ -118,7 +129,7 @@ export default function VisionGallery() {
               strokeWidth="1.5"
               strokeDasharray="6 8"
             />
-          </svg>
+          </motion.svg>
 
           <div className="relative z-10 space-y-8">
             <div className="max-w-4xl space-y-4">

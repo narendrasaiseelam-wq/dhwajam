@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Lenis from "lenis";
 import { MotionConfig } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "./components/Navbar";
@@ -25,6 +26,31 @@ export default function App() {
     if (window.location.pathname !== "/") {
       window.history.replaceState({}, "", "/");
     }
+  }, []);
+
+  // Weighted, editorial inertial scrolling via Lenis (respects prefers-reduced-motion)
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = null;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
   }, []);
 
   useEffect(() => {
