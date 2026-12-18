@@ -33,7 +33,7 @@ const FIRST_VISIT_FAQS = [
     id: "q1",
     category: "First Visit",
     q: "What happens during my very first 60-minute session?",
-    a: "Coach Lomada Raju spends an unhurried hour checking how your back, neck, shoulders, hips, and knees move, along with your breathing and energy levels. Based on how your body feels today, he builds your personal training plan, simple Indian home-food guidelines, and Member Portal login.",
+    a: "Coach Lomada Raju spends an unhurried hour checking how your back, neck, shoulders, hips, and knees move, along with your breathing and energy levels. Based on how your body feels today, he builds your personal training plan, simple Indian home-food guidelines, and WhatsApp check-in routine.",
   },
   {
     id: "q2",
@@ -51,7 +51,7 @@ const FIRST_VISIT_FAQS = [
     id: "q4",
     category: "Training & Health",
     q: "How many days a week do I need to train to see real results?",
-    a: "Most members train 3 to 4 days a week inside Botanical Garden, paired with 10 minutes of simple morning mobility drills in their Member Portal. Consistency matters far more than exhausting yourself in a single session.",
+    a: "Most members train 3 to 4 days a week inside Botanical Garden, paired with 10 minutes of simple morning mobility drills and regular WhatsApp check-ins with Coach Raju. Consistency matters far more than exhausting yourself in a single session.",
   },
   {
     id: "q5",
@@ -63,7 +63,7 @@ const FIRST_VISIT_FAQS = [
     id: "q6",
     category: "Online & Timings",
     q: "How do online 1-on-1 sessions work if I travel or live outside Hyderabad?",
-    a: "You get live 1-on-1 video coaching with Coach Raju along with the same personal movement check, simple Indian meal guide, and daily exercise checklist inside your Member Portal so you never lose momentum.",
+    a: "You get live 1-on-1 video coaching with Coach Raju along with the same personal movement check, simple Indian meal guide, and direct WhatsApp check-ins so you never lose momentum.",
   },
 ];
 

@@ -1,7 +1,7 @@
-import { ArrowUpRight, LayoutDashboard, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
-export default function LocationFooter({ onOpenPortal }) {
+export default function LocationFooter() {
   return (
     <footer className="bg-[#173A2E] text-[#FAF8F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 md:pb-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
@@ -12,7 +12,7 @@ export default function LocationFooter({ onOpenPortal }) {
               <img src={BRAND.logo} alt="Dhwajam" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="block font-heading text-base font-extrabold tracking-[0.14em] text-white">
+              <span className="block font-heading text-base font-bold tracking-[0.12em] text-white">
                 {BRAND.name}
               </span>
               <span className="block text-[11px] text-[#EEF3EF]/70">{BRAND.subtitle}</span>
@@ -33,26 +33,17 @@ export default function LocationFooter({ onOpenPortal }) {
           </div>
         </div>
 
-        {/* Links */}
+        {/* Founder Link */}
         <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-semibold">
           <a
             href={BRAND.founderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#C88A4A] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] hover:bg-white hover:text-[#173A2E] text-white border border-white/15 px-4 py-2 transition-colors"
           >
             <span>Coach Lomada Raju (lomadaraju.com)</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 text-[#C88A4A]" />
           </a>
-
-          <button
-            type="button"
-            onClick={() => onOpenPortal("member")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] hover:bg-white hover:text-[#173A2E] text-white border border-white/15 px-4 py-2 transition-colors cursor-pointer"
-          >
-            <LayoutDashboard className="w-3.5 h-3.5" />
-            <span>Member &amp; Coach Portal Preview</span>
-          </button>
         </div>
       </div>
     </footer>

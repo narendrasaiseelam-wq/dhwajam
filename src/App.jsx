@@ -11,23 +11,23 @@ import VisionGallery from "./components/VisionGallery";
 import FirstVisitPass from "./components/FirstVisitPass";
 import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
-import PortalApp from "./components/PortalApp";
 import RevealSection from "./components/RevealSection";
 import { BRAND, PASS_GOALS } from "./data/dhwajamData";
 
 export default function App() {
-  const [view, setView] = useState(() =>
-    window.location.pathname === "/portal" ? "portal" : "public"
-  );
-  const [portalKey, setPortalKey] = useState(0);
   const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training (1-on-1)
   const [showMobileBar, setShowMobileBar] = useState(false);
   const [isBookInView, setIsBookInView] = useState(false);
   const [isFooterInView, setIsFooterInView] = useState(false);
 
+  // Redirect any stray /portal visits cleanly back to /
   useEffect(() => {
-    if (view !== "public") return undefined;
+    if (window.location.pathname !== "/") {
+      window.history.replaceState({}, "", "/");
+    }
+  }, []);
 
+  useEffect(() => {
     const handleScroll = () => {
       setShowMobileBar(window.scrollY > 420);
     };
@@ -66,32 +66,11 @@ export default function App() {
       if (bookObserver) bookObserver.disconnect();
       if (footerObserver) footerObserver.disconnect();
     };
-  }, [view]);
-
-  const openPortal = () => {
-    setPortalKey((k) => k + 1);
-    setView("portal");
-    window.history.pushState({}, "", "/portal");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const backToPublic = () => {
-    setView("public");
-    window.history.pushState({}, "", "/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  }, []);
 
   const scrollToPass = (goal = null) => {
     if (goal) setPassGoal(goal);
-    if (view !== "public") {
-      setView("public");
-      window.history.pushState({}, "", "/");
-      setTimeout(() => {
-        document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
-      }, 80);
-    } else {
-      document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const quickWhatsAppUrl = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(
@@ -103,82 +82,73 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAF8F5] text-[#252A27]">
-        {view === "portal" ? (
-          <PortalApp
-            key={portalKey}
-            onBackToWebsite={backToPublic}
-          />
-        ) : (
-          <div>
-            <Navbar onOpenPortal={openPortal} onBookSession={() => scrollToPass()} />
-            <main>
-              {/* 1. Hero */}
-              <Hero onBookSession={() => scrollToPass()} />
+        <Navbar onBookSession={() => scrollToPass()} />
+        <main>
+          {/* 1. Hero */}
+          <Hero onBookSession={() => scrollToPass()} />
 
-              {/* 2. About Dhwajam & Our Philosophy */}
-              <RevealSection>
-                <AboutPhilosophy />
-              </RevealSection>
+          {/* 2. About Dhwajam & Our Philosophy */}
+          <RevealSection>
+            <AboutPhilosophy />
+          </RevealSection>
 
-              {/* 3. Our 5 Training Programs */}
-              <RevealSection>
-                <Programs onRequestPass={scrollToPass} />
-              </RevealSection>
+          {/* 3. Our 5 Training Programs */}
+          <RevealSection>
+            <Programs onRequestPass={scrollToPass} />
+          </RevealSection>
 
-              {/* 4. The 5-Step Training Model */}
-              <RevealSection>
-                <TrainingSystem onOpenPortal={openPortal} />
-              </RevealSection>
+          {/* 4. The 5-Step Training Model */}
+          <RevealSection>
+            <TrainingSystem />
+          </RevealSection>
 
-              {/* 5. Meet the Founder & Trainers */}
-              <RevealSection>
-                <FounderAndTrainers />
-              </RevealSection>
+          {/* 5. Meet the Founder & Trainers */}
+          <RevealSection>
+            <FounderAndTrainers />
+          </RevealSection>
 
-              {/* 6. Our Vision & Sanctuary Gallery */}
-              <RevealSection>
-                <VisionGallery />
-              </RevealSection>
+          {/* 6. Our Vision & Sanctuary Gallery */}
+          <RevealSection>
+            <VisionGallery />
+          </RevealSection>
 
-              {/* 7. First-Visit 1-on-1 Pass & Botanical Garden Location */}
-              <RevealSection>
-                <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
-              </RevealSection>
-              <RevealSection>
-                <LocationSection />
-              </RevealSection>
-            </main>
-            <LocationFooter onOpenPortal={openPortal} />
+          {/* 7. First-Visit 1-on-1 Pass & Botanical Garden Location */}
+          <RevealSection>
+            <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
+          </RevealSection>
+          <RevealSection>
+            <LocationSection />
+          </RevealSection>
+        </main>
+        <LocationFooter />
 
-            {/* Mobile-Only Sticky Bottom Action Bar (auto-hides at #book and <footer>) */}
-            <div
-              className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${
-                mobileBarVisible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-4 pointer-events-none"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => scrollToPass()}
-                className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-2.5 text-xs font-bold border border-white/15 cursor-pointer"
-              >
-                <span>Book 1-on-1</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#C88A4A]" />
-              </button>
+        {/* Mobile-Only Sticky Bottom Action Bar (auto-hides at #book and <footer>) */}
+        <div
+          className={`md:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-[#173A2E]/95 backdrop-blur-md border border-[#C88A4A]/40 p-1.5 shadow-2xl flex items-center gap-2 transition-all duration-300 ${
+            mobileBarVisible
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-4 pointer-events-none"
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => scrollToPass()}
+            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1F4E3D] text-white px-4 py-2.5 text-xs font-bold border border-white/15 cursor-pointer"
+          >
+            <span>Book 1-on-1</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#C88A4A]" />
+          </button>
 
-              <a
-                href={quickWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#C88A4A] text-[#173A2E] px-4 py-2.5 text-xs font-extrabold shrink-0"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-        )}
+          <a
+            href={quickWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#C88A4A] text-[#173A2E] px-4 py-2.5 text-xs font-extrabold shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>WhatsApp</span>
+          </a>
+        </div>
       </div>
     </MotionConfig>
   );

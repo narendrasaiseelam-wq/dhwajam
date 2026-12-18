@@ -72,7 +72,7 @@ const PROGRAM_CARDS = [
     checklist: [
       "100% private 1-on-1 coaching attention",
       "Flexible Botanical Garden or live online slots",
-      "Member Portal tracking for exercises & diet",
+      "Personal training plan & WhatsApp check-ins with Coach Raju",
     ],
     passGoal: "Personal Training (1-on-1)",
   },

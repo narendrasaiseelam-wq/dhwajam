@@ -30,7 +30,7 @@ const VISION_PILLARS = [
     icon: LayoutDashboard,
     title: "Habits That Last Beyond the Hour",
     description:
-      "Practical Indian nutrition, daily mobility drills, and continuous coach tracking through your Member Portal.",
+      "Practical Indian nutrition, daily mobility drills, and regular WhatsApp check-ins with Coach Raju.",
   },
 ];
 

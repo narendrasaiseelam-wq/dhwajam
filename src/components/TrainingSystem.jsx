@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  LayoutDashboard,
   Sparkles,
 } from "lucide-react";
 
@@ -40,7 +39,7 @@ const FIVE_STEPS = [
     cadence: "Daily & Bi-Weekly",
     title: "Track daily habits and evolve smoothly",
     description:
-      "Tick off your short daily stretches, meals, and water inside your Dhwajam Member Portal so Coach Raju can refine your drills as your strength and comfort grow.",
+      "Stay on track with personal check-ins, simple progress notes, and WhatsApp follow-ups directly with Coach Lomada Raju so your routine adapts smoothly as your strength grows.",
   },
   {
     step: "05",
@@ -103,7 +102,7 @@ const TRAIN_TABS = {
     items: [
       "Live 1-on-1 video coaching tailored to your home space",
       "Minimal-equipment mobility, core, and strength progressions",
-      "Full Member Portal sync so travel never breaks your rhythm",
+      "Regular WhatsApp check-ins with Coach Raju so travel never breaks your rhythm",
     ],
   },
 };
@@ -111,7 +110,7 @@ const TRAIN_TABS = {
 const MONITOR_HABITS = [
   { id: "mh1", label: "10-min Morning Mobility", sub: "Spine & hip opening before work" },
   { id: "mh2", label: "Post-Session Recovery Stretch", sub: "Calm nasal breathing + hamstrings" },
-  { id: "mh3", label: "Coach Progress Review", sub: "Bi-weekly plan refinement in Portal" },
+  { id: "mh3", label: "Coach Progress Review", sub: "Bi-weekly plan refinement & WhatsApp check-in" },
 ];
 
 const PERFORM_TABS = {
@@ -133,7 +132,7 @@ const PERFORM_TABS = {
   },
 };
 
-export default function TrainingSystem({ onOpenPortal }) {
+export default function TrainingSystem() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [assessCheckId, setAssessCheckId] = useState("spine");
   const [planTab, setPlanTab] = useState("training");
@@ -182,27 +181,14 @@ export default function TrainingSystem({ onOpenPortal }) {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10"
       >
         {/* Clean Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
-              The 5-step training model
-            </h2>
-            <p className="mt-2.5 text-base text-[#252A27]/75 leading-relaxed">
-              Click any step below—or walk through with Next Step—to explore how Coach Raju builds
-              lasting strength and recovery.
-            </p>
-          </div>
-
-          <motion.button
-            type="button"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => onOpenPortal()}
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 self-start lg:self-end rounded-full bg-white hover:bg-[#1F4E3D] text-[#1F4E3D] hover:text-white border border-[#1F4E3D]/20 px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-2xs"
-          >
-            <LayoutDashboard className="w-4 h-4" />
-            <span>Preview Member Portal</span>
-          </motion.button>
+        <div className="max-w-2xl">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
+            The 5-step training model
+          </h2>
+          <p className="mt-2.5 text-base text-[#252A27]/75 leading-relaxed">
+            Click any step below—or walk through with Next Step—to explore how Coach Raju builds
+            lasting strength and recovery.
+          </p>
         </div>
 
         {/* Animated Connected 5-Step Progress Track */}
@@ -553,14 +539,9 @@ export default function TrainingSystem({ onOpenPortal }) {
                     })}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenPortal()}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F4E3D] hover:text-[#C88A4A] transition-colors cursor-pointer"
-                  >
-                    <span>Explore Full Member Portal</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <p className="text-xs text-[#52635C]">
+                    Coach Raju reviews your progress notes and WhatsApp check-ins every two weeks.
+                  </p>
                 </div>
               )}
 

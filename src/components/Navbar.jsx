@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, LayoutDashboard, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
 const NAV_LINKS = [
@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { id: "location", label: "Vision & Location", href: "#location" },
 ];
 
-export default function Navbar({ onOpenPortal, onBookSession }) {
+export default function Navbar({ onBookSession }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const { scrollYProgress } = useScroll();
@@ -102,16 +102,6 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
-            onClick={() => onOpenPortal()}
-            className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] rounded-full bg-[#EEF3EF] hover:bg-[#1F4E3D]/12 text-[#1F4E3D] border border-[#1F4E3D]/20 px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
-          >
-            <LayoutDashboard className="w-3.5 h-3.5" />
-            <span>Portal</span>
-          </motion.button>
-
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.97 }}
             onClick={() => onBookSession()}
             className="hidden sm:inline-flex items-center justify-center min-h-[40px] rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
@@ -165,20 +155,7 @@ export default function Navbar({ onOpenPortal, onBookSession }) {
                 ))}
               </nav>
 
-              <div className="pt-3 border-t border-[#1F4E3D]/12 flex flex-col gap-2.5">
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenPortal();
-                  }}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-white text-[#1F4E3D] border-2 border-[#1F4E3D] px-5 py-3 text-sm font-bold cursor-pointer"
-                >
-                  <LayoutDashboard className="w-4 h-4" />
-                  <span>Open Member &amp; Coach Portal</span>
-                </motion.button>
-
+              <div className="pt-3 border-t border-[#1F4E3D]/12">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.98 }}

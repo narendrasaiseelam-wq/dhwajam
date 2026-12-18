@@ -5,7 +5,7 @@ const COACHING_STANDARDS = [
   "SAI & NIS Patiala strength & conditioning methodology",
   "Movement quality & joint safety before heavy loading",
   "Integrated sports yoga, breathwork & recovery guidance",
-  "Dedicated 1-on-1 attention with structured Member Portal tracking",
+  "Dedicated 1-on-1 attention with regular progress check-ins",
 ];
 
 export default function FounderAndTrainers() {
