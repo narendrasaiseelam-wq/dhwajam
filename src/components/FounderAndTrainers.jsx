@@ -1,6 +1,21 @@
 import { ArrowUpRight, Award, CheckCircle2, Users } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
 
+const COACH_CREDENTIALS = [
+  {
+    title: "SAI & NIS Patiala",
+    subtitle: "Certified Strength & Conditioning Coach",
+  },
+  {
+    title: "Since 2010",
+    subtitle: "Coaching National & International Athletes",
+  },
+  {
+    title: "Founded 2024",
+    subtitle: "Open-Air 1-on-1 Centre at Botanical Garden",
+  },
+];
+
 const COACHING_STANDARDS = [
   "SAI & NIS Patiala strength & conditioning methodology",
   "Movement quality & joint safety before heavy loading",
@@ -53,6 +68,20 @@ export default function FounderAndTrainers() {
                   inside Hyderabad&rsquo;s Botanical Garden to bring structured, injury-safe 1-on-1
                   training to both competitive athletes and everyday individuals.
                 </p>
+
+                {/* 3-Column Visual Credential Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#1F4E3D]/12 rounded-xl bg-[#FAF8F5] border border-[#1F4E3D]/12">
+                  {COACH_CREDENTIALS.map((cred) => (
+                    <div key={cred.title} className="p-3 sm:p-3.5 space-y-0.5">
+                      <span className="block font-heading text-xs sm:text-sm font-bold text-[#173A2E]">
+                        {cred.title}
+                      </span>
+                      <span className="block text-[11px] text-[#52635C] leading-snug">
+                        {cred.subtitle}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <a
@@ -61,7 +90,7 @@ export default function FounderAndTrainers() {
                 rel="noopener noreferrer"
                 className="min-h-[44px] inline-flex items-center justify-center sm:justify-start gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors w-full sm:w-fit"
               >
-                <span>View Full Coaching Profile (lomadaraju.com)</span>
+                <span>View Full Coaching Career at lomadaraju.com</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" />
               </a>
             </div>

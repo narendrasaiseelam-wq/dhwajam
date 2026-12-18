@@ -6,6 +6,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import GoalSelector from "./components/GoalSelector";
 import AboutPhilosophy from "./components/AboutPhilosophy";
+import GymVsDhwajam from "./components/GymVsDhwajam";
 import Programs from "./components/Programs";
 import FirstSessionTimeline from "./components/FirstSessionTimeline";
 import TrainingSystem from "./components/TrainingSystem";
@@ -123,6 +124,11 @@ export default function App() {
           {/* 2. About Dhwajam & Our Philosophy */}
           <RevealSection>
             <AboutPhilosophy />
+          </RevealSection>
+
+          {/* Typical Crowded Gym vs. Dhwajam 1-on-1 */}
+          <RevealSection>
+            <GymVsDhwajam onBookSession={() => scrollToPass()} />
           </RevealSection>
 
           {/* 3. Our 5 Training Programs */}
