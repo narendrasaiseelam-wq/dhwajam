@@ -4,8 +4,10 @@ import { MotionConfig } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import GoalSelector from "./components/GoalSelector";
 import AboutPhilosophy from "./components/AboutPhilosophy";
 import Programs from "./components/Programs";
+import FirstSessionTimeline from "./components/FirstSessionTimeline";
 import TrainingSystem from "./components/TrainingSystem";
 import FounderAndTrainers from "./components/FounderAndTrainers";
 import VisionGallery from "./components/VisionGallery";
@@ -113,6 +115,11 @@ export default function App() {
           {/* 1. Hero */}
           <Hero onBookSession={() => scrollToPass()} />
 
+          {/* Interactive Goal Selector */}
+          <RevealSection>
+            <GoalSelector onSelectGoal={scrollToPass} />
+          </RevealSection>
+
           {/* 2. About Dhwajam & Our Philosophy */}
           <RevealSection>
             <AboutPhilosophy />
@@ -121,6 +128,11 @@ export default function App() {
           {/* 3. Our 5 Training Programs */}
           <RevealSection>
             <Programs onRequestPass={scrollToPass} />
+          </RevealSection>
+
+          {/* Inside Your First 60 Minutes Time-Bar */}
+          <RevealSection>
+            <FirstSessionTimeline />
           </RevealSection>
 
           {/* 4. The 5-Step Training Model */}
