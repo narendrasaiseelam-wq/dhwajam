@@ -3,29 +3,29 @@ import { BRAND } from "../data/dhwajamData";
 
 export default function LocationFooter() {
   return (
-    <footer className="bg-[#173A2E] text-[#FAF8F5]">
+    <footer className="bg-[#23201E] text-[#F7F4EF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-14 pb-24 md:pb-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         {/* Identity & Address */}
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-[#F7F4EF] p-1 flex items-center justify-center">
               <img src={BRAND.logo} alt="Dhwajam" className="w-full h-full object-contain" />
             </div>
             <div>
-              <span className="block font-heading text-base font-bold tracking-[0.12em] text-white">
+              <span className="block font-heading text-base font-bold tracking-[0.12em] text-[#F7F4EF]">
                 {BRAND.name}
               </span>
-              <span className="block text-[11px] text-[#EEF3EF]/70">{BRAND.subtitle}</span>
+              <span className="block text-[11px] text-[#F7F4EF]/65">{BRAND.subtitle}</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#EEF3EF]/85">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#F7F4EF]/80">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-[#C88A4A]" />
+              <MapPin className="w-4 h-4 text-[#B5485D]" />
               <span>{BRAND.address}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Phone className="w-4 h-4 text-[#C88A4A]" />
+              <Phone className="w-4 h-4 text-[#B5485D]" />
               <span>
                 Mobile: {BRAND.mobileDisplay} | Landline: {BRAND.landlineDisplay}
               </span>
@@ -39,10 +39,10 @@ export default function LocationFooter() {
             href={BRAND.founderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#1F4E3D] hover:bg-white hover:text-[#173A2E] text-white border border-white/15 px-4 py-2 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] hover:bg-[#B5485D] text-[#F7F4EF] border border-white/15 px-4 py-2 transition-colors"
           >
             <span>Coach Lomada Raju (lomadaraju.com)</span>
-            <ArrowUpRight className="w-4 h-4 text-[#C88A4A]" />
+            <ArrowUpRight className="w-4 h-4 text-[#F4E5E8]" />
           </a>
         </div>
       </div>

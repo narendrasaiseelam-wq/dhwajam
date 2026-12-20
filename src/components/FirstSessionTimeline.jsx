@@ -48,20 +48,20 @@ export default function FirstSessionTimeline() {
   return (
     <section
       id="first-60-minutes"
-      className="bg-[#FAF8F5] border-b border-[#1F4E3D]/12 py-14 sm:py-20 scroll-mt-20"
+      className="bg-[#F7F4EF] border-b border-[#DCD6CC] py-14 sm:py-20 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div className="max-w-2xl">
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#173A2E]">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
               Your first 60 minutes, minute by minute.
             </h2>
-            <p className="mt-2 text-base text-[#252A27]/75 leading-relaxed">
+            <p className="mt-2 text-base text-[#5C5852] leading-relaxed">
               Tap any time block below to see exactly what happens when you visit Botanical Garden.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 self-start sm:self-end rounded-full bg-[#EEF3EF] border border-[#1F4E3D]/12 px-3.5 py-1.5 text-xs font-semibold text-[#1F4E3D]">
-            <Clock className="w-3.5 h-3.5 text-[#C88A4A]" />
+          <span className="inline-flex items-center gap-1.5 self-start sm:self-end rounded-full bg-[#F4E5E8] border border-[#E5C9CE] px-3.5 py-1.5 text-xs font-semibold text-[#913548]">
+            <Clock className="w-3.5 h-3.5 text-[#B5485D]" />
             <span>60-Min 1-on-1 Session</span>
           </span>
         </div>
@@ -78,21 +78,21 @@ export default function FirstSessionTimeline() {
                 onClick={() => setActiveId(seg.id)}
                 className={`${seg.spanClass} relative text-left rounded-2xl p-4 border transition-colors cursor-pointer overflow-hidden ${
                   isActive
-                    ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
-                    : "bg-white text-[#173A2E] border-[#1F4E3D]/12 hover:border-[#1F4E3D]/40"
+                    ? "bg-[#23201E] text-[#F7F4EF] border-[#23201E]"
+                    : "bg-[#EFECE6] text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE]"
                 }`}
               >
-                {/* Bottom Amber Active Bar */}
+                {/* Bottom Muscle Pink Active Bar */}
                 {isActive && (
                   <motion.span
                     layoutId="first60ActiveSlice"
                     transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                    className="absolute bottom-0 inset-x-0 h-1 bg-[#C88A4A]"
+                    className="absolute bottom-0 inset-x-0 h-1 bg-[#B5485D]"
                   />
                 )}
                 <span
                   className={`block text-[11px] font-bold ${
-                    isActive ? "text-[#C88A4A]" : "text-[#747B76]"
+                    isActive ? "text-[#F4E5E8]" : "text-[#5C5852]"
                   }`}
                 >
                   {seg.range}
@@ -113,20 +113,20 @@ export default function FirstSessionTimeline() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="rounded-2xl bg-white border border-[#1F4E3D]/12 p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            className="rounded-2xl bg-[#EFECE6] border border-[#DCD6CC] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
           >
             <div className="lg:col-span-7 space-y-2">
-              <span className="inline-block rounded-full bg-[#EEF3EF] text-[#1F4E3D] px-3 py-1 text-xs font-semibold">
+              <span className="inline-block rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#913548] px-3 py-1 text-xs font-semibold">
                 {active.range} • {active.title}
               </span>
-              <p className="text-base sm:text-lg font-medium text-[#173A2E] leading-relaxed">
+              <p className="text-base sm:text-lg font-medium text-[#1E1D1B] leading-relaxed">
                 {active.description}
               </p>
             </div>
 
-            <div className="lg:col-span-5 rounded-xl bg-[#FAF8F5] border border-[#1F4E3D]/12 p-4 flex items-start gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-[#C88A4A] shrink-0 mt-0.5" />
-              <p className="text-xs sm:text-sm text-[#52635C] leading-relaxed">
+            <div className="lg:col-span-5 rounded-xl bg-[#F7F4EF] border border-[#DCD6CC] p-4 flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#B5485D] shrink-0 mt-0.5" />
+              <p className="text-xs sm:text-sm text-[#5C5852] leading-relaxed">
                 {active.takeaway}
               </p>
             </div>

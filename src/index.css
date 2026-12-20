@@ -1,13 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #1F4E3D;
-  --color-deep-green: #173A2E;
-  --color-warm-ivory: #FAF8F5;
-  --color-soft-sage: #EEF3EF;
-  --color-muted-amber: #C88A4A;
-  --color-charcoal: #252A27;
-  --color-muted-grey: #747B76;
+  --color-bone: #F7F4EF;
+  --color-cartilage: #EFECE6;
+  --color-tendon: #DCD6CC;
+  --color-deep-structure: #1E1D1B;
+  --color-shadowed-bone: #5C5852;
+  --color-muscle-pink: #B5485D;
+  --color-arterial-rose: #913548;
+  --color-fascia-blush: #F4E5E8;
+  --color-accent-border: #E5C9CE;
+  --color-obsidian-clay: #23201E;
 
   --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
@@ -17,8 +20,8 @@
   html,
   body {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #252A27;
+    background-color: #F7F4EF;
+    color: #1E1D1B;
     font-family: var(--font-body);
     overflow-x: clip;
   }
@@ -30,7 +33,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 }
 

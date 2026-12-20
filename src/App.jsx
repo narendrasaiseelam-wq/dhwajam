@@ -60,7 +60,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF8F5] text-[#252A27]">
+      <div className="min-h-screen bg-[#F7F4EF] text-[#1E1D1B]">
         <Navbar onBookSession={() => scrollToPass()} />
         <main>
           {/* 1. Hero */}

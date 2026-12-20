@@ -172,7 +172,7 @@ function DualLayerSanctuaryVideo() {
   }, []);
 
   return (
-    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#DCE8DF] via-[#E8EFE9] to-[#F4EFE6]">
+    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#EFECE6] via-[#F7F4EF] to-[#F4E5E8]/40">
       <canvas
         ref={snapshotCanvasRef}
         aria-hidden="true"
@@ -248,7 +248,7 @@ export default function Hero({ onBookSession }) {
     <section
       ref={heroRef}
       id="top"
-      className="relative w-full bg-[#FAF8F5] border-b border-[#1F4E3D]/12 min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:min-h-[680px] flex flex-col justify-between overflow-hidden"
+      className="relative w-full bg-[#F7F4EF] border-b border-[#DCD6CC] min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:min-h-[680px] flex flex-col justify-between overflow-hidden"
     >
       {/* Desktop Full-Height Living Botanical Garden Background with Scroll-Linked Depth */}
       <div className="hidden md:block absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
@@ -258,19 +258,19 @@ export default function Hero({ onBookSession }) {
         >
           <DualLayerSanctuaryVideo />
         </motion.div>
-        <div className="absolute inset-0 h-full z-10 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/92 via-42% to-transparent to-74%" />
+        <div className="absolute inset-0 h-full z-10 bg-gradient-to-r from-[#F7F4EF] via-[#F7F4EF]/92 via-42% to-transparent to-74%" />
       </div>
 
-      {/* Foreground Content Layer (tighter mobile top padding to prevent empty gap) */}
+      {/* Foreground Content Layer */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-4 md:pt-10 md:pb-0 w-full flex-1 flex flex-col justify-between gap-5 md:gap-6">
         {/* Mobile-Only Living Botanical Garden Video Window (< md) */}
         <div className="md:hidden">
-          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#1F4E3D]/12 shadow-sm bg-[#E8EFE9]">
+          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DCD6CC] bg-[#EFECE6]">
             <DualLayerSanctuaryVideo />
-            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#173A2E]/55 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#23201E]/55 to-transparent pointer-events-none" />
             <div className="absolute inset-x-3 bottom-3 z-10 flex justify-center">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FAF8F5]/92 backdrop-blur-md border border-[#1F4E3D]/15 px-3.5 py-1 text-[11px] font-semibold text-[#173A2E] shadow-xs">
-                <MapPin className="w-3 h-3 text-[#C88A4A]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F4EF]/92 backdrop-blur-md border border-[#DCD6CC] px-3.5 py-1 text-[11px] font-semibold text-[#1E1D1B]">
+                <MapPin className="w-3 h-3 text-[#B5485D]" />
                 <span>Botanical Garden • Kondapur, Hyderabad</span>
               </div>
             </div>
@@ -285,9 +285,9 @@ export default function Hero({ onBookSession }) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="hidden md:inline-flex items-center gap-2 rounded-full bg-white/90 border border-[#1F4E3D]/15 px-3.5 py-1.5 text-xs font-medium text-[#173A2E] shadow-2xs"
+                className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#F7F4EF]/95 border border-[#DCD6CC] px-3.5 py-1.5 text-xs font-medium text-[#1E1D1B]"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#C88A4A] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#B5485D] shrink-0" />
                 <span>Botanical Garden • Kondapur, Hyderabad</span>
               </motion.div>
 
@@ -298,7 +298,7 @@ export default function Hero({ onBookSession }) {
                 transition={{ duration: 0.45, delay: 0.05 }}
                 onMouseEnter={() => setIsPaused(true)}
                 onMouseLeave={() => setIsPaused(false)}
-                className="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] font-bold tracking-[-0.025em] text-[#173A2E]"
+                className="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#1E1D1B]"
               >
                 <span className="block">Strength &amp; Conditioning</span>
                 <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
@@ -311,7 +311,7 @@ export default function Hero({ onBookSession }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -16 }}
                         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="inline-block text-[#1F4E3D] underline decoration-[#C88A4A]/65 decoration-2 underline-offset-4"
+                        className="inline-block text-[#B5485D] underline decoration-[#E5C9CE] decoration-2 underline-offset-4"
                       >
                         {activePhrase.text}
                       </motion.span>
@@ -336,8 +336,8 @@ export default function Hero({ onBookSession }) {
                       onClick={() => handleSelectChip(idx)}
                       className={`rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-[#1F4E3D] text-white border-[#1F4E3D]"
-                          : "bg-white/85 text-[#52635C] border-[#1F4E3D]/15 hover:border-[#1F4E3D]/40 hover:text-[#173A2E]"
+                          ? "bg-[#F4E5E8] text-[#913548] border-[#E5C9CE]"
+                          : "bg-white/85 text-[#5C5852] border-[#DCD6CC] hover:border-[#E5C9CE] hover:text-[#1E1D1B]"
                       }`}
                     >
                       {phrase.chip}
@@ -350,7 +350,7 @@ export default function Hero({ onBookSession }) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: 0.1 }}
-                className="text-sm sm:text-base lg:text-lg text-[#252A27]/80 leading-relaxed max-w-xl"
+                className="text-sm sm:text-base lg:text-lg text-[#5C5852] leading-relaxed max-w-xl"
               >
                 Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is a
                 personal training and sports yoga centre inside Sri Kotla Vijayabhaskara Reddy
@@ -370,9 +370,9 @@ export default function Hero({ onBookSession }) {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onBookSession()}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#1F4E3D] hover:bg-[#173A2E] text-white px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors shadow-sm cursor-pointer"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
                 >
-                  <span>Book a 1-on-1 Session</span>
+                  <span>Book 1-on-1 Session</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
 
@@ -381,14 +381,14 @@ export default function Hero({ onBookSession }) {
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => scrollToSection("about")}
-                  className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-white/90 hover:bg-[#EEF3EF] border border-[#1F4E3D]/20 text-[#173A2E] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
+                  className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#F7F4EF]/95 hover:bg-[#EFECE6] border border-[#DCD6CC] text-[#1E1D1B] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
                 >
                   Explore About &amp; Philosophy
                 </motion.button>
               </motion.div>
             </div>
 
-            {/* Desktop Right Column: Interactive Floating Garden Pins & Glass-Ivory Preview Card */}
+            {/* Desktop Right Column: Interactive Floating Garden Pins & Blush-Ivory Preview Card */}
             <div className="hidden md:block lg:col-span-6 relative lg:min-h-[380px]">
               {GARDEN_PINS.map((pin) => {
                 const isOpen = activePinId === pin.id;
@@ -404,15 +404,15 @@ export default function Hero({ onBookSession }) {
                     aria-expanded={isOpen}
                     className={`lg:absolute ${pin.desktopPos} z-10 mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
                       isOpen
-                        ? "bg-[#173A2E] text-white border-[#C88A4A] shadow-md"
+                        ? "bg-[#23201E] text-[#F7F4EF] border-[#B5485D]"
                         : isSynced
-                          ? "bg-[#FAF8F5] text-[#173A2E] border-[#C88A4A] shadow-sm"
-                          : "bg-[#FAF8F5]/90 text-[#173A2E] border-[#1F4E3D]/18 hover:border-[#C88A4A] shadow-xs"
+                          ? "bg-[#F4E5E8] text-[#1E1D1B] border-[#E5C9CE]"
+                          : "bg-[#F7F4EF]/90 text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE]"
                     }`}
                   >
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
-                        isOpen || isSynced ? "bg-[#C88A4A]" : "bg-[#1F4E3D]"
+                        isOpen || isSynced ? "bg-[#B5485D]" : "bg-[#1E1D1B]/60"
                       }`}
                     />
                     <span>{pin.label}</span>
@@ -428,22 +428,22 @@ export default function Hero({ onBookSession }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.2 }}
-                    className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-[#FAF8F5]/95 backdrop-blur-md border border-[#1F4E3D]/18 shadow-xl p-4 space-y-2.5 z-30"
+                    className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-[#F7F4EF]/96 backdrop-blur-md border border-[#DCD6CC] p-4 space-y-2.5 z-30"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-heading text-sm font-bold text-[#173A2E]">
+                      <span className="font-heading text-sm font-bold text-[#1E1D1B]">
                         {activePin.label}
                       </span>
                       <button
                         type="button"
                         onClick={() => setActivePinId(null)}
                         aria-label="Close focus card"
-                        className="w-6 h-6 rounded-full hover:bg-[#EEF3EF] flex items-center justify-center text-[#747B76] cursor-pointer"
+                        className="w-6 h-6 rounded-full hover:bg-[#EFECE6] flex items-center justify-center text-[#5C5852] cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <p className="text-xs text-[#252A27]/80 leading-relaxed">
+                    <p className="text-xs text-[#5C5852] leading-relaxed">
                       {activePin.summary}
                     </p>
                     <button
@@ -452,7 +452,7 @@ export default function Hero({ onBookSession }) {
                         setActivePinId(null);
                         scrollToSection("programs");
                       }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F4E3D] hover:text-[#C88A4A] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B5485D] hover:text-[#913548] transition-colors cursor-pointer"
                     >
                       <span>Explore Program</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -465,17 +465,17 @@ export default function Hero({ onBookSession }) {
         </div>
 
         {/* Flush Bottom Heritage Strip */}
-        <div className="relative z-10 pb-4 md:pb-5 pt-3 md:pt-4 border-t border-[#1F4E3D]/12 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-[#173A2E]">
+        <div className="relative z-10 pb-4 md:pb-5 pt-3 md:pt-4 border-t border-[#DCD6CC] flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-[#1E1D1B]">
           {[
             "Founded 2024 • Botanical Garden, Hyderabad",
-            "SAI & NIS Patiala Certified Coach",
-            "Personal 1-on-1 Guidance",
+            "SAI & NIS Patiala Certified Coaching",
+            "100% Personal 1-on-1 Guidance",
           ].map((item) => (
             <span
               key={item}
-              className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5]/85 backdrop-blur-xs px-3 py-1"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F7F4EF]/85 backdrop-blur-xs px-3 py-1"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#C88A4A] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#B5485D] shrink-0" />
               <span>{item}</span>
             </span>
           ))}
