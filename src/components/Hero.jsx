@@ -6,30 +6,58 @@ const FOCUS_PILLS = [
   {
     id: "mobility",
     label: "Pain-Free Mobility",
-    calloutHint: "Joint Mobility & Fascial Release",
-    hotspot: { left: "48.5%", top: "50%" },
-    badgeBox: { left: "10%", top: "52%", width: "17%", height: "11%" },
+    calloutId: "joint-mobility",
   },
   {
     id: "performance",
     label: "Athletic Performance",
-    calloutHint: "Active Muscle Engagement",
-    hotspot: { left: "63%", top: "51.5%" },
-    badgeBox: { left: "71%", top: "40.5%", width: "17%", height: "11.5%" },
+    calloutId: "active-muscle",
   },
   {
     id: "injury",
     label: "Injury Prevention",
-    calloutHint: "Skeletal Alignment Axis",
-    hotspot: { left: "58.2%", top: "38.5%" },
-    badgeBox: { left: "67%", top: "20.5%", width: "17%", height: "11.5%" },
+    calloutId: "skeletal-axis",
   },
   {
     id: "resilience",
     label: "Daily Resilience",
-    calloutHint: "Balanced Core Anchor",
-    hotspot: { left: "55.8%", top: "54%" },
-    badgeBox: { left: "70%", top: "59.5%", width: "15.5%", height: "11%" },
+    calloutId: "core-anchor",
+  },
+];
+
+/* Only 4 unique callout labels, positioned with safe insets inside the photo container */
+const CALLOUT_LABELS = [
+  {
+    id: "skeletal-axis",
+    focusId: "injury",
+    label: "Skeletal Alignment Axis",
+    posClass: "top-6 left-4 md:left-6",
+    dotPos: { x: 42.5, y: 22.5 },
+    lineStart: { x: 26, y: 12 },
+  },
+  {
+    id: "active-muscle",
+    focusId: "performance",
+    label: "Active Muscle Engagement",
+    posClass: "top-6 right-4 md:right-6",
+    dotPos: { x: 56, y: 27 },
+    lineStart: { x: 74, y: 12 },
+  },
+  {
+    id: "joint-mobility",
+    focusId: "mobility",
+    label: "Joint Mobility & Fascial Release",
+    posClass: "bottom-6 left-4 md:left-6",
+    dotPos: { x: 39, y: 59 },
+    lineStart: { x: 24, y: 86 },
+  },
+  {
+    id: "core-anchor",
+    focusId: "resilience",
+    label: "Balanced Core Anchor",
+    posClass: "bottom-6 right-4 md:right-6",
+    dotPos: { x: 49, y: 47 },
+    lineStart: { x: 76, y: 86 },
   },
 ];
 
@@ -38,7 +66,8 @@ export default function Hero({ onBookSession }) {
   const [hoveredFocusId, setHoveredFocusId] = useState(null);
 
   const highlightedId = hoveredFocusId || activeFocusId;
-  const activeFocus = FOCUS_PILLS.find((f) => f.id === highlightedId) || FOCUS_PILLS[0];
+  const activeCalloutId =
+    FOCUS_PILLS.find((f) => f.id === highlightedId)?.calloutId || "joint-mobility";
 
   const scrollToPhilosophy = () => {
     document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
@@ -47,40 +76,40 @@ export default function Hero({ onBookSession }) {
   return (
     <section
       id="top"
-      className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-4.5rem)] w-full bg-[#F7F4EF] border-b border-[#D8D1C7] overflow-hidden"
+      className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-4.5rem)] lg:max-h-[840px] w-full bg-[#F7F4EF] border-b border-[#D8D1C7] overflow-hidden"
     >
-      {/* Left Column: Solid Warm Bone Editorial Athletic Copy */}
+      {/* Left Column: Compact Editorial Copy so Entire Hero + Heritage Strip Fit Above the Fold */}
       <div className="flex flex-col justify-between bg-[#F7F4EF] min-w-0">
-        <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-16 py-10 sm:py-12 lg:py-14">
-          <div className="max-w-[590px] space-y-6">
-            {/* Small Bordered Eyebrow Pill */}
+        <div className="flex-1 flex flex-col justify-center px-6 md:px-10 lg:px-12 xl:px-16 py-8 lg:py-10">
+          <div className="max-w-[580px] space-y-4 sm:space-y-5">
+            {/* Eyebrow Pill */}
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D8D1C7] bg-[#F1ECE4]/80 px-3.5 py-1.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase text-[#595550]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D8D1C7] bg-[#F1ECE4]/80 px-3 py-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.11em] uppercase text-[#595550]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#595550] shrink-0" />
               <span>Athletic Conditioning &bull; Botanical Garden, Hyderabad</span>
             </motion.div>
 
-            {/* Bold Condensed Uppercase H1 */}
+            {/* Tightened Condensed Uppercase Headline (2 balanced lines on desktop) */}
             <motion.h1
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.05 }}
-              className="font-display text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-[#1A1918]"
+              className="font-display text-4xl sm:text-5xl xl:text-[3.5rem] font-bold uppercase leading-[1.03] tracking-[-0.01em] text-[#1A1918]"
             >
               <span className="block">Strength &amp; Conditioning</span>
               <span className="block">Built For The Human Body.</span>
             </motion.h1>
 
-            {/* 4 Interactive Focus Pills */}
+            {/* 4 Compact Focus Pills — Single Row on Desktop */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap lg:flex-nowrap gap-1.5"
               role="group"
               aria-label="Training focus selector"
             >
@@ -95,10 +124,11 @@ export default function Hero({ onBookSession }) {
                     onMouseEnter={() => setHoveredFocusId(pill.id)}
                     onMouseLeave={() => setHoveredFocusId(null)}
                     aria-pressed={isSelected}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] sm:text-[13px] font-medium border transition-colors cursor-pointer whitespace-nowrap ${isSelected
-                      ? "bg-[#8E2430] text-white border-[#8E2430]"
-                      : "bg-transparent text-[#595550] border-[#D8D1C7] hover:border-[#8E2430]/50 hover:text-[#1A1918] hover:bg-[#F1ECE4]"
-                      }`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isSelected
+                        ? "bg-[#8E2430] text-white border-[#8E2430]"
+                        : "bg-transparent text-[#595550] border-[#D8D1C7] hover:border-[#8E2430]/50 hover:text-[#1A1918] hover:bg-[#F1ECE4]"
+                    }`}
                   >
                     {isSelected && (
                       <span className="w-1.5 h-1.5 rounded-full bg-white/90 shrink-0" />
@@ -114,26 +144,26 @@ export default function Hero({ onBookSession }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.14 }}
-              className="text-[15px] sm:text-[16px] text-[#595550] leading-[1.65] max-w-[530px]"
+              className="text-[14.5px] sm:text-[15.5px] text-[#595550] leading-[1.6] max-w-[520px]"
             >
               Founded by SAI &amp; NIS Patiala certified coach Lomada Raju. Personal 1-on-1 physical
               conditioning and sports yoga designed to restore alignment, build functional muscle,
               and unlock effortless pain-free movement.
             </motion.p>
 
-            {/* Two Action Buttons */}
+            {/* Two Clean Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.18 }}
-              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1"
             >
               <motion.button
                 type="button"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onBookSession()}
-                className="inline-flex items-center justify-center gap-2 bg-[#8E2430] hover:bg-[#701B25] text-white px-6 py-3.5 rounded-md text-[14px] font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 rounded-md text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer"
               >
                 <span>Book 1-on-1 Session</span>
                 <ArrowRight className="w-4 h-4" />
@@ -144,7 +174,7 @@ export default function Hero({ onBookSession }) {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={scrollToPhilosophy}
-                className="inline-flex items-center justify-center gap-2 bg-transparent border border-[#D8D1C7] text-[#1A1918] px-6 py-3.5 rounded-md text-[14px] font-medium hover:bg-[#F1ECE4] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-transparent border border-[#D8D1C7] text-[#1A1918] px-5 py-3 rounded-md text-[13.5px] sm:text-[14px] font-medium hover:bg-[#F1ECE4] transition-colors cursor-pointer"
               >
                 <span>Explore Our Training Philosophy</span>
                 <ArrowRight className="w-4 h-4" />
@@ -153,9 +183,9 @@ export default function Hero({ onBookSession }) {
           </div>
         </div>
 
-        {/* Full-Width Hairline Heritage Strip along the Bottom */}
-        <div className="border-t border-[#D8D1C7] px-6 md:px-12 lg:px-16 py-4 bg-[#F7F4EF]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.11em] uppercase text-[#595550]">
+        {/* Bottom Hairline Heritage Strip */}
+        <div className="border-t border-[#D8D1C7] px-6 md:px-10 lg:px-12 xl:px-16 py-3.5 bg-[#F7F4EF]">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[10px] sm:text-[10.5px] font-semibold tracking-[0.11em] uppercase text-[#595550]">
             <span>Founded 2024 &bull; Botanical Garden</span>
             <span className="hidden sm:inline text-[#D8D1C7]">|</span>
             <span>SAI &amp; NIS Patiala Certified</span>
@@ -165,67 +195,76 @@ export default function Hero({ onBookSession }) {
         </div>
       </div>
 
-      {/* Right Column: Full-Bleed Side-Angle Lunge Alignment Visual (Native Labels Baked In) */}
-      <div className="relative w-full h-[380px] sm:h-[500px] lg:h-full lg:min-h-[calc(100vh-4.5rem)] overflow-hidden lg:border-l border-t lg:border-t-0 border-[#D8D1C7] bg-[#1A1918]">
+      {/* Right Column: Clean Text-Free Pavilion Photo + 4 Safe-Inset Unique Callout Labels */}
+      <div className="relative w-full h-[380px] sm:h-[460px] lg:h-full overflow-hidden lg:border-l border-t lg:border-t-0 border-[#D8D1C7] bg-[#1A1918]">
         <img
-          src="/media/hero-lunge-alignment.png"
-          alt="Side-angle lunge coaching showing skeletal alignment axis, active muscle engagement, joint mobility, and balanced core anchor inside Botanical Garden wooden pavilion"
+          src="/images/hero-pavilion.jpg"
+          alt="Coach guiding 1-on-1 single-leg balance and overhead mobility inside Botanical Garden wooden pavilion, Hyderabad"
           className="w-full h-full object-cover object-center"
         />
 
-        {/* Interactive Synced Pulse Markers (Zero Duplicate Text Labels) */}
-        {FOCUS_PILLS.map((pill) => {
-          const isHighlighted = highlightedId === pill.id;
-          return (
-            <button
-              key={pill.id}
-              type="button"
-              onClick={() => setActiveFocusId(pill.id)}
-              onMouseEnter={() => setHoveredFocusId(pill.id)}
-              onMouseLeave={() => setHoveredFocusId(null)}
-              aria-label={`Highlight ${pill.calloutHint}`}
-              style={{ left: pill.hotspot.left, top: pill.hotspot.top }}
-              className="hidden sm:flex absolute -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center w-9 h-9 rounded-full cursor-pointer"
-            >
-              {isHighlighted && (
-                <motion.span
-                  layoutId="hero-hotspot-ring"
-                  initial={{ scale: 0.8, opacity: 0 }}
-                  animate={{ scale: [1, 1.35, 1], opacity: [0.95, 0.35, 0.95] }}
-                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 rounded-full border-2 border-[#8E2430] bg-[#8E2430]/20"
+        {/* Subtle Edge Contrast Vignettes for Crisp Legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/30 pointer-events-none" />
+
+        {/* Subtle White SVG Hairline Connector Lines & Target Dots */}
+        <svg
+          className="hidden sm:block absolute inset-0 w-full h-full pointer-events-none z-10"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          {CALLOUT_LABELS.map((callout) => {
+            const isHighlighted = activeCalloutId === callout.id;
+            return (
+              <g key={callout.id}>
+                <line
+                  x1={callout.lineStart.x}
+                  y1={callout.lineStart.y}
+                  x2={callout.dotPos.x}
+                  y2={callout.dotPos.y}
+                  stroke={isHighlighted ? "#FFFFFF" : "rgba(255,255,255,0.5)"}
+                  strokeWidth={isHighlighted ? "0.35" : "0.2"}
                 />
-              )}
+                <circle
+                  cx={callout.dotPos.x}
+                  cy={callout.dotPos.y}
+                  r={isHighlighted ? "1.1" : "0.65"}
+                  fill={isHighlighted ? "#8E2430" : "#FFFFFF"}
+                  stroke="#FFFFFF"
+                  strokeWidth="0.3"
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Exactly 4 Unique Interactive Glass Callout Labels (Safe Insets — Never Clipped) */}
+        {CALLOUT_LABELS.map((callout) => {
+          const isHighlighted = activeCalloutId === callout.id;
+          return (
+            <motion.button
+              key={callout.id}
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              onClick={() => setActiveFocusId(callout.focusId)}
+              onMouseEnter={() => setHoveredFocusId(callout.focusId)}
+              onMouseLeave={() => setHoveredFocusId(null)}
+              className={`absolute ${callout.posClass} z-20 inline-flex items-center gap-1.5 backdrop-blur-md text-white text-[10.5px] sm:text-xs font-medium px-2.5 sm:px-3 py-1.5 rounded-md border transition-all duration-200 cursor-pointer max-w-[46%] sm:max-w-none ${
+                isHighlighted
+                  ? "bg-[#8E2430]/90 border-white/70 shadow-md"
+                  : "bg-black/50 border-white/25 hover:bg-black/65 hover:border-white/50"
+              }`}
+            >
               <span
-                className={`relative w-2.5 h-2.5 rounded-full border border-white transition-transform duration-200 ${
-                  isHighlighted ? "bg-[#8E2430] scale-125" : "bg-white/60 hover:bg-white"
+                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                  isHighlighted ? "bg-white" : "bg-white/70"
                 }`}
               />
-            </button>
+              <span className="truncate">{callout.label}</span>
+            </motion.button>
           );
         })}
-
-        {/* Subtle Synced Highlight Border Over the Active Baked Callout Box */}
-        <motion.div
-          key={activeFocus.id}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.25 }}
-          aria-hidden="true"
-          style={{
-            left: activeFocus.badgeBox.left,
-            top: activeFocus.badgeBox.top,
-            width: activeFocus.badgeBox.width,
-            height: activeFocus.badgeBox.height,
-          }}
-          className="hidden lg:block absolute z-10 rounded-lg border-2 border-[#8E2430]/85 bg-[#8E2430]/10 pointer-events-none"
-        />
-
-        {/* Compact Active Focus Caption (Mobile & Desktop Bottom-Left) */}
-        <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 inline-flex items-center gap-2 rounded-md bg-[#1A1918]/75 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[11px] font-medium text-[#F7F4EF] pointer-events-none">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#8E2430] shrink-0" />
-          <span>{activeFocus.calloutHint}</span>
-        </div>
       </div>
     </section>
   );
