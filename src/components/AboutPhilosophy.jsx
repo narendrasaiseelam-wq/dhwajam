@@ -29,22 +29,22 @@ export default function AboutPhilosophy() {
   return (
     <section
       id="about"
-      className="bg-[#EFECE6] border-b border-[#DCD6CC] py-16 sm:py-24 scroll-mt-20"
+      className="bg-[#F1ECE4] border-b border-[#D8D1C7] py-16 sm:py-24 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-12">
         {/* About Dhwajam Story */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B] leading-tight">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918] leading-tight">
               About Dhwajam &amp; our philosophy
             </h2>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F7F4EF] border border-[#DCD6CC] px-3.5 py-1.5 text-xs font-medium text-[#1E1D1B]">
-              <Trees className="w-3.5 h-3.5 text-[#B5485D]" />
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#F7F4EF] border border-[#D8D1C7] px-3.5 py-1.5 text-xs font-medium text-[#1A1918]">
+              <Trees className="w-3.5 h-3.5 text-[#8E2430]" />
               <span>Founded 2024 • Botanical Garden, Kondapur</span>
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 text-base text-[#5C5852] leading-relaxed">
+          <div className="lg:col-span-7 space-y-4 text-base text-[#595550] leading-relaxed">
             <p>
               Dhwajam was started in 2024 by Coach Lomada Raju with a straightforward idea: real
               fitness should not require loud, crowded gyms or one-size-fits-all workouts. Set
@@ -72,19 +72,19 @@ export default function AboutPhilosophy() {
                 viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -4 }}
-                className="rounded-2xl bg-[#F7F4EF] border border-[#DCD6CC] p-6 sm:p-7 flex flex-col gap-4 transition-colors hover:border-[#E5C9CE]"
+                className="rounded-2xl bg-[#F7F4EF] border border-[#D8D1C7] p-6 sm:p-7 flex flex-col gap-4 transition-colors hover:border-[#D8D1C7]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#B5485D] flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-[#F6E9EB] border border-[#D8D1C7] text-[#8E2430] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-xs font-bold text-[#B5485D]">{pillar.number}</span>
+                  <span className="text-xs font-bold text-[#8E2430]">{pillar.number}</span>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-heading text-lg font-bold text-[#1E1D1B]">
+                  <h3 className="font-heading text-lg font-bold text-[#1A1918]">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-[#5C5852] leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-[#595550] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

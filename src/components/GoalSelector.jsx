@@ -1,18 +1,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Activity,
-  ArrowRight,
-  Flame,
-  HeartPulse,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
+import { Activity, ArrowRight, Flame, HeartPulse, Sparkles, Trophy } from "lucide-react";
 
-const GOAL_TILES = [
+const GOAL_CARDS = [
   {
     id: "stiffness",
-    label: "Back, Neck or Knee Stiffness",
+    label: "Back, Neck & Knee Stiffness",
     icon: HeartPulse,
     whatWeCheck:
       "Coach Raju checks how your spine, neck, shoulders, hips, and knees move—spotting tight spots causing daily aches.",
@@ -22,7 +15,7 @@ const GOAL_TILES = [
   },
   {
     id: "stamina",
-    label: "Low Stamina / Want to Get Fit",
+    label: "Stamina & Functional Strength",
     icon: Flame,
     whatWeCheck:
       "We look at your breathing pace, core stability, daily energy levels, and realistic weekly routine.",
@@ -31,8 +24,8 @@ const GOAL_TILES = [
     passGoal: "General Fitness & Weight Loss",
   },
   {
-    id: "sport",
-    label: "Sport Speed & Injury Prevention",
+    id: "speed",
+    label: "Sport Speed & Power",
     icon: Trophy,
     whatWeCheck:
       "We test your balance, single-leg control, landing mechanics, and joint strength around your sport calendar.",
@@ -41,103 +34,106 @@ const GOAL_TILES = [
     passGoal: "ATH Pro (Athletic Performance)",
   },
   {
-    id: "kids",
-    label: "Kids' Posture & Balance",
+    id: "posture",
+    label: "Postural Fatigue & Balance",
     icon: Activity,
     whatWeCheck:
-      "We observe natural coordination, posture habits from school/screens, and safe landing balance.",
+      "We evaluate standing symmetry, shoulder rounding, hip stability, and neuromuscular coordination.",
     howWeSolve:
-      "Fun, low-pressure outdoor balance beams, agility ladders, and movement games that build lifelong confidence.",
-    passGoal: "Youth Development",
+      "Targeted core anchoring, breath-led recovery, and progressive balance work that keeps your body light all day.",
+    passGoal: "Personal Training 1-on-1",
   },
 ];
 
 export default function GoalSelector({ onSelectGoal }) {
-  const [selectedId, setSelectedId] = useState(GOAL_TILES[0].id);
-  const active = GOAL_TILES.find((t) => t.id === selectedId) || GOAL_TILES[0];
+  const [selectedId, setSelectedId] = useState(GOAL_CARDS[0].id);
+  const active = GOAL_CARDS.find((card) => card.id === selectedId) || GOAL_CARDS[0];
 
   return (
     <section
       id="whats-holding-you-back"
-      className="bg-[#F7F4EF] border-b border-[#DCD6CC] py-14 sm:py-20 scroll-mt-20"
+      className="bg-[#F7F4EF] border-b border-[#D8D1C7] py-10 sm:py-12 scroll-mt-[72px]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
-            What brings you to Dhwajam?
-          </h2>
-          <p className="mt-2 text-base text-[#5C5852] leading-relaxed">
-            Tap what feels closest to you right now&mdash;see how we help in one glance.
-          </p>
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-5">
+        {/* Top Row: Left Heading + 4-Column Card Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+          <div className="lg:col-span-3 space-y-1">
+            <h2 className="font-heading text-[22px] sm:text-[24px] font-bold tracking-[-0.02em] text-[#1A1918] leading-snug">
+              What is holding you back?
+            </h2>
+            <p className="text-[13px] font-medium text-[#595550]">Tap to evaluate</p>
+          </div>
+
+          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {GOAL_CARDS.map((card) => {
+              const Icon = card.icon;
+              const isActive = card.id === selectedId;
+              return (
+                <motion.button
+                  key={card.id}
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedId(card.id)}
+                  aria-pressed={isActive}
+                  className={`text-left rounded-xl border px-4 py-4 transition-colors cursor-pointer flex items-center gap-3 ${isActive
+                    ? "bg-[#F6E9EB] border-[#8E2430]"
+                    : "bg-[#F7F4EF] border-[#D8D1C7] hover:bg-[#F1ECE4] hover:border-[#8E2430]/40"
+                    }`}
+                >
+                  <span
+                    className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${isActive
+                      ? "bg-white border-[#8E2430]/30 text-[#8E2430]"
+                      : "bg-[#F1ECE4] border-[#D8D1C7] text-[#8E2430]"
+                      }`}
+                  >
+                    <Icon className="w-4 h-4" strokeWidth={1.9} />
+                  </span>
+                  <span className="text-[13.5px] font-semibold leading-snug text-[#1A1918]">
+                    {card.label}
+                  </span>
+                </motion.button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* 4 Clickable Tiles (2x2 on mobile, 4-column row on desktop) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {GOAL_TILES.map((tile) => {
-            const Icon = tile.icon;
-            const isSelected = tile.id === selectedId;
-            return (
-              <motion.button
-                key={tile.id}
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSelectedId(tile.id)}
-                className={`relative text-left rounded-2xl p-4 sm:p-5 border transition-colors cursor-pointer flex flex-col justify-between gap-3.5 min-h-[116px] ${
-                  isSelected
-                    ? "bg-[#F4E5E8] text-[#1E1D1B] border-[#E5C9CE]"
-                    : "bg-[#F7F4EF] text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE] hover:bg-[#EFECE6]/60"
-                }`}
-              >
-                <div className="w-10 h-10 rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#B5485D] flex items-center justify-center shrink-0">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <span className="font-heading text-sm sm:text-base font-bold leading-snug">
-                  {tile.label}
-                </span>
-              </motion.button>
-            );
-          })}
-        </div>
-
-        {/* Interactive 3-Column Result Summary Card */}
+        {/* Smooth 1-Line Check / Solution Strip */}
         <AnimatePresence mode="wait">
           <motion.div
             key={active.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl bg-[#EFECE6] border border-[#DCD6CC] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-xl bg-[#F1ECE4] border border-[#D8D1C7] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center"
           >
-            <div className="lg:col-span-4 space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B5485D]">
+            <div className="lg:col-span-4 space-y-1">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8E2430]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>What we check</span>
               </span>
-              <p className="text-sm text-[#1E1D1B]/90 leading-relaxed">
+              <p className="text-[13.5px] text-[#1A1918]/90 leading-relaxed">
                 {active.whatWeCheck}
               </p>
             </div>
 
-            <div className="lg:col-span-4 space-y-1.5 lg:border-l lg:border-[#DCD6CC] lg:pl-6">
-              <span className="block text-xs font-semibold text-[#1E1D1B]">
+            <div className="lg:col-span-4 space-y-1 lg:border-l lg:border-[#D8D1C7] lg:pl-6">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1A1918]">
                 How we solve it
               </span>
-              <p className="text-sm text-[#5C5852] leading-relaxed">
-                {active.howWeSolve}
-              </p>
+              <p className="text-[13.5px] text-[#595550] leading-relaxed">{active.howWeSolve}</p>
             </div>
 
             <div className="lg:col-span-4 flex lg:justify-end">
               <motion.button
                 type="button"
-                whileHover={{ y: -2 }}
+                whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onSelectGoal(active.passGoal)}
-                className="w-full lg:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-6 py-3 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
-                <span>Book a 1-on-1 Check for This</span>
+                <span>Evaluate This 1-on-1</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </motion.button>
             </div>

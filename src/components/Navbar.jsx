@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { BRAND } from "../data/dhwajamData";
 
 const NAV_LINKS = [
   { id: "about", label: "About & Philosophy", href: "#about" },
   { id: "programs", label: "Programs", href: "#programs" },
-  { id: "system", label: "Training System", href: "#system" },
-  { id: "founder", label: "Founder & Trainers", href: "#founder" },
-  { id: "location", label: "Vision & Location", href: "#location" },
+  { id: "system", label: "5-Step System", href: "#system" },
+  { id: "founder", label: "Coaching Team", href: "#founder" },
+  { id: "location", label: "Location & FAQ", href: "#location" },
 ];
 
 export default function Navbar({ onBookSession }) {
@@ -21,14 +20,10 @@ export default function Navbar({ onBookSession }) {
     restDelta: 0.001,
   });
 
-  // Active section scroll spy for animated navbar highlight pill
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return undefined;
     const sectionIds = ["about", "programs", "system", "founder", "vision", "location"];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
+    const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (elements.length === 0) return undefined;
 
     const observer = new IntersectionObserver(
@@ -55,57 +50,52 @@ export default function Navbar({ onBookSession }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F7F4EF]/90 backdrop-blur-md border-b border-[#DCD6CC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        {/* Left: Emblem + DHWAJAM */}
-        <a href="#top" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#DCD6CC] p-1 flex items-center justify-center">
-            <img src={BRAND.logo} alt="Dhwajam" className="w-full h-full object-contain" />
-          </div>
-          <div className="leading-tight">
-            <span className="block font-heading text-base sm:text-lg font-bold tracking-[0.12em] text-[#1E1D1B]">
-              {BRAND.name}
-            </span>
-            <span className="block text-[10px] sm:text-[11px] font-medium text-[#5C5852]">
-              {BRAND.subtitle}
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 w-full bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#D8D1C7]">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Brand Wordmark */}
+        <a href="#top" className="flex flex-col leading-none shrink-0">
+          <span className="font-display text-[28px] sm:text-[30px] font-bold tracking-[0.02em] text-[#1A1918] uppercase">
+            DHWAJAM
+          </span>
+          <span className="mt-0.5 text-[9.5px] sm:text-[10px] font-semibold tracking-[0.14em] text-[#595550] uppercase">
+            Strength &amp; Conditioning Centre &bull; Hyderabad
+          </span>
         </a>
 
-        {/* Center Links (Desktop) with Animated Active Section Pill */}
-        <nav className="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
+        {/* Center: Clean Single-Line Links (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main Navigation">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
-                  isActive ? "text-[#1E1D1B] font-semibold" : "text-[#5C5852] hover:text-[#1E1D1B]"
-                }`}
+                className={`relative py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap ${isActive ? "text-[#8E2430] font-semibold" : "text-[#595550] hover:text-[#1A1918]"
+                  }`}
               >
+                {link.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-active-pill"
+                    layoutId="nav-active-underline"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#F4E5E8] border border-[#E5C9CE]"
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#8E2430]"
                   />
                 )}
-                <span className="relative z-10">{link.label}</span>
               </a>
             );
           })}
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-2.5 shrink-0">
           <motion.button
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={() => onBookSession()}
-            className="hidden sm:inline-flex items-center justify-center min-h-[40px] rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+            className="hidden sm:inline-flex items-center justify-center gap-1.5 h-[42px] rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
-            Book 1-on-1
+            <span>Book 1-on-1 Session</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </motion.button>
 
           <motion.button
@@ -114,14 +104,14 @@ export default function Navbar({ onBookSession }) {
             onClick={() => setMobileOpen((p) => !p)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl bg-white border border-[#DCD6CC] text-[#1E1D1B] cursor-pointer"
+            className="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-md bg-[#F7F4EF] border border-[#D8D1C7] text-[#1A1918] cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </motion.button>
         </div>
       </div>
 
-      {/* Crisp Full-Width Bone Dropdown Sheet (< lg) */}
+      {/* Full-Width Mobile Navigation Drawer (< lg) */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -130,7 +120,7 @@ export default function Navbar({ onBookSession }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#1E1D1B]/30 backdrop-blur-[2px]"
+              className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-[#1A1918]/30 backdrop-blur-[2px]"
             />
 
             <motion.div
@@ -138,7 +128,7 @@ export default function Navbar({ onBookSession }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="lg:hidden fixed inset-x-0 top-16 z-50 bg-[#F7F4EF]/98 backdrop-blur-md border-b border-[#DCD6CC] px-4 py-5 space-y-4"
+              className="lg:hidden fixed inset-x-0 top-[72px] z-50 bg-[#F7F4EF]/98 backdrop-blur-md border-b border-[#D8D1C7] px-5 py-5 space-y-4"
             >
               <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
                 {NAV_LINKS.map((link) => (
@@ -147,15 +137,15 @@ export default function Navbar({ onBookSession }) {
                     type="button"
                     whileTap={{ scale: 0.98 }}
                     onClick={() => handleMobileNavClick(link.href)}
-                    className="w-full py-3.5 px-4 rounded-xl text-left text-base font-medium text-[#1E1D1B] hover:bg-[#EFECE6] active:bg-[#EFECE6] transition-colors flex items-center justify-between cursor-pointer"
+                    className="w-full py-3.5 px-3 rounded-lg text-left text-[15px] font-medium text-[#1A1918] hover:bg-[#F1ECE4] active:bg-[#F1ECE4] transition-colors flex items-center justify-between cursor-pointer"
                   >
                     <span>{link.label}</span>
-                    <ArrowRight className="w-4 h-4 text-[#B5485D]" />
+                    <ArrowRight className="w-4 h-4 text-[#8E2430]" />
                   </motion.button>
                 ))}
               </nav>
 
-              <div className="pt-3 border-t border-[#DCD6CC]">
+              <div className="pt-3 border-t border-[#D8D1C7]">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.98 }}
@@ -163,7 +153,7 @@ export default function Navbar({ onBookSession }) {
                     setMobileOpen(false);
                     onBookSession();
                   }}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-5 py-3 text-sm font-bold cursor-pointer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-sm font-semibold cursor-pointer"
                 >
                   <span>Book 1-on-1 Session</span>
                   <ArrowRight className="w-4 h-4" />
@@ -174,11 +164,11 @@ export default function Navbar({ onBookSession }) {
         )}
       </AnimatePresence>
 
-      {/* Global 2px Reading Progress Bar */}
+      {/* Subtle Reading Progress Bar */}
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="h-[2px] w-full origin-left bg-[#B5485D]"
+        className="h-[2px] w-full origin-left bg-[#8E2430]"
       />
     </header>
   );

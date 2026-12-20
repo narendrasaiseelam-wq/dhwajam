@@ -138,16 +138,16 @@ export default function Programs({ onRequestPass }) {
   return (
     <section
       id="programs"
-      className="bg-[#EFECE6] border-b border-[#DCD6CC] py-16 sm:py-24 scroll-mt-20"
+      className="bg-[#F1ECE4] border-b border-[#D8D1C7] py-16 sm:py-24 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         {/* Clean Modern Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918]">
               Our 5 training programs
             </h2>
-            <p className="mt-2.5 text-base text-[#5C5852] leading-relaxed">
+            <p className="mt-2.5 text-base text-[#595550] leading-relaxed">
               Every program starts with a personal baseline check and adapts to your goals and
               daily schedule.
             </p>
@@ -164,8 +164,8 @@ export default function Programs({ onRequestPass }) {
                   onClick={() => handleSelectFilter(tab.id)}
                   className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                     isActive
-                      ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
-                      : "bg-[#F7F4EF] text-[#5C5852] border-[#DCD6CC] hover:border-[#E5C9CE] hover:text-[#1E1D1B]"
+                      ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
+                      : "bg-[#F7F4EF] text-[#595550] border-[#D8D1C7] hover:border-[#D8D1C7] hover:text-[#1A1918]"
                   }`}
                 >
                   {tab.label}
@@ -201,9 +201,9 @@ export default function Programs({ onRequestPass }) {
                   isFilteredSingle
                     ? "w-full"
                     : "w-[84vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
-                } rounded-2xl overflow-hidden bg-[#F7F4EF] border border-[#DCD6CC] hover:border-[#E5C9CE] transition-colors flex flex-col`}
+                } rounded-2xl overflow-hidden bg-[#F7F4EF] border border-[#D8D1C7] hover:border-[#D8D1C7] transition-colors flex flex-col`}
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#EFECE6]">
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F1ECE4]">
                   <img
                     src={card.image}
                     alt={card.imageAlt}
@@ -215,13 +215,13 @@ export default function Programs({ onRequestPass }) {
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
                   <div className="space-y-3">
                     <div>
-                      <span className="inline-block rounded-full bg-[#F4E5E8] border border-[#E5C9CE] px-2.5 py-0.5 text-[11px] font-semibold text-[#913548]">
+                      <span className="inline-block rounded-full bg-[#F6E9EB] border border-[#D8D1C7] px-2.5 py-0.5 text-[11px] font-semibold text-[#701B25]">
                         {card.category}
                       </span>
-                      <h3 className="mt-2 font-heading text-lg font-bold text-[#1E1D1B] leading-snug">
+                      <h3 className="mt-2 font-heading text-lg font-bold text-[#1A1918] leading-snug">
                         {card.title}
                       </h3>
-                      <p className="mt-1.5 text-sm text-[#5C5852] leading-relaxed">
+                      <p className="mt-1.5 text-sm text-[#595550] leading-relaxed">
                         {card.description}
                       </p>
                     </div>
@@ -230,9 +230,9 @@ export default function Programs({ onRequestPass }) {
                       {card.checklist.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2 text-xs sm:text-sm text-[#1E1D1B]/85 leading-snug"
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#1A1918]/85 leading-snug"
                         >
-                          <Check className="w-4 h-4 text-[#B5485D] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#8E2430] shrink-0 mt-0.5" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -242,7 +242,7 @@ export default function Programs({ onRequestPass }) {
                   <button
                     type="button"
                     onClick={() => onRequestPass(card.passGoal)}
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span>Book 1-on-1 Session</span>
                     <ArrowRight className="w-4 h-4" />
@@ -263,7 +263,7 @@ export default function Programs({ onRequestPass }) {
                 aria-label={`View ${c.title}`}
                 onClick={() => scrollToSlide(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  mobileSlideIdx === idx ? "w-6 bg-[#B5485D]" : "w-2 bg-[#DCD6CC]"
+                  mobileSlideIdx === idx ? "w-6 bg-[#8E2430]" : "w-2 bg-[#D8D1C7]"
                 }`}
               />
             ))}

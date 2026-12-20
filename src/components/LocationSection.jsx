@@ -118,7 +118,7 @@ export default function LocationSection() {
   return (
     <section
       id="location"
-      className="bg-[#EFECE6] border-b border-[#DCD6CC] py-16 sm:py-24 scroll-mt-20"
+      className="bg-[#F1ECE4] border-b border-[#D8D1C7] py-16 sm:py-24 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         {/* Location & Full-Bleed Map Card */}
@@ -127,30 +127,30 @@ export default function LocationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.45 }}
-          className="rounded-3xl overflow-hidden border border-[#DCD6CC] bg-white grid grid-cols-1 lg:grid-cols-12"
+          className="rounded-3xl overflow-hidden border border-[#D8D1C7] bg-white grid grid-cols-1 lg:grid-cols-12"
         >
           {/* Left Column: Visit Dhwajam */}
           <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div>
-                <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B] leading-tight">
+                <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918] leading-tight">
                   Train inside nature at Botanical Garden.
                 </h2>
-                <p className="mt-2 text-sm sm:text-base text-[#5C5852]">
+                <p className="mt-2 text-sm sm:text-base text-[#595550]">
                   Founded in 2024 • Personal 1-on-1 sessions in Kondapur, Hyderabad.
                 </p>
               </div>
 
               <div className="space-y-4">
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#B5485D] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#F6E9EB] border border-[#D8D1C7] text-[#8E2430] flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#5C5852]">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-[#595550]">
                       Address
                     </span>
-                    <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#1E1D1B] leading-snug">
+                    <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#1A1918] leading-snug">
                       Inside Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Gachibowli,
                       Hyderabad
                     </p>
@@ -158,24 +158,24 @@ export default function LocationSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#B5485D] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#F6E9EB] border border-[#D8D1C7] text-[#8E2430] flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#5C5852]">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-[#595550]">
                       Contact Numbers
                     </span>
-                    <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#1E1D1B]">
+                    <p className="mt-0.5 text-sm sm:text-base font-semibold text-[#1A1918]">
                       <a
                         href={`tel:${BRAND.mobileDisplay}`}
-                        className="hover:text-[#B5485D] transition-colors"
+                        className="hover:text-[#8E2430] transition-colors"
                       >
                         Mobile: {BRAND.mobileDisplay}
                       </a>
-                      <span className="mx-2 text-[#5C5852]">|</span>
+                      <span className="mx-2 text-[#595550]">|</span>
                       <a
                         href={`tel:${BRAND.landlineDisplay}`}
-                        className="hover:text-[#B5485D] transition-colors"
+                        className="hover:text-[#8E2430] transition-colors"
                       >
                         Landline: {BRAND.landlineDisplay}
                       </a>
@@ -184,14 +184,14 @@ export default function LocationSection() {
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-full bg-[#F4E5E8] border border-[#E5C9CE] text-[#B5485D] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#F6E9EB] border border-[#D8D1C7] text-[#8E2430] flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="block text-xs font-bold uppercase tracking-wider text-[#5C5852]">
+                    <span className="block text-xs font-bold uppercase tracking-wider text-[#595550]">
                       Session Timings
                     </span>
-                    <p className="mt-0.5 text-sm text-[#5C5852]">
+                    <p className="mt-0.5 text-sm text-[#595550]">
                       Session timings are shared personally on 1-on-1 enquiry.
                     </p>
                   </div>
@@ -204,7 +204,7 @@ export default function LocationSection() {
                 href={BRAND.mapsDirectUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-7 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5"
+                className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-7 py-3.5 text-sm font-semibold transition-all hover:-translate-y-0.5"
               >
                 <span>Open Directions in Google Maps</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export default function LocationSection() {
           </div>
 
           {/* Right Column: Full-Bleed Edge-to-Edge Interactive Google Map */}
-          <div className="lg:col-span-7 relative w-full h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[440px] bg-[#EFECE6] overflow-hidden border-t lg:border-t-0 lg:border-l border-[#DCD6CC]">
+          <div className="lg:col-span-7 relative w-full h-[280px] sm:h-[340px] lg:h-auto lg:min-h-[440px] bg-[#F1ECE4] overflow-hidden border-t lg:border-t-0 lg:border-l border-[#D8D1C7]">
             <iframe
               title="Sri Kotla Vijayabhaskara Reddy Botanical Garden, Kondapur, Hyderabad"
               src={BRAND.mapsEmbedUrl}
@@ -232,14 +232,14 @@ export default function LocationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.45 }}
-          className="rounded-3xl bg-[#F7F4EF] border border-[#DCD6CC] p-6 sm:p-8 lg:p-10 space-y-6"
+          className="rounded-3xl bg-[#F7F4EF] border border-[#D8D1C7] p-6 sm:p-8 lg:p-10 space-y-6"
         >
           <div className="space-y-4">
             <div className="max-w-xl">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1A1918]">
                 Quick answers before your first visit
               </h3>
-              <p className="mt-1.5 text-sm sm:text-base text-[#5C5852]">
+              <p className="mt-1.5 text-sm sm:text-base text-[#595550]">
                 Search common questions below or message Coach Raju directly on WhatsApp.
               </p>
             </div>
@@ -247,21 +247,21 @@ export default function LocationSection() {
             {/* Instant Search Bar + Category Filter Pills */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="relative w-full lg:max-w-md">
-                <Search className="w-4 h-4 text-[#5C5852] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#595550] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search questions (e.g., timings, back pain, beginner, online)..."
                   aria-label="Search frequently asked questions"
-                  className="w-full min-h-[44px] rounded-full bg-white border border-[#DCD6CC] focus:border-[#B5485D] focus:outline-none pl-10 pr-10 py-2.5 text-sm text-[#1E1D1B] placeholder:text-[#5C5852]"
+                  className="w-full min-h-[44px] rounded-full bg-white border border-[#D8D1C7] focus:border-[#8E2430] focus:outline-none pl-10 pr-10 py-2.5 text-sm text-[#1A1918] placeholder:text-[#595550]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#F4E5E8] flex items-center justify-center text-[#913548] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#F6E9EB] flex items-center justify-center text-[#701B25] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -279,8 +279,8 @@ export default function LocationSection() {
                       onClick={() => handleCategoryChange(cat)}
                       className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                         isActive
-                          ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
-                          : "bg-white text-[#5C5852] border-[#DCD6CC] hover:border-[#E5C9CE] hover:text-[#1E1D1B]"
+                          ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
+                          : "bg-white text-[#595550] border-[#D8D1C7] hover:border-[#D8D1C7] hover:text-[#1A1918]"
                       }`}
                     >
                       {cat}
@@ -293,7 +293,7 @@ export default function LocationSection() {
 
           {/* Accordion List */}
           {visibleFaqs.length > 0 ? (
-            <div className="divide-y divide-[#DCD6CC]">
+            <div className="divide-y divide-[#D8D1C7]">
               {visibleFaqs.map((item) => {
                 const isOpen = openFaqId === item.id;
                 return (
@@ -305,11 +305,11 @@ export default function LocationSection() {
                       aria-expanded={isOpen}
                       className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
                     >
-                      <span className="font-heading text-sm sm:text-base font-bold text-[#1E1D1B] group-hover:text-[#B5485D] transition-colors">
+                      <span className="font-heading text-sm sm:text-base font-bold text-[#1A1918] group-hover:text-[#8E2430] transition-colors">
                         {item.q}
                       </span>
                       <ChevronDown
-                        className={`w-4 h-4 text-[#B5485D] shrink-0 transition-transform duration-300 ${
+                        className={`w-4 h-4 text-[#8E2430] shrink-0 transition-transform duration-300 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                       />
@@ -324,7 +324,7 @@ export default function LocationSection() {
                           transition={{ duration: 0.24 }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-2 pb-1 text-sm text-[#5C5852] leading-relaxed max-w-4xl">
+                          <p className="pt-2 pb-1 text-sm text-[#595550] leading-relaxed max-w-4xl">
                             {item.a}
                           </p>
                         </motion.div>
@@ -335,11 +335,11 @@ export default function LocationSection() {
               })}
             </div>
           ) : (
-            <div className="rounded-2xl bg-white border border-[#DCD6CC] p-5 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1E1D1B]">
+            <div className="rounded-2xl bg-white border border-[#D8D1C7] p-5 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#1A1918]">
                 No matching FAQ found for &ldquo;{searchQuery}&rdquo;.
               </p>
-              <p className="text-xs text-[#5C5852]">
+              <p className="text-xs text-[#595550]">
                 Type your question in the box below and send it straight to Coach Raju on WhatsApp.
               </p>
             </div>
@@ -348,13 +348,13 @@ export default function LocationSection() {
           {/* Interactive "Ask a Custom Question on WhatsApp" Card */}
           <form
             onSubmit={handleSendCustomQuestion}
-            className="rounded-2xl bg-white border border-[#DCD6CC] p-5 sm:p-7 space-y-4"
+            className="rounded-2xl bg-white border border-[#D8D1C7] p-5 sm:p-7 space-y-4"
           >
             <div className="space-y-1">
-              <h4 className="font-heading text-lg font-bold text-[#1E1D1B]">
+              <h4 className="font-heading text-lg font-bold text-[#1A1918]">
                 Ask Coach Raju Directly on WhatsApp
               </h4>
-              <p className="text-xs sm:text-sm text-[#5C5852]">
+              <p className="text-xs sm:text-sm text-[#595550]">
                 Have a specific question not listed above? Pick a topic, type your question, and send
                 it directly to Coach Lomada Raju ({BRAND.mobileDisplay}).
               </p>
@@ -372,8 +372,8 @@ export default function LocationSection() {
                     onClick={() => setSelectedTopic(topic)}
                     className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
-                        : "bg-[#F7F4EF] text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE]"
+                        ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
+                        : "bg-[#F7F4EF] text-[#1A1918] border-[#D8D1C7] hover:border-[#D8D1C7]"
                     }`}
                   >
                     {topic}
@@ -393,22 +393,22 @@ export default function LocationSection() {
                 value={customQuestion}
                 onChange={(e) => setCustomQuestion(e.target.value)}
                 placeholder="Type your question about programs, timings, or your fitness goals..."
-                className="w-full rounded-2xl bg-[#F7F4EF] border border-[#DCD6CC] focus:border-[#B5485D] focus:outline-none px-4 py-3 text-sm text-[#1E1D1B] placeholder:text-[#5C5852]"
+                className="w-full rounded-2xl bg-[#F7F4EF] border border-[#D8D1C7] focus:border-[#8E2430] focus:outline-none px-4 py-3 text-sm text-[#1A1918] placeholder:text-[#595550]"
               />
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <span className="text-xs text-[#5C5852]">
-                Selected topic: <strong className="text-[#1E1D1B]">{selectedTopic}</strong>
+              <span className="text-xs text-[#595550]">
+                Selected topic: <strong className="text-[#1A1918]">{selectedTopic}</strong>
               </span>
 
               <motion.button
                 type="submit"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-6 py-3 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-6 py-3 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 text-[#F4E5E8]" />
+                <MessageCircle className="w-4 h-4 text-[#F6E9EB]" />
                 <span>Send Question on WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>

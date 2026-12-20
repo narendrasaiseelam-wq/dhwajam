@@ -44,7 +44,7 @@ export default function MobileStickyBar({ onBookSession }) {
         opacity: isVisible ? 1 : 0,
       }}
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-      className={`md:hidden fixed bottom-4 inset-x-4 z-40 bg-[#F7F4EF]/94 backdrop-blur-md border border-[#DCD6CC] rounded-full p-1.5 flex items-center gap-2 ${
+      className={`md:hidden fixed bottom-4 inset-x-4 z-40 bg-[#F7F4EF]/94 backdrop-blur-md border border-[#D8D1C7] rounded-full p-1.5 flex items-center gap-2 ${
         isVisible ? "pointer-events-auto" : "pointer-events-none"
       }`}
     >
@@ -52,7 +52,7 @@ export default function MobileStickyBar({ onBookSession }) {
         type="button"
         whileTap={{ scale: 0.98 }}
         onClick={() => onBookSession()}
-        className="flex-1 min-h-[44px] bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+        className="flex-1 min-h-[44px] bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
       >
         <span>Book 1-on-1</span>
         <ArrowRight className="w-4 h-4" />
@@ -63,9 +63,9 @@ export default function MobileStickyBar({ onBookSession }) {
         target="_blank"
         rel="noopener noreferrer"
         whileTap={{ scale: 0.98 }}
-        className="min-h-[44px] bg-[#EFECE6] hover:bg-[#F4E5E8] text-[#1E1D1B] border border-[#DCD6CC] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+        className="min-h-[44px] bg-[#F1ECE4] hover:bg-[#F6E9EB] text-[#1A1918] border border-[#D8D1C7] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
       >
-        <MessageCircle className="w-4 h-4 text-[#B5485D]" />
+        <MessageCircle className="w-4 h-4 text-[#8E2430]" />
         <span>WhatsApp</span>
       </motion.a>
     </motion.div>

@@ -19,14 +19,14 @@ export default function GymVsDhwajam({ onBookSession }) {
   return (
     <section
       id="comparison"
-      className="bg-[#F7F4EF] border-b border-[#DCD6CC] py-14 sm:py-20 scroll-mt-20"
+      className="bg-[#F7F4EF] border-b border-[#D8D1C7] py-14 sm:py-20 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918]">
             Why open-air 1-on-1 beats a crowded gym floor.
           </h2>
-          <p className="mt-2 text-base text-[#5C5852] leading-relaxed">
+          <p className="mt-2 text-base text-[#595550] leading-relaxed">
             No loud music, no guesswork, no sharing a trainer with ten people.
           </p>
         </div>
@@ -38,11 +38,11 @@ export default function GymVsDhwajam({ onBookSession }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="rounded-2xl bg-[#EFECE6] border border-[#DCD6CC] p-6 sm:p-8 flex flex-col justify-between gap-6"
+            className="rounded-2xl bg-[#F1ECE4] border border-[#D8D1C7] p-6 sm:p-8 flex flex-col justify-between gap-6"
           >
             <div className="space-y-5">
-              <div className="pb-4 border-b border-[#DCD6CC]">
-                <span className="font-heading text-lg font-bold text-[#1E1D1B]/80">
+              <div className="pb-4 border-b border-[#D8D1C7]">
+                <span className="font-heading text-lg font-bold text-[#1A1918]/80">
                   Typical Indoor Gym
                 </span>
               </div>
@@ -51,9 +51,9 @@ export default function GymVsDhwajam({ onBookSession }) {
                 {INDOOR_GYM_POINTS.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-3 text-sm sm:text-[15px] text-[#5C5852] leading-relaxed"
+                    className="flex items-start gap-3 text-sm sm:text-[15px] text-[#595550] leading-relaxed"
                   >
-                    <MinusCircle className="w-4 h-4 text-[#5C5852]/70 shrink-0 mt-1" />
+                    <MinusCircle className="w-4 h-4 text-[#595550]/70 shrink-0 mt-1" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -74,7 +74,7 @@ export default function GymVsDhwajam({ onBookSession }) {
                 <span className="font-heading text-lg font-bold text-[#F7F4EF]">
                   Dhwajam • Botanical Garden
                 </span>
-                <span className="rounded-full bg-[#B5485D]/20 border border-[#B5485D]/50 px-3 py-0.5 text-[11px] font-semibold text-[#F4E5E8]">
+                <span className="rounded-full bg-[#8E2430]/20 border border-[#8E2430]/50 px-3 py-0.5 text-[11px] font-semibold text-[#F6E9EB]">
                   1-on-1 Sanctuary
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function GymVsDhwajam({ onBookSession }) {
                     key={point}
                     className="flex items-start gap-3 text-sm sm:text-[15px] text-[#F7F4EF]/90 leading-relaxed"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#B5485D] shrink-0 mt-1" />
+                    <CheckCircle2 className="w-4 h-4 text-[#8E2430] shrink-0 mt-1" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -98,10 +98,10 @@ export default function GymVsDhwajam({ onBookSession }) {
                 whileHover={{ x: 2 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onBookSession()}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#F4E5E8] hover:text-[#B5485D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#F6E9EB] hover:text-[#8E2430] transition-colors cursor-pointer"
               >
                 <span>Book Your 1-on-1 Session</span>
-                <ArrowRight className="w-4 h-4 text-[#B5485D]" />
+                <ArrowRight className="w-4 h-4 text-[#8E2430]" />
               </motion.button>
             </div>
           </motion.div>

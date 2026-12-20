@@ -1,484 +1,230 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, CheckCircle2, MapPin, X } from "lucide-react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
-const HEADLINE_PHRASES = [
-  {
-    id: "everyday",
-    text: "Everyday Strength.",
-    chip: "Everyday Strength",
-    pinId: "mobility",
-  },
-  {
-    id: "athletes",
-    text: "Competitive Athletes.",
-    chip: "Competitive Athletes",
-    pinId: "strength",
-  },
-  {
-    id: "pain-free",
-    text: "Pain-Free Movement.",
-    chip: "Pain-Free Movement",
-    pinId: "yoga",
-  },
-  {
-    id: "youth",
-    text: "Youth & Fitness.",
-    chip: "Youth & Fitness",
-    pinId: "strength",
-  },
-];
-
-const GARDEN_PINS = [
+const FOCUS_PILLS = [
   {
     id: "mobility",
     label: "Pain-Free Mobility",
-    desktopPos: "lg:top-10 lg:left-8",
-    summary:
-      "Gentle posture checks, back and neck relief, and daily joint mobility tailored to stiff muscles.",
+    calloutHint: "Joint Mobility & Fascial Release",
+    hotspot: { left: "48.5%", top: "50%" },
+    badgeBox: { left: "10%", top: "52%", width: "17%", height: "11%" },
   },
   {
-    id: "yoga",
-    label: "Sports Yoga & Breath",
-    desktopPos: "lg:top-24 lg:right-6",
-    summary:
-      "Guided breathing and flexibility sessions under the trees for calmer focus, balance, and faster recovery.",
+    id: "performance",
+    label: "Athletic Performance",
+    calloutHint: "Active Muscle Engagement",
+    hotspot: { left: "63%", top: "51.5%" },
+    badgeBox: { left: "71%", top: "40.5%", width: "17%", height: "11.5%" },
   },
   {
-    id: "strength",
-    label: "Strength & Agility",
-    desktopPos: "lg:bottom-12 lg:right-8",
-    summary:
-      "Progressive bodyweight, kettlebell, and agility coaching built safely around your fitness level.",
+    id: "injury",
+    label: "Injury Prevention",
+    calloutHint: "Skeletal Alignment Axis",
+    hotspot: { left: "58.2%", top: "38.5%" },
+    badgeBox: { left: "67%", top: "20.5%", width: "17%", height: "11.5%" },
+  },
+  {
+    id: "resilience",
+    label: "Daily Resilience",
+    calloutHint: "Balanced Core Anchor",
+    hotspot: { left: "55.8%", top: "54%" },
+    badgeBox: { left: "70%", top: "59.5%", width: "15.5%", height: "11%" },
   },
 ];
 
-const CROSSFADE_SECONDS = 1.2;
-
-function DualLayerSanctuaryVideo() {
-  const [videoReady, setVideoReady] = useState(false);
-  const videoARef = useRef(null);
-  const videoBRef = useRef(null);
-  const snapshotCanvasRef = useRef(null);
-
-  useEffect(() => {
-    const vidA = videoARef.current;
-    const vidB = videoBRef.current;
-    if (!vidA || !vidB) return;
-
-    let cancelled = false;
-    let rafId = null;
-    let active = vidA;
-    let standby = vidB;
-    let fading = false;
-    let capturedSnapshot = false;
-
-    const captureFirstFrame = () => {
-      if (capturedSnapshot || !vidA.videoWidth || !vidA.videoHeight) return;
-      const canvas = snapshotCanvasRef.current;
-      if (!canvas) return;
-      canvas.width = vidA.videoWidth;
-      canvas.height = vidA.videoHeight;
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        ctx.drawImage(vidA, 0, 0, canvas.width, canvas.height);
-        capturedSnapshot = true;
-      }
-      setVideoReady(true);
-    };
-
-    const configureInitialLayers = () => {
-      active.style.zIndex = "2";
-      active.style.opacity = "1";
-      standby.style.zIndex = "1";
-      standby.style.opacity = "1";
-      active.playbackRate = 1;
-      standby.playbackRate = 1;
-      active.play().catch(() => {});
-    };
-
-    const completeSwap = () => {
-      const oldActive = active;
-      active = standby;
-      standby = oldActive;
-      fading = false;
-
-      active.style.zIndex = "2";
-      active.style.opacity = "1";
-
-      standby.style.zIndex = "1";
-      standby.pause();
-      standby.currentTime = 0;
-      standby.style.opacity = "1";
-    };
-
-    const tick = () => {
-      if (cancelled) return;
-
-      const duration = active.duration;
-      if (Number.isFinite(duration) && duration > CROSSFADE_SECONDS + 0.2) {
-        const remaining = duration - active.currentTime;
-
-        if (!fading && remaining <= CROSSFADE_SECONDS) {
-          fading = true;
-          standby.currentTime = 0;
-          standby.style.opacity = "1";
-          standby.style.zIndex = "1";
-          standby.play().catch(() => {});
-        }
-
-        if (fading) {
-          const nextOpacity = Math.max(0, Math.min(1, remaining / CROSSFADE_SECONDS));
-          active.style.opacity = String(nextOpacity);
-
-          if (remaining <= 0.05 || active.ended) {
-            completeSwap();
-          }
-        }
-      }
-
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const onEndedFallback = () => {
-      if (cancelled) return;
-      if (!fading) {
-        standby.currentTime = 0;
-        standby.play().catch(() => {});
-      }
-      completeSwap();
-    };
-
-    configureInitialLayers();
-    if (vidA.readyState >= 2) {
-      window.requestAnimationFrame(captureFirstFrame);
-    }
-    vidA.addEventListener("loadeddata", captureFirstFrame);
-    vidA.addEventListener("playing", captureFirstFrame);
-    vidA.addEventListener("ended", onEndedFallback);
-    vidB.addEventListener("ended", onEndedFallback);
-    rafId = window.requestAnimationFrame(tick);
-
-    return () => {
-      cancelled = true;
-      if (rafId) window.cancelAnimationFrame(rafId);
-      vidA.removeEventListener("loadeddata", captureFirstFrame);
-      vidA.removeEventListener("playing", captureFirstFrame);
-      vidA.removeEventListener("ended", onEndedFallback);
-      vidB.removeEventListener("ended", onEndedFallback);
-      vidA.pause();
-      vidB.pause();
-    };
-  }, []);
-
-  return (
-    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-[#EFECE6] via-[#F7F4EF] to-[#F4E5E8]/40">
-      <canvas
-        ref={snapshotCanvasRef}
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
-      />
-
-      <div
-        className={`absolute inset-0 w-full h-full transition-opacity duration-300 ${
-          videoReady ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <video
-          ref={videoARef}
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
-        >
-          <source src="/videos/hero-living.mp4" type="video/mp4" />
-        </video>
-
-        <video
-          ref={videoBRef}
-          muted
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover scale-[1.16] origin-top-left"
-        >
-          <source src="/videos/hero-living.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </div>
-  );
-}
-
 export default function Hero({ onBookSession }) {
-  const [activePinId, setActivePinId] = useState(null);
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [activeFocusId, setActiveFocusId] = useState("mobility");
+  const [hoveredFocusId, setHoveredFocusId] = useState(null);
 
-  const heroRef = useRef(null);
-  const activePin = GARDEN_PINS.find((p) => p.id === activePinId) || null;
-  const activePhrase = HEADLINE_PHRASES[phraseIdx] || HEADLINE_PHRASES[0];
+  const highlightedId = hoveredFocusId || activeFocusId;
+  const activeFocus = FOCUS_PILLS.find((f) => f.id === highlightedId) || FOCUS_PILLS[0];
 
-  // Auto-cycle interactive Strength & Conditioning phrase every 2.8s (pauses on hover/tap)
-  useEffect(() => {
-    if (isPaused) return undefined;
-    const timer = window.setInterval(() => {
-      setPhraseIdx((prev) => (prev + 1) % HEADLINE_PHRASES.length);
-    }, 2800);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  // Scroll-linked depth: y parallax 0px -> 60px & subtle scale 1 -> 1.035 (combined ~1.16 -> 1.20)
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const parallaxScale = useTransform(scrollYProgress, [0, 1], [1, 1.035]);
-
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleSelectChip = (idx) => {
-    setIsPaused(true);
-    setPhraseIdx(idx);
-    setActivePinId(HEADLINE_PHRASES[idx].pinId);
+  const scrollToPhilosophy = () => {
+    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
-      ref={heroRef}
       id="top"
-      className="relative w-full bg-[#F7F4EF] border-b border-[#DCD6CC] min-h-[calc(100vh-4rem)] lg:h-[calc(100vh-4rem)] lg:min-h-[680px] flex flex-col justify-between overflow-hidden"
+      className="grid grid-cols-1 lg:grid-cols-2 min-h-[calc(100vh-4.5rem)] w-full bg-[#F7F4EF] border-b border-[#D8D1C7] overflow-hidden"
     >
-      {/* Desktop Full-Height Living Botanical Garden Background with Scroll-Linked Depth */}
-      <div className="hidden md:block absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none">
-        <motion.div
-          style={{ y: parallaxY, scale: parallaxScale }}
-          className="absolute inset-0 w-full h-full origin-top-left"
-        >
-          <DualLayerSanctuaryVideo />
-        </motion.div>
-        <div className="absolute inset-0 h-full z-10 bg-gradient-to-r from-[#F7F4EF] via-[#F7F4EF]/92 via-42% to-transparent to-74%" />
-      </div>
+      {/* Left Column: Solid Warm Bone Editorial Athletic Copy */}
+      <div className="flex flex-col justify-between bg-[#F7F4EF] min-w-0">
+        <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-16 py-10 sm:py-12 lg:py-14">
+          <div className="max-w-[590px] space-y-6">
+            {/* Small Bordered Eyebrow Pill */}
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D8D1C7] bg-[#F1ECE4]/80 px-3.5 py-1.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.12em] uppercase text-[#595550]"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#595550] shrink-0" />
+              <span>Athletic Conditioning &bull; Botanical Garden, Hyderabad</span>
+            </motion.div>
 
-      {/* Foreground Content Layer */}
-      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-4 md:pt-10 md:pb-0 w-full flex-1 flex flex-col justify-between gap-5 md:gap-6">
-        {/* Mobile-Only Living Botanical Garden Video Window (< md) */}
-        <div className="md:hidden">
-          <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DCD6CC] bg-[#EFECE6]">
-            <DualLayerSanctuaryVideo />
-            <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#23201E]/55 to-transparent pointer-events-none" />
-            <div className="absolute inset-x-3 bottom-3 z-10 flex justify-center">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F4EF]/92 backdrop-blur-md border border-[#DCD6CC] px-3.5 py-1 text-[11px] font-semibold text-[#1E1D1B]">
-                <MapPin className="w-3 h-3 text-[#B5485D]" />
-                <span>Botanical Garden • Kondapur, Hyderabad</span>
-              </div>
-            </div>
-          </div>
-        </div>
+            {/* Bold Condensed Uppercase H1 */}
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05 }}
+              className="font-display text-[44px] sm:text-[58px] lg:text-[66px] xl:text-[74px] font-bold uppercase leading-[0.95] tracking-[-0.01em] text-[#1A1918]"
+            >
+              <span className="block">Strength &amp; Conditioning</span>
+              <span className="block">Built For The Human Body.</span>
+            </motion.h1>
 
-        <div className="flex-1 flex items-center">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
-            {/* Left Column: Interactive Strength & Conditioning Headline */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="hidden md:inline-flex items-center gap-2 rounded-full bg-[#F7F4EF]/95 border border-[#DCD6CC] px-3.5 py-1.5 text-xs font-medium text-[#1E1D1B]"
-              >
-                <MapPin className="w-3.5 h-3.5 text-[#B5485D] shrink-0" />
-                <span>Botanical Garden • Kondapur, Hyderabad</span>
-              </motion.div>
-
-              {/* Interactive Cycling Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.05 }}
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-                className="font-heading text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] font-bold tracking-[-0.03em] text-[#1E1D1B]"
-              >
-                <span className="block">Strength &amp; Conditioning</span>
-                <span className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
-                  <span>for</span>
-                  <span className="relative inline-block overflow-hidden align-bottom min-h-[1.2em]">
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={activePhrase.id}
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -16 }}
-                        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                        className="inline-block text-[#B5485D] underline decoration-[#E5C9CE] decoration-2 underline-offset-4"
-                      >
-                        {activePhrase.text}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                </span>
-              </motion.h1>
-
-              {/* 4 Subtle Clickable Mini-Chips */}
-              <div
-                className="flex flex-wrap gap-1.5 pt-0.5"
-                onMouseEnter={() => setIsPaused(true)}
-                onMouseLeave={() => setIsPaused(false)}
-              >
-                {HEADLINE_PHRASES.map((phrase, idx) => {
-                  const isActive = idx === phraseIdx;
-                  return (
-                    <motion.button
-                      key={phrase.id}
-                      type="button"
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() => handleSelectChip(idx)}
-                      className={`rounded-full px-3 py-1 text-[11px] font-semibold border transition-colors cursor-pointer ${
-                        isActive
-                          ? "bg-[#F4E5E8] text-[#913548] border-[#E5C9CE]"
-                          : "bg-white/85 text-[#5C5852] border-[#DCD6CC] hover:border-[#E5C9CE] hover:text-[#1E1D1B]"
-                      }`}
-                    >
-                      {phrase.chip}
-                    </motion.button>
-                  );
-                })}
-              </div>
-
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.1 }}
-                className="text-sm sm:text-base lg:text-lg text-[#5C5852] leading-relaxed max-w-xl"
-              >
-                Founded in 2024 by SAI &amp; NIS Patiala certified coach Lomada Raju, Dhwajam is a
-                personal training and sports yoga centre inside Sri Kotla Vijayabhaskara Reddy
-                Botanical Garden&mdash;helping everyday people and athletes build lasting strength,
-                ease body stiffness, and move pain-free.
-              </motion.p>
-
-              {/* Two Clean Action Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.16 }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
-              >
-                <motion.button
-                  type="button"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onBookSession()}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
-                >
-                  <span>Book 1-on-1 Session</span>
-                  <ArrowRight className="w-4 h-4" />
-                </motion.button>
-
-                <motion.button
-                  type="button"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => scrollToSection("about")}
-                  className="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#F7F4EF]/95 hover:bg-[#EFECE6] border border-[#DCD6CC] text-[#1E1D1B] px-6 py-3.5 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
-                >
-                  Explore About &amp; Philosophy
-                </motion.button>
-              </motion.div>
-            </div>
-
-            {/* Desktop Right Column: Interactive Floating Garden Pins & Blush-Ivory Preview Card */}
-            <div className="hidden md:block lg:col-span-6 relative lg:min-h-[380px]">
-              {GARDEN_PINS.map((pin) => {
-                const isOpen = activePinId === pin.id;
-                const isSynced = activePhrase.pinId === pin.id;
+            {/* 4 Interactive Focus Pills */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Training focus selector"
+            >
+              {FOCUS_PILLS.map((pill) => {
+                const isSelected = activeFocusId === pill.id;
                 return (
                   <motion.button
-                    key={pin.id}
+                    key={pill.id}
                     type="button"
-                    whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    onClick={() => setActivePinId(isOpen ? null : pin.id)}
-                    onMouseEnter={() => setActivePinId(pin.id)}
-                    aria-expanded={isOpen}
-                    className={`lg:absolute ${pin.desktopPos} z-10 mr-2 mb-2 lg:m-0 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold backdrop-blur-md border transition-all cursor-pointer ${
-                      isOpen
-                        ? "bg-[#23201E] text-[#F7F4EF] border-[#B5485D]"
-                        : isSynced
-                          ? "bg-[#F4E5E8] text-[#1E1D1B] border-[#E5C9CE]"
-                          : "bg-[#F7F4EF]/90 text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE]"
-                    }`}
-                  >
-                    <span
-                      className={`w-2 h-2 rounded-full shrink-0 ${
-                        isOpen || isSynced ? "bg-[#B5485D]" : "bg-[#1E1D1B]/60"
+                    onClick={() => setActiveFocusId(pill.id)}
+                    onMouseEnter={() => setHoveredFocusId(pill.id)}
+                    onMouseLeave={() => setHoveredFocusId(null)}
+                    aria-pressed={isSelected}
+                    className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] sm:text-[13px] font-medium border transition-colors cursor-pointer whitespace-nowrap ${isSelected
+                      ? "bg-[#8E2430] text-white border-[#8E2430]"
+                      : "bg-transparent text-[#595550] border-[#D8D1C7] hover:border-[#8E2430]/50 hover:text-[#1A1918] hover:bg-[#F1ECE4]"
                       }`}
-                    />
-                    <span>{pin.label}</span>
+                  >
+                    {isSelected && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/90 shrink-0" />
+                    )}
+                    <span>{pill.label}</span>
                   </motion.button>
                 );
               })}
+            </motion.div>
 
-              <AnimatePresence>
-                {activePin && (
-                  <motion.div
-                    key={activePin.id}
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.2 }}
-                    className="mt-3 lg:mt-0 lg:absolute lg:bottom-8 lg:left-8 max-w-xs rounded-2xl bg-[#F7F4EF]/96 backdrop-blur-md border border-[#DCD6CC] p-4 space-y-2.5 z-30"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-heading text-sm font-bold text-[#1E1D1B]">
-                        {activePin.label}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActivePinId(null)}
-                        aria-label="Close focus card"
-                        className="w-6 h-6 rounded-full hover:bg-[#EFECE6] flex items-center justify-center text-[#5C5852] cursor-pointer"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                    <p className="text-xs text-[#5C5852] leading-relaxed">
-                      {activePin.summary}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActivePinId(null);
-                        scrollToSection("programs");
-                      }}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B5485D] hover:text-[#913548] transition-colors cursor-pointer"
-                    >
-                      <span>Explore Program</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            {/* Concise Editorial Intro Copy */}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.14 }}
+              className="text-[15px] sm:text-[16px] text-[#595550] leading-[1.65] max-w-[530px]"
+            >
+              Founded by SAI &amp; NIS Patiala certified coach Lomada Raju. Personal 1-on-1 physical
+              conditioning and sports yoga designed to restore alignment, build functional muscle,
+              and unlock effortless pain-free movement.
+            </motion.p>
+
+            {/* Two Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.18 }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
+            >
+              <motion.button
+                type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => onBookSession()}
+                className="inline-flex items-center justify-center gap-2 bg-[#8E2430] hover:bg-[#701B25] text-white px-6 py-3.5 rounded-md text-[14px] font-semibold transition-colors cursor-pointer"
+              >
+                <span>Book 1-on-1 Session</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={scrollToPhilosophy}
+                className="inline-flex items-center justify-center gap-2 bg-transparent border border-[#D8D1C7] text-[#1A1918] px-6 py-3.5 rounded-md text-[14px] font-medium hover:bg-[#F1ECE4] transition-colors cursor-pointer"
+              >
+                <span>Explore Our Training Philosophy</span>
+                <ArrowRight className="w-4 h-4" />
+              </motion.button>
+            </motion.div>
           </div>
         </div>
 
-        {/* Flush Bottom Heritage Strip */}
-        <div className="relative z-10 pb-4 md:pb-5 pt-3 md:pt-4 border-t border-[#DCD6CC] flex flex-wrap items-center justify-center sm:justify-between gap-2.5 sm:gap-3 text-xs sm:text-sm font-medium text-[#1E1D1B]">
-          {[
-            "Founded 2024 • Botanical Garden, Hyderabad",
-            "SAI & NIS Patiala Certified Coaching",
-            "100% Personal 1-on-1 Guidance",
-          ].map((item) => (
-            <span
-              key={item}
-              className="inline-flex items-center gap-2 rounded-full bg-[#F7F4EF]/85 backdrop-blur-xs px-3 py-1"
+        {/* Full-Width Hairline Heritage Strip along the Bottom */}
+        <div className="border-t border-[#D8D1C7] px-6 md:px-12 lg:px-16 py-4 bg-[#F7F4EF]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] sm:text-[11px] font-semibold tracking-[0.11em] uppercase text-[#595550]">
+            <span>Founded 2024 &bull; Botanical Garden</span>
+            <span className="hidden sm:inline text-[#D8D1C7]">|</span>
+            <span>SAI &amp; NIS Patiala Certified</span>
+            <span className="hidden sm:inline text-[#D8D1C7]">|</span>
+            <span>100% Personal 1-on-1</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Column: Full-Bleed Side-Angle Lunge Alignment Visual (Native Labels Baked In) */}
+      <div className="relative w-full h-[380px] sm:h-[500px] lg:h-full lg:min-h-[calc(100vh-4.5rem)] overflow-hidden lg:border-l border-t lg:border-t-0 border-[#D8D1C7] bg-[#1A1918]">
+        <img
+          src="/media/hero-lunge-alignment.png"
+          alt="Side-angle lunge coaching showing skeletal alignment axis, active muscle engagement, joint mobility, and balanced core anchor inside Botanical Garden wooden pavilion"
+          className="w-full h-full object-cover object-center"
+        />
+
+        {/* Interactive Synced Pulse Markers (Zero Duplicate Text Labels) */}
+        {FOCUS_PILLS.map((pill) => {
+          const isHighlighted = highlightedId === pill.id;
+          return (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setActiveFocusId(pill.id)}
+              onMouseEnter={() => setHoveredFocusId(pill.id)}
+              onMouseLeave={() => setHoveredFocusId(null)}
+              aria-label={`Highlight ${pill.calloutHint}`}
+              style={{ left: pill.hotspot.left, top: pill.hotspot.top }}
+              className="hidden sm:flex absolute -translate-x-1/2 -translate-y-1/2 z-20 items-center justify-center w-9 h-9 rounded-full cursor-pointer"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#B5485D] shrink-0" />
-              <span>{item}</span>
-            </span>
-          ))}
+              {isHighlighted && (
+                <motion.span
+                  layoutId="hero-hotspot-ring"
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: [1, 1.35, 1], opacity: [0.95, 0.35, 0.95] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-full border-2 border-[#8E2430] bg-[#8E2430]/20"
+                />
+              )}
+              <span
+                className={`relative w-2.5 h-2.5 rounded-full border border-white transition-transform duration-200 ${
+                  isHighlighted ? "bg-[#8E2430] scale-125" : "bg-white/60 hover:bg-white"
+                }`}
+              />
+            </button>
+          );
+        })}
+
+        {/* Subtle Synced Highlight Border Over the Active Baked Callout Box */}
+        <motion.div
+          key={activeFocus.id}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.25 }}
+          aria-hidden="true"
+          style={{
+            left: activeFocus.badgeBox.left,
+            top: activeFocus.badgeBox.top,
+            width: activeFocus.badgeBox.width,
+            height: activeFocus.badgeBox.height,
+          }}
+          className="hidden lg:block absolute z-10 rounded-lg border-2 border-[#8E2430]/85 bg-[#8E2430]/10 pointer-events-none"
+        />
+
+        {/* Compact Active Focus Caption (Mobile & Desktop Bottom-Left) */}
+        <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 inline-flex items-center gap-2 rounded-md bg-[#1A1918]/75 backdrop-blur-md border border-white/20 px-3 py-1.5 text-[11px] font-medium text-[#F7F4EF] pointer-events-none">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#8E2430] shrink-0" />
+          <span>{activeFocus.calloutHint}</span>
         </div>
       </div>
     </section>

@@ -171,7 +171,7 @@ export default function TrainingSystem() {
   return (
     <section
       id="system"
-      className="bg-[#EFECE6] border-b border-[#DCD6CC] py-16 sm:py-24 scroll-mt-20"
+      className="bg-[#F1ECE4] border-b border-[#D8D1C7] py-16 sm:py-24 scroll-mt-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -182,10 +182,10 @@ export default function TrainingSystem() {
       >
         {/* Clean Header */}
         <div className="max-w-2xl">
-          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1E1D1B]">
+          <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918]">
             The 5-step training model
           </h2>
-          <p className="mt-2.5 text-base text-[#5C5852] leading-relaxed">
+          <p className="mt-2.5 text-base text-[#595550] leading-relaxed">
             Click any step below—or walk through with Next Step—to explore how Coach Raju builds
             lasting strength and recovery.
           </p>
@@ -197,7 +197,7 @@ export default function TrainingSystem() {
             {/* Static Track Backing */}
             <div
               aria-hidden="true"
-              className="absolute top-7 left-10 right-10 h-[3px] rounded-full bg-[#DCD6CC]"
+              className="absolute top-7 left-10 right-10 h-[3px] rounded-full bg-[#D8D1C7]"
             />
             {/* Spring Animated Muscle Pink Fill */}
             <div
@@ -208,7 +208,7 @@ export default function TrainingSystem() {
                 initial={false}
                 animate={{ width: `${progressPct}%` }}
                 transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                className="h-full bg-[#B5485D]"
+                className="h-full bg-[#8E2430]"
               />
             </div>
 
@@ -237,16 +237,16 @@ export default function TrainingSystem() {
                         <motion.span
                           layoutId="activeStepIndicator"
                           transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                          className="absolute -inset-1.5 rounded-full bg-[#F4E5E8] border border-[#E5C9CE]"
+                          className="absolute -inset-1.5 rounded-full bg-[#F6E9EB] border border-[#D8D1C7]"
                         />
                       )}
                       <span
                         className={`relative z-10 w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold border-2 transition-colors ${
                           isActive
-                            ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
+                            ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
                             : isCompleted
-                              ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
-                              : "bg-[#F7F4EF] text-[#5C5852] border-[#DCD6CC] group-hover:border-[#E5C9CE]"
+                              ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
+                              : "bg-[#F7F4EF] text-[#595550] border-[#D8D1C7] group-hover:border-[#D8D1C7]"
                         }`}
                       >
                         {isCompleted ? <Check className="w-4 h-4" /> : item.step}
@@ -255,10 +255,10 @@ export default function TrainingSystem() {
                     <span
                       className={`mt-3 text-xs sm:text-sm font-semibold transition-colors ${
                         isActive
-                          ? "text-[#1E1D1B] font-bold"
+                          ? "text-[#1A1918] font-bold"
                           : isCompleted
-                            ? "text-[#913548]"
-                            : "text-[#5C5852] group-hover:text-[#1E1D1B]"
+                            ? "text-[#701B25]"
+                            : "text-[#595550] group-hover:text-[#1A1918]"
                       }`}
                     >
                       {item.name}
@@ -278,37 +278,37 @@ export default function TrainingSystem() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 rounded-3xl bg-[#F7F4EF] border border-[#DCD6CC] p-6 sm:p-8 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch"
+            className="mt-7 rounded-3xl bg-[#F7F4EF] border border-[#D8D1C7] p-6 sm:p-8 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch"
           >
             {/* Left Side: Story & Tactile Prev / Next Controls */}
             <div className="lg:col-span-6 flex flex-col justify-between gap-6">
               <div className="space-y-3.5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#F4E5E8] text-[#913548] border border-[#E5C9CE] px-3.5 py-1 text-xs font-semibold">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#F6E9EB] text-[#701B25] border border-[#D8D1C7] px-3.5 py-1 text-xs font-semibold">
                   <span>
                     {current.step}. {current.name}
                   </span>
-                  <span className="text-[#B5485D]">•</span>
-                  <span className="text-[#5C5852]">{current.cadence}</span>
+                  <span className="text-[#8E2430]">•</span>
+                  <span className="text-[#595550]">{current.cadence}</span>
                 </span>
 
-                <h3 className="font-heading text-2xl sm:text-[1.7rem] font-bold text-[#1E1D1B] leading-snug">
+                <h3 className="font-heading text-2xl sm:text-[1.7rem] font-bold text-[#1A1918] leading-snug">
                   {current.title}
                 </h3>
 
-                <p className="text-sm sm:text-base text-[#5C5852] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#595550] leading-relaxed">
                   {current.description}
                 </p>
               </div>
 
               {/* Tactile Prev / Next Navigation */}
-              <div className="pt-4 border-t border-[#DCD6CC] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-[#D8D1C7] flex flex-wrap items-center justify-between gap-3">
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.96 }}
                   onClick={() => selectStep(activeIdx - 1)}
                   disabled={activeIdx === 0}
                   aria-label="Previous step"
-                  className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#EFECE6] border border-[#DCD6CC] px-4 py-2 text-xs sm:text-sm font-semibold text-[#1E1D1B] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#F1ECE4] border border-[#D8D1C7] px-4 py-2 text-xs sm:text-sm font-semibold text-[#1A1918] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span>Previous</span>
@@ -320,7 +320,7 @@ export default function TrainingSystem() {
                     whileHover={{ x: 2 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={() => selectStep(activeIdx + 1)}
-                    className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span>
                       Next: {FIVE_STEPS[activeIdx + 1].step} {FIVE_STEPS[activeIdx + 1].name}
@@ -333,7 +333,7 @@ export default function TrainingSystem() {
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
                     onClick={scrollToBook}
-                    className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#B5485D] hover:bg-[#913548] text-[#F7F4EF] px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                    className="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                   >
                     <span>Start With Step 01 Assessment</span>
                     <ArrowRight className="w-4 h-4" />
@@ -343,14 +343,14 @@ export default function TrainingSystem() {
             </div>
 
             {/* Right Side: Interactive Step Preview Widget (Fascia Blush tint) */}
-            <div className="lg:col-span-6 rounded-2xl bg-[#F4E5E8]/75 border border-[#E5C9CE] p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-6 rounded-2xl bg-[#F6E9EB]/75 border border-[#D8D1C7] p-5 sm:p-6 flex flex-col justify-between gap-4">
               {/* STEP 01 INTERACTIVE WIDGET */}
               {current.step === "01" && (
                 <>
                   <div className="space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#1E1D1B] flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#B5485D]" />
+                      <span className="text-xs font-bold text-[#1A1918] flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-[#8E2430]" />
                         <span>Tap to see what Coach Raju checks</span>
                       </span>
                     </div>
@@ -366,8 +366,8 @@ export default function TrainingSystem() {
                             onClick={() => setAssessCheckId(chk.id)}
                             className={`min-h-[40px] rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                               selected
-                                ? "bg-[#B5485D] text-[#F7F4EF] border-[#B5485D]"
-                                : "bg-[#F7F4EF] text-[#1E1D1B] border-[#DCD6CC] hover:border-[#E5C9CE]"
+                                ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
+                                : "bg-[#F7F4EF] text-[#1A1918] border-[#D8D1C7] hover:border-[#D8D1C7]"
                             }`}
                           >
                             {chk.label}
@@ -383,20 +383,20 @@ export default function TrainingSystem() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.18 }}
-                        className="rounded-xl bg-[#F7F4EF] border border-[#DCD6CC] p-4"
+                        className="rounded-xl bg-[#F7F4EF] border border-[#D8D1C7] p-4"
                       >
-                        <span className="block text-xs font-bold text-[#1E1D1B]">
+                        <span className="block text-xs font-bold text-[#1A1918]">
                           {activeAssessCheck.label}
                         </span>
-                        <p className="mt-1 text-xs sm:text-sm text-[#5C5852] leading-relaxed">
+                        <p className="mt-1 text-xs sm:text-sm text-[#595550] leading-relaxed">
                           {activeAssessCheck.note}
                         </p>
                       </motion.div>
                     </AnimatePresence>
                   </div>
 
-                  <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#F7F4EF] border border-[#E5C9CE] px-3.5 py-1.5 text-xs font-semibold text-[#913548]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#B5485D]" />
+                  <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#F7F4EF] border border-[#D8D1C7] px-3.5 py-1.5 text-xs font-semibold text-[#701B25]">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#8E2430]" />
                     <span>Output: Personal Baseline Notes</span>
                   </div>
                 </>
@@ -405,7 +405,7 @@ export default function TrainingSystem() {
               {/* STEP 02 INTERACTIVE WIDGET */}
               {current.step === "02" && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#DCD6CC] p-1">
+                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#D8D1C7] p-1">
                     {Object.entries(PLAN_TABS).map(([key, val]) => (
                       <button
                         key={key}
@@ -413,8 +413,8 @@ export default function TrainingSystem() {
                         onClick={() => setPlanTab(key)}
                         className={`min-h-[38px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                           planTab === key
-                            ? "bg-[#B5485D] text-[#F7F4EF]"
-                            : "text-[#5C5852] hover:text-[#1E1D1B]"
+                            ? "bg-[#8E2430] text-[#F7F4EF]"
+                            : "text-[#595550] hover:text-[#1A1918]"
                         }`}
                       >
                         {val.label}
@@ -434,9 +434,9 @@ export default function TrainingSystem() {
                       {PLAN_TABS[planTab].items.map((line) => (
                         <li
                           key={line}
-                          className="rounded-xl bg-[#F7F4EF] border border-[#DCD6CC] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E1D1B] flex items-start gap-2.5"
+                          className="rounded-xl bg-[#F7F4EF] border border-[#D8D1C7] px-3.5 py-2.5 text-xs sm:text-sm text-[#1A1918] flex items-start gap-2.5"
                         >
-                          <Check className="w-4 h-4 text-[#B5485D] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#8E2430] shrink-0 mt-0.5" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -448,7 +448,7 @@ export default function TrainingSystem() {
               {/* STEP 03 INTERACTIVE WIDGET */}
               {current.step === "03" && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#DCD6CC] p-1">
+                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#D8D1C7] p-1">
                     {Object.entries(TRAIN_TABS).map(([key, val]) => (
                       <button
                         key={key}
@@ -456,8 +456,8 @@ export default function TrainingSystem() {
                         onClick={() => setTrainTab(key)}
                         className={`min-h-[38px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                           trainTab === key
-                            ? "bg-[#B5485D] text-[#F7F4EF]"
-                            : "text-[#5C5852] hover:text-[#1E1D1B]"
+                            ? "bg-[#8E2430] text-[#F7F4EF]"
+                            : "text-[#595550] hover:text-[#1A1918]"
                         }`}
                       >
                         {val.label}
@@ -477,9 +477,9 @@ export default function TrainingSystem() {
                       {TRAIN_TABS[trainTab].items.map((line) => (
                         <li
                           key={line}
-                          className="rounded-xl bg-[#F7F4EF] border border-[#DCD6CC] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E1D1B] flex items-start gap-2.5"
+                          className="rounded-xl bg-[#F7F4EF] border border-[#D8D1C7] px-3.5 py-2.5 text-xs sm:text-sm text-[#1A1918] flex items-start gap-2.5"
                         >
-                          <Check className="w-4 h-4 text-[#B5485D] shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 text-[#8E2430] shrink-0 mt-0.5" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -492,10 +492,10 @@ export default function TrainingSystem() {
               {current.step === "04" && (
                 <div className="space-y-3.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#1E1D1B]">
+                    <span className="text-xs font-bold text-[#1A1918]">
                       Try ticking off sample daily habits
                     </span>
-                    <span className="rounded-full bg-[#F7F4EF] border border-[#E5C9CE] px-2.5 py-0.5 text-xs font-bold text-[#913548]">
+                    <span className="rounded-full bg-[#F7F4EF] border border-[#D8D1C7] px-2.5 py-0.5 text-xs font-bold text-[#701B25]">
                       {checkedHabits.length}/{MONITOR_HABITS.length} done
                     </span>
                   </div>
@@ -511,15 +511,15 @@ export default function TrainingSystem() {
                           onClick={() => toggleHabit(habit.id)}
                           className={`w-full min-h-[44px] text-left rounded-xl px-3.5 py-2.5 border transition-colors flex items-center gap-3 cursor-pointer ${
                             done
-                              ? "bg-white border-[#E5C9CE]"
-                              : "bg-[#F7F4EF] border-[#DCD6CC] hover:border-[#E5C9CE]"
+                              ? "bg-white border-[#D8D1C7]"
+                              : "bg-[#F7F4EF] border-[#D8D1C7] hover:border-[#D8D1C7]"
                           }`}
                         >
                           <span
                             className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
                               done
-                                ? "bg-[#B5485D] border-[#B5485D] text-[#F7F4EF]"
-                                : "bg-white border-[#DCD6CC] text-transparent"
+                                ? "bg-[#8E2430] border-[#8E2430] text-[#F7F4EF]"
+                                : "bg-white border-[#D8D1C7] text-transparent"
                             }`}
                           >
                             <Check className="w-3.5 h-3.5" />
@@ -527,19 +527,19 @@ export default function TrainingSystem() {
                           <div className="min-w-0">
                             <span
                               className={`block text-xs sm:text-sm font-bold ${
-                                done ? "line-through text-[#5C5852]" : "text-[#1E1D1B]"
+                                done ? "line-through text-[#595550]" : "text-[#1A1918]"
                               }`}
                             >
                               {habit.label}
                             </span>
-                            <span className="block text-[11px] text-[#5C5852]">{habit.sub}</span>
+                            <span className="block text-[11px] text-[#595550]">{habit.sub}</span>
                           </div>
                         </motion.button>
                       );
                     })}
                   </div>
 
-                  <p className="text-xs text-[#5C5852]">
+                  <p className="text-xs text-[#595550]">
                     Coach Raju reviews your progress notes and WhatsApp check-ins every two weeks.
                   </p>
                 </div>
@@ -548,7 +548,7 @@ export default function TrainingSystem() {
               {/* STEP 05 INTERACTIVE WIDGET */}
               {current.step === "05" && (
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#DCD6CC] p-1">
+                  <div className="grid grid-cols-2 gap-1.5 rounded-full bg-[#F7F4EF] border border-[#D8D1C7] p-1">
                     {Object.entries(PERFORM_TABS).map(([key, val]) => (
                       <button
                         key={key}
@@ -556,8 +556,8 @@ export default function TrainingSystem() {
                         onClick={() => setPerformTab(key)}
                         className={`min-h-[38px] rounded-full px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                           performTab === key
-                            ? "bg-[#B5485D] text-[#F7F4EF]"
-                            : "text-[#5C5852] hover:text-[#1E1D1B]"
+                            ? "bg-[#8E2430] text-[#F7F4EF]"
+                            : "text-[#595550] hover:text-[#1A1918]"
                         }`}
                       >
                         {val.label}
@@ -577,9 +577,9 @@ export default function TrainingSystem() {
                       {PERFORM_TABS[performTab].items.map((line) => (
                         <li
                           key={line}
-                          className="rounded-xl bg-[#F7F4EF] border border-[#DCD6CC] px-3.5 py-2.5 text-xs sm:text-sm text-[#1E1D1B] flex items-start gap-2.5"
+                          className="rounded-xl bg-[#F7F4EF] border border-[#D8D1C7] px-3.5 py-2.5 text-xs sm:text-sm text-[#1A1918] flex items-start gap-2.5"
                         >
-                          <CheckCircle2 className="w-4 h-4 text-[#B5485D] shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[#8E2430] shrink-0 mt-0.5" />
                           <span>{line}</span>
                         </li>
                       ))}

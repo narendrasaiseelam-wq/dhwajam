@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import GoalSelector from "./components/GoalSelector";
+import PostureGallery from "./components/PostureGallery";
 import AboutPhilosophy from "./components/AboutPhilosophy";
 import GymVsDhwajam from "./components/GymVsDhwajam";
 import Programs from "./components/Programs";
@@ -21,14 +22,12 @@ import { PASS_GOALS } from "./data/dhwajamData";
 export default function App() {
   const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training (1-on-1)
 
-  // Redirect any stray non-root visits cleanly back to /
   useEffect(() => {
     if (window.location.pathname !== "/") {
       window.history.replaceState({}, "", "/");
     }
   }, []);
 
-  // Weighted, editorial inertial scrolling via Lenis (respects prefers-reduced-motion)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return undefined;
@@ -60,15 +59,20 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F7F4EF] text-[#1E1D1B]">
+      <div className="min-h-screen bg-[#F7F4EF] text-[#1A1918]">
         <Navbar onBookSession={() => scrollToPass()} />
         <main>
-          {/* 1. Hero */}
+          {/* 1. Hero 50/50 Split */}
           <Hero onBookSession={() => scrollToPass()} />
 
           {/* Interactive Goal Selector */}
           <RevealSection>
             <GoalSelector onSelectGoal={scrollToPass} />
+          </RevealSection>
+
+          {/* Posture & Strength in Focus (3-Column Visual Grid) */}
+          <RevealSection>
+            <PostureGallery />
           </RevealSection>
 
           {/* 2. About Dhwajam & Our Philosophy */}
@@ -101,7 +105,7 @@ export default function App() {
             <FounderAndTrainers />
           </RevealSection>
 
-          {/* 6. Our Vision & Sanctuary Gallery */}
+          {/* 6. Our Vision & Sanctuary Atmosphere */}
           <RevealSection>
             <VisionGallery />
           </RevealSection>
