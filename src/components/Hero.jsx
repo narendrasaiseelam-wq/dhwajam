@@ -146,9 +146,11 @@ export default function Hero({ onBookSession }) {
               transition={{ duration: 0.4, delay: 0.14 }}
               className="text-[14.5px] sm:text-[15.5px] text-[#595550] leading-[1.6] max-w-[520px]"
             >
-              Founded by SAI &amp; NIS Patiala certified coach Lomada Raju. Personal 1-on-1 physical
-              conditioning and sports yoga designed to restore alignment, build functional muscle,
-              and unlock effortless pain-free movement.
+              Dhwajam is an open-air strength and conditioning centre built for real human
+              movement. Whether you are a competitive athlete chasing speed and power, or an
+              everyday person looking to move without back and knee pain, we train your body as one
+              connected system&mdash;combining posture, mobility, functional strength, and
+              breathwork inside Hyderabad&rsquo;s Botanical Garden.
             </motion.p>
 
             {/* Two Clean Action Buttons */}
@@ -165,7 +167,7 @@ export default function Hero({ onBookSession }) {
                 onClick={() => onBookSession()}
                 className="inline-flex items-center justify-center gap-2 bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 rounded-md text-[13.5px] sm:text-[14px] font-semibold transition-colors cursor-pointer"
               >
-                <span>Book 1-on-1 Session</span>
+                <span>Book a Session</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
 

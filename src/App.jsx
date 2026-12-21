@@ -77,7 +77,7 @@ export default function App() {
 
           {/* 2. About Dhwajam & Our Philosophy */}
           <RevealSection>
-            <AboutPhilosophy />
+            <AboutPhilosophy onBookSession={scrollToPass} />
           </RevealSection>
 
           {/* Typical Crowded Gym vs. Dhwajam 1-on-1 */}

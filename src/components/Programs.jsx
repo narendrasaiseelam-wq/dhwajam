@@ -191,7 +191,9 @@ export default function Programs({ onRequestPass }) {
                 : "flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 no-scrollbar md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 items-stretch"
             }`}
           >
-            {visibleCards.map((card) => (
+            {visibleCards.map((card) => {
+              const isAthleteFeatured = card.id === "ath-pro";
+              return (
               <motion.article
                 key={card.id}
                 whileHover={{ y: -4 }}
@@ -201,15 +203,24 @@ export default function Programs({ onRequestPass }) {
                   isFilteredSingle
                     ? "w-full"
                     : "w-[84vw] max-w-[330px] shrink-0 snap-center md:w-auto md:max-w-none md:shrink"
-                } rounded-2xl overflow-hidden bg-[#F7F4EF] border border-[#D8D1C7] hover:border-[#D8D1C7] transition-colors flex flex-col`}
+                } rounded-2xl overflow-hidden bg-[#F7F4EF] border transition-colors flex flex-col ${
+                  isAthleteFeatured
+                    ? "border-[#8E2430] ring-1 ring-[#8E2430]/20"
+                    : "border-[#D8D1C7] hover:border-[#8E2430]/40"
+                }`}
               >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-[#F1ECE4]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1ECE4]">
                   <img
                     src={card.image}
                     alt={card.imageAlt}
                     loading="lazy"
                     className={`w-full h-full object-cover ${card.imagePos}`}
                   />
+                  {isAthleteFeatured && (
+                    <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-[#8E2430] text-white px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.06em]">
+                      Featured for Sports Persons
+                    </span>
+                  )}
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
@@ -249,7 +260,8 @@ export default function Programs({ onRequestPass }) {
                   </button>
                 </div>
               </motion.article>
-            ))}
+              );
+            })}
           </motion.div>
         </AnimatePresence>
 

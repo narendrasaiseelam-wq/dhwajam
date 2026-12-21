@@ -94,7 +94,7 @@ export default function Navbar({ onBookSession }) {
             onClick={() => onBookSession()}
             className="hidden sm:inline-flex items-center justify-center gap-1.5 h-[42px] rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 text-[13.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>Book 1-on-1 Session</span>
+            <span>Book a Session</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </motion.button>
 
@@ -155,7 +155,7 @@ export default function Navbar({ onBookSession }) {
                   }}
                   className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-sm font-semibold cursor-pointer"
                 >
-                  <span>Book 1-on-1 Session</span>
+                  <span>Book a Session</span>
                   <ArrowRight className="w-4 h-4" />
                 </motion.button>
               </div>

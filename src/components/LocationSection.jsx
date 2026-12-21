@@ -65,6 +65,18 @@ const FIRST_VISIT_FAQS = [
     q: "How do online 1-on-1 sessions work if I travel or live outside Hyderabad?",
     a: "You get live 1-on-1 video coaching with Coach Raju along with the same personal movement check, simple Indian meal guide, and direct WhatsApp check-ins so you never lose momentum.",
   },
+  {
+    id: "q7",
+    category: "Training & Health",
+    q: "How is Dhwajam different from a regular gym?",
+    a: "A regular gym focuses on isolated muscles in crowded AC rooms with one trainer watching 8–12 people. Dhwajam practices true Strength & Conditioning in open air inside Botanical Garden—training your joints, posture, core, speed, balance, and breath as one connected system with 100% 1-on-1 attention.",
+  },
+  {
+    id: "q8",
+    category: "Training & Health",
+    q: "I have recurring back or knee pain—can I still train safely here?",
+    a: "Yes. Most recurring back and knee pain stems from stiff hips, weak glutes, or daily posture habits rather than the joint alone. Coach Lomada Raju starts with a root-cause movement assessment and rebuilds stability safely—experience trusted by homemakers, IT/desk professionals, and adults 40+.",
+  },
 ];
 
 export default function LocationSection() {
