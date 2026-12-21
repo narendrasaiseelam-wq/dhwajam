@@ -8,7 +8,7 @@ const VISION_PILLARS = [
     icon: Trees,
     title: "Nature as the Training Floor",
     description:
-      "Fresh air, open space, and focused 1-on-1 coaching inside Hyderabad's Botanical Garden.",
+      "Fresh air, open space, and coach-supervised training inside Hyderabad's Botanical Garden.",
   },
   {
     icon: HeartPulse,
@@ -142,7 +142,7 @@ export default function VisionGallery() {
                     Open-Air Botanical Garden Floor
                   </p>
                   <p className="text-xs sm:text-sm text-[#595550] mt-0.5">
-                    Calm morning light, natural shade, and uninterrupted 1-on-1 coaching focus.
+                    Calm morning light, natural shade, and focused coach supervision.
                   </p>
                 </div>
                 <span className="hidden sm:inline-flex items-center rounded-full bg-[#F6E9EB] border border-[#D8D1C7] px-3 py-1 text-[11px] font-semibold text-[#8E2430] shrink-0">
@@ -156,7 +156,7 @@ export default function VisionGallery() {
               <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1 min-h-[260px] w-full overflow-hidden bg-[#1A1918]">
                 <img
                   src="/media/lunge-skeletal-guide.png"
-                  alt="Hands-on 1-on-1 low lunge spinal alignment and core bracing guidance inside the wooden pavilion"
+                  alt="Hands-on low lunge spinal alignment and core bracing guidance inside the wooden pavilion"
                   loading="lazy"
                   className="w-full h-full object-cover object-center"
                 />

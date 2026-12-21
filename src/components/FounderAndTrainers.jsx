@@ -12,7 +12,7 @@ const COACH_CREDENTIALS = [
   },
   {
     title: "Founded 2024",
-    subtitle: "Open-Air 1-on-1 Centre at Botanical Garden",
+    subtitle: "Open-Air S&C Centre at Botanical Garden",
   },
 ];
 
@@ -20,7 +20,7 @@ const COACHING_STANDARDS = [
   "SAI & NIS Patiala strength & conditioning methodology",
   "Movement quality & joint safety before heavy loading",
   "Integrated sports yoga, breathwork & recovery guidance",
-  "Dedicated 1-on-1 attention with regular progress check-ins",
+  "Individualized plans with scheduled 1-on-1 progress reviews",
 ];
 
 export default function FounderAndTrainers() {
@@ -35,7 +35,7 @@ export default function FounderAndTrainers() {
             Meet the founder &amp; coaching team
           </h2>
           <p className="mt-2.5 text-base text-[#595550] leading-relaxed">
-            Led by certified sports science expertise and personal 1-on-1 care.
+            Led by certified sports science expertise and individualized coaching care.
           </p>
         </div>
 
@@ -65,7 +65,7 @@ export default function FounderAndTrainers() {
                 <p className="text-sm text-[#595550] leading-relaxed">
                   SAI &amp; NIS Patiala certified Strength &amp; Conditioning Coach with
                   qualifications in physical education and sports yoga. Founded Dhwajam in 2024
-                  inside Hyderabad&rsquo;s Botanical Garden to bring structured, injury-safe 1-on-1
+                  inside Hyderabad&rsquo;s Botanical Garden to bring structured, injury-safe S&amp;C
                   training to both competitive athletes and everyday individuals.
                 </p>
 

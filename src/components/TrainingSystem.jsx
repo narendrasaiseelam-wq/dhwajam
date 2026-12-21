@@ -28,18 +28,18 @@ const FIVE_STEPS = [
   {
     step: "03",
     name: "Train",
-    cadence: "Ongoing 1-on-1",
-    title: "Hands-on coaching in fresh air or live online",
+    cadence: "Supervised Daily Training",
+    title: "Guided, individualized sessions in fresh air or online",
     description:
-      "Every movement is coached 1-on-1 at your pace inside Hyderabad's Botanical Garden—or through guided online sessions whenever you travel or live outside the city.",
+      "Guided, individualized training sessions where you follow your personal plan under Coach Raju's supervision inside Hyderabad's Botanical Garden—or online when you travel.",
   },
   {
     step: "04",
     name: "Monitor & Adapt",
-    cadence: "Daily & Bi-Weekly",
+    cadence: "Bi-Weekly & On-Demand",
     title: "Track daily habits and evolve smoothly",
     description:
-      "Stay on track with personal check-ins, simple progress notes, and WhatsApp follow-ups directly with Coach Lomada Raju so your routine adapts smoothly as your strength grows.",
+      "Stay on track with scheduled 1-on-1 progress reviews, simple progress notes, and direct discussion with Coach Lomada Raju anytime you have a pain, recovery, or S&C issue.",
   },
   {
     step: "05",
@@ -73,7 +73,7 @@ const PLAN_TABS = {
   training: {
     label: "Weekly Training Plan",
     items: [
-      "Mon / Wed / Fri — 60-min Botanical Garden 1-on-1 conditioning",
+      "Mon / Wed / Fri — 60-min supervised Botanical Garden conditioning",
       "Daily — 10-min morning joint & posture mobility flow",
       "Sun — Light outdoor walk & guided breathing reset",
     ],
@@ -90,19 +90,19 @@ const PLAN_TABS = {
 
 const TRAIN_TABS = {
   garden: {
-    label: "Botanical Garden 1-on-1",
+    label: "Botanical Garden Sessions",
     items: [
       "Fresh morning air under natural shade—zero crowded gym rush",
-      "Direct hands-on posture and form correction by Coach Raju",
+      "Your own individualized plan under Coach Raju's direct supervision",
       "Bodyweight, kettlebells, resistance bands & sports yoga props",
     ],
   },
   online: {
-    label: "Online Guided Check-in",
+    label: "Online Guided Coaching",
     items: [
-      "Live 1-on-1 video coaching tailored to your home space",
+      "Individualized video plans tailored to your home space",
       "Minimal-equipment mobility, core, and strength progressions",
-      "Regular WhatsApp check-ins with Coach Raju so travel never breaks your rhythm",
+      "Scheduled 1-on-1 progress reviews & WhatsApp check-ins with Coach Raju",
     ],
   },
 };

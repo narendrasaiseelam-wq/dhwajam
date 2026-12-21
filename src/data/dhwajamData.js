@@ -5,7 +5,7 @@ export const BRAND = {
   mobileRaw: "919666692021",
   mobileDisplay: "9666692021",
   landlineDisplay: "040-29392021",
-  timings: "Shared on 1-on-1 enquiry",
+  timings: "Shared on enquiry",
   founderUrl: "https://lomadaraju.com/",
   logo: "/images/dhwajam-logo.png",
   mapsDirectUrl:
@@ -243,11 +243,11 @@ export const PASS_GOALS = [
   "ATH Pro (Athletic Performance)",
   "Youth Development",
   "General Fitness & Weight Loss",
-  "Personal Training (1-on-1)",
+  "Personal Training",
   "Yoga, Mobility & Recovery",
 ];
 
 export const PASS_MODES = [
   "Botanical Garden In-Person",
-  "Online 1-on-1",
+  "Online Guided Coaching",
 ];

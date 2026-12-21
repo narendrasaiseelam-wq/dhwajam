@@ -25,7 +25,8 @@ const COMPARISON_ROWS = [
     id: "ratio",
     dimension: "Coaching Ratio",
     regularGym: "1 trainer split across 8–12 people",
-    dhwajam: "100% dedicated 1-on-1 coaching with Coach Lomada Raju",
+    dhwajam:
+      "Personal 1-on-1 assessment & progress reviews, plus supervised individualized daily training",
   },
   {
     id: "environment",
@@ -114,7 +115,7 @@ export default function GymVsDhwajam({ onBookSession }) {
                   Dhwajam S&amp;C
                 </span>
                 <span className="rounded-full bg-[#8E2430] px-3 py-0.5 text-[11px] font-semibold text-white">
-                  1-on-1 Coaching
+                  Dhwajam Guided S&amp;C
                 </span>
               </div>
 
@@ -154,7 +155,7 @@ export default function GymVsDhwajam({ onBookSession }) {
                 onClick={() => onBookSession()}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#F6E9EB] hover:text-white transition-colors cursor-pointer"
               >
-                <span>Experience 1-on-1 S&amp;C Coaching</span>
+                <span>Experience Guided S&amp;C Coaching</span>
                 <ArrowRight className="w-4 h-4 text-[#8E2430]" />
               </motion.button>
             </div>

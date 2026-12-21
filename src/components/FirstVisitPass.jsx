@@ -34,7 +34,7 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-2xl mb-10">
           <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#1A1918]">
-            Book your first 1-on-1 session in 3 taps.
+            Book your first 1-on-1 assessment in 3 taps.
           </h2>
           <p className="mt-2.5 text-base text-[#595550] leading-relaxed">
             Choose your goal, pick Botanical Garden or Online, and send your pass directly to Coach

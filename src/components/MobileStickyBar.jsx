@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 const WHATSAPP_URL =
-  "https://wa.me/919666692021?text=Hi%20Coach%20Lomada%20Raju%2C%20I%20would%20like%20to%20enquire%20about%201-on-1%20sessions%20at%20Dhwajam.";
+  "https://wa.me/919666692021?text=Hi%20Coach%20Lomada%20Raju%2C%20I%20would%20like%20to%20enquire%20about%20Strength%20%26%20Conditioning%20at%20Dhwajam.";
 
 export default function MobileStickyBar({ onBookSession }) {
   const [pastHero, setPastHero] = useState(false);
@@ -54,7 +54,7 @@ export default function MobileStickyBar({ onBookSession }) {
         onClick={() => onBookSession()}
         className="flex-1 min-h-[44px] bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
       >
-        <span>Book 1-on-1</span>
+        <span>Book a Session</span>
         <ArrowRight className="w-4 h-4" />
       </motion.button>
 

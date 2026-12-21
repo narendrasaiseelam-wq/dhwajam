@@ -62,7 +62,7 @@ export default function FirstSessionTimeline() {
           </div>
           <span className="inline-flex items-center gap-1.5 self-start sm:self-end rounded-full bg-[#F6E9EB] border border-[#D8D1C7] px-3.5 py-1.5 text-xs font-semibold text-[#701B25]">
             <Clock className="w-3.5 h-3.5 text-[#8E2430]" />
-            <span>60-Min 1-on-1 Session</span>
+            <span>60-Min Onboarding Assessment</span>
           </span>
         </div>
 

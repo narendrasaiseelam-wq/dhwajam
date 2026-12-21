@@ -44,8 +44,8 @@ const PHILOSOPHY_CARDS = [
     title: "Science, Not Guesswork",
     description:
       "Every session starts with a movement and posture check, progressive load planning, and breath-led recovery—never random workouts copied off the internet.",
-    highlight: "SAI & NIS Patiala progression methods applied 1-on-1.",
-    goal: "Personal Training (1-on-1)",
+    highlight: "SAI & NIS Patiala progression methods tailored to your body.",
+    goal: "Personal Training",
   },
 ];
 
@@ -109,10 +109,10 @@ const WHO_WE_HELP_TABS = [
     focusPoints: [
       "Joint-friendly progressive resistance for bone health",
       "Balance & fall-prevention training at your own pace",
-      "100% supervised 1-on-1 safety inside calm open air",
+      "Coach-supervised safety inside calm open air",
     ],
     ctaLabel: "Book 40+ Mobility Check",
-    passGoal: "Personal Training (1-on-1)",
+    passGoal: "Personal Training",
   },
 ];
 
@@ -160,9 +160,9 @@ export default function AboutPhilosophy({ onBookSession }) {
                 SAI &amp; NIS Patiala certified coach Lomada Raju
               </strong>{" "}
               (coaching since 2010), Dhwajam combines sports science, functional strength, and
-              sports yoga in fresh open air&mdash;with{" "}
-              <strong className="text-[#1A1918] font-semibold">100% 1-on-1 attention</strong> for
-              competitive athletes and everyday people alike.
+              sports yoga in fresh open air. Every member begins with a personal 1-on-1 movement
+              assessment and receives an individualized training plan&mdash;supported by supervised
+              daily sessions and regular progress check-ins.
             </p>
           </div>
         </div>

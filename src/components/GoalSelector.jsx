@@ -41,7 +41,7 @@ const GOAL_CARDS = [
       "We evaluate standing symmetry, shoulder rounding, hip stability, and neuromuscular coordination.",
     howWeSolve:
       "Targeted core anchoring, breath-led recovery, and progressive balance work that keeps your body light all day.",
-    passGoal: "Personal Training 1-on-1",
+    passGoal: "Personal Training",
   },
 ];
 
@@ -133,7 +133,7 @@ export default function GoalSelector({ onSelectGoal }) {
                 onClick={() => onSelectGoal(active.passGoal)}
                 className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-[13.5px] font-semibold transition-colors cursor-pointer"
               >
-                <span>Evaluate This 1-on-1</span>
+                <span>Book Your Assessment</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </motion.button>
             </div>

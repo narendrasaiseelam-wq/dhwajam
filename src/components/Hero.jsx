@@ -192,7 +192,7 @@ export default function Hero({ onBookSession }) {
             <span className="hidden sm:inline text-[#D8D1C7]">|</span>
             <span>SAI &amp; NIS Patiala Certified</span>
             <span className="hidden sm:inline text-[#D8D1C7]">|</span>
-            <span>100% Personal 1-on-1</span>
+            <span>Individualized Plans &bull; Coach-Supervised</span>
           </div>
         </div>
       </div>
@@ -201,7 +201,7 @@ export default function Hero({ onBookSession }) {
       <div className="relative w-full h-[380px] sm:h-[460px] lg:h-full overflow-hidden lg:border-l border-t lg:border-t-0 border-[#D8D1C7] bg-[#1A1918]">
         <img
           src="/images/hero-pavilion.jpg"
-          alt="Coach guiding 1-on-1 single-leg balance and overhead mobility inside Botanical Garden wooden pavilion, Hyderabad"
+          alt="Coach guiding single-leg balance and overhead mobility inside Botanical Garden wooden pavilion, Hyderabad"
           className="w-full h-full object-cover object-center"
         />
 

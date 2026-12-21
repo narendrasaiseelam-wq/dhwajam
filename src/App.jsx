@@ -20,7 +20,7 @@ import RevealSection from "./components/RevealSection";
 import { PASS_GOALS } from "./data/dhwajamData";
 
 export default function App() {
-  const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training (1-on-1)
+  const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training
 
   useEffect(() => {
     if (window.location.pathname !== "/") {
@@ -80,7 +80,7 @@ export default function App() {
             <AboutPhilosophy onBookSession={scrollToPass} />
           </RevealSection>
 
-          {/* Typical Crowded Gym vs. Dhwajam 1-on-1 */}
+          {/* Regular Gym vs. Dhwajam Guided S&C */}
           <RevealSection>
             <GymVsDhwajam onBookSession={() => scrollToPass()} />
           </RevealSection>
@@ -110,7 +110,7 @@ export default function App() {
             <VisionGallery />
           </RevealSection>
 
-          {/* 7. First-Visit 1-on-1 Pass & Botanical Garden Location */}
+          {/* 7. First-Visit Assessment Pass & Botanical Garden Location */}
           <RevealSection>
             <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
           </RevealSection>

@@ -44,8 +44,8 @@ const FIRST_VISIT_FAQS = [
   {
     id: "q3",
     category: "Training & Health",
-    q: "Is training 1-on-1 or in a crowded group batch?",
-    a: "Every session is personal 1-on-1 coaching tailored to your body and goals—whether you are training for a competitive sport, building everyday stamina, or recovering from stiffness.",
+    q: "Are daily training sessions 1-on-1?",
+    a: "Your journey starts with a personal 1-on-1 assessment and movement check. Regular daily sessions are conducted as guided, supervised training where you follow your own customized plan—and you always have scheduled 1-on-1 progress reviews plus direct access to Coach Raju anytime you have a pain, recovery, or S&C question.",
   },
   {
     id: "q4",
@@ -62,14 +62,14 @@ const FIRST_VISIT_FAQS = [
   {
     id: "q6",
     category: "Online & Timings",
-    q: "How do online 1-on-1 sessions work if I travel or live outside Hyderabad?",
-    a: "You get live 1-on-1 video coaching with Coach Raju along with the same personal movement check, simple Indian meal guide, and direct WhatsApp check-ins so you never lose momentum.",
+    q: "How do online guided sessions work if I travel or live outside Hyderabad?",
+    a: "You start with a personal 1-on-1 movement check and receive an individualized plan, simple Indian meal guide, and direct WhatsApp check-ins with scheduled progress reviews so you never lose momentum.",
   },
   {
     id: "q7",
     category: "Training & Health",
     q: "How is Dhwajam different from a regular gym?",
-    a: "A regular gym focuses on isolated muscles in crowded AC rooms with one trainer watching 8–12 people. Dhwajam practices true Strength & Conditioning in open air inside Botanical Garden—training your joints, posture, core, speed, balance, and breath as one connected system with 100% 1-on-1 attention.",
+    a: "A regular gym focuses on isolated muscles in crowded AC rooms with one trainer watching 8–12 people. Dhwajam practices true Strength & Conditioning in open air inside Botanical Garden—training your joints, posture, core, speed, balance, and breath as one connected system with individualized plans and direct coach supervision.",
   },
   {
     id: "q8",
@@ -121,7 +121,7 @@ export default function LocationSection() {
           "",
           `"${trimmed}"`,
         ].join("\n")
-      : `Namaste Coach Lomada Raju, I have a quick question regarding *${selectedTopic}* and 1-on-1 sessions at Dhwajam.`;
+      : `Namaste Coach Lomada Raju, I have a quick question regarding *${selectedTopic}* and Strength & Conditioning at Dhwajam.`;
 
     const url = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -149,7 +149,7 @@ export default function LocationSection() {
                   Train inside nature at Botanical Garden.
                 </h2>
                 <p className="mt-2 text-sm sm:text-base text-[#595550]">
-                  Founded in 2024 • Personal 1-on-1 sessions in Kondapur, Hyderabad.
+                  Founded in 2024 • Guided S&amp;C sessions in Kondapur, Hyderabad.
                 </p>
               </div>
 
@@ -204,7 +204,7 @@ export default function LocationSection() {
                       Session Timings
                     </span>
                     <p className="mt-0.5 text-sm text-[#595550]">
-                      Session timings are shared personally on 1-on-1 enquiry.
+                      Session timings are shared personally on enquiry.
                     </p>
                   </div>
                 </div>

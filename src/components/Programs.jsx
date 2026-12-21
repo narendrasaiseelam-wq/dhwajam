@@ -62,19 +62,19 @@ const PROGRAM_CARDS = [
   },
   {
     id: "personal",
-    category: "04 • Dedicated 1-on-1",
-    title: "Personal Training (1-on-1)",
+    category: "04 • Individualized Plan",
+    title: "Personal Training",
     description:
-      "Dedicated individual coaching tailored to your schedule, goals, and current fitness level.",
+      "Tailored training plan built around your schedule, goals, and current fitness level—with coach supervision.",
     image: "/images/hero-botanical.png",
-    imageAlt: "Open-air 1-on-1 personal coaching inside Botanical Garden",
+    imageAlt: "Open-air individualized coaching inside Botanical Garden",
     imagePos: "object-[50%_55%] scale-[1.08]",
     checklist: [
-      "100% private 1-on-1 coaching attention",
-      "Flexible Botanical Garden or live online slots",
-      "Personal training plan & WhatsApp check-ins with Coach Raju",
+      "Personal 1-on-1 onboarding assessment & progress reviews",
+      "Flexible Botanical Garden or guided online slots",
+      "Individualized plan & WhatsApp check-ins with Coach Raju",
     ],
-    passGoal: "Personal Training (1-on-1)",
+    passGoal: "Personal Training",
   },
   {
     id: "yoga",
@@ -255,7 +255,7 @@ export default function Programs({ onRequestPass }) {
                     onClick={() => onRequestPass(card.passGoal)}
                     className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                   >
-                    <span>Book 1-on-1 Session</span>
+                    <span>Book a Session</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
