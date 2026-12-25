@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -65,6 +66,7 @@ const WHO_WE_HELP_TABS = [
     ],
     ctaLabel: "Book Athlete Assessment",
     passGoal: "ATH Pro (Athletic Performance)",
+    pagePath: "/badminton-strength-conditioning-hyderabad",
   },
   {
     id: "it-pros",
@@ -81,6 +83,7 @@ const WHO_WE_HELP_TABS = [
     ],
     ctaLabel: "Book Desk-Posture Check",
     passGoal: "Yoga, Mobility & Recovery",
+    pagePath: "/functional-strength-training-kondapur-gachibowli",
   },
   {
     id: "homemakers",
@@ -97,6 +100,7 @@ const WHO_WE_HELP_TABS = [
     ],
     ctaLabel: "Book Personal Assessment",
     passGoal: "General Fitness & Weight Loss",
+    pagePath: "/functional-strength-training-kondapur-gachibowli",
   },
   {
     id: "adults-40",
@@ -113,6 +117,7 @@ const WHO_WE_HELP_TABS = [
     ],
     ctaLabel: "Book 40+ Mobility Check",
     passGoal: "Personal Training",
+    pagePath: "/functional-strength-training-kondapur-gachibowli",
   },
 ];
 
@@ -312,14 +317,24 @@ export default function AboutPhilosophy({ onBookSession }) {
                   ))}
                 </ul>
 
-                <button
-                  type="button"
-                  onClick={() => onBookSession?.(activeTab.passGoal)}
-                  className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                >
-                  <span>{activeTab.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                <div className="space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onBookSession?.(activeTab.passGoal)}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>{activeTab.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <Link
+                    to={activeTab.pagePath}
+                    className="w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-md border border-[#D8D1C7] bg-[#F7F4EF] hover:border-[#8E2430] hover:bg-[#F6E9EB] text-[#1A1918] px-5 py-2 text-xs font-semibold transition-colors"
+                  >
+                    <span>View Full Program Page</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#8E2430]" />
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

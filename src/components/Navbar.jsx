@@ -1,10 +1,34 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
-const NAV_LINKS = [
-  { id: "about", label: "About & Philosophy", href: "/#about" },
-  { id: "programs", label: "Programs", href: "/#programs" },
+const PROGRAM_DROPDOWN_ITEMS = [
+  {
+    label: "Badminton S&C",
+    subtitle: "Speed, agility & injury prevention",
+    to: "/badminton-strength-conditioning-hyderabad",
+  },
+  {
+    label: "Functional Strength",
+    subtitle: "Back/knee care & daily power",
+    to: "/functional-strength-training-kondapur-gachibowli",
+  },
+  {
+    label: "Kids Athletic Training",
+    subtitle: "Ages 6–16 confidence & balance",
+    to: "/kids-athletic-training-kondapur-hyderabad",
+  },
+  {
+    label: "Online S&C (India)",
+    subtitle: "Remote guided plans anywhere",
+    to: "/online-strength-conditioning-india",
+  },
+];
+
+const NAV_LINKS_LEFT = [{ id: "about", label: "About & Philosophy", href: "/#about" }];
+
+const NAV_LINKS_RIGHT = [
   { id: "system", label: "5-Step System", href: "/#system" },
   { id: "founder", label: "Coaching Team", href: "/#founder" },
   { id: "location", label: "Location & FAQ", href: "/#location" },
@@ -12,7 +36,9 @@ const NAV_LINKS = [
 
 export default function Navbar({ onBookSession }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [programsOpen, setProgramsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const dropdownRef = useRef(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -41,6 +67,24 @@ export default function Navbar({ onBookSession }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!programsOpen) return undefined;
+    const handleOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setProgramsOpen(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setProgramsOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [programsOpen]);
+
   const handleMobileNavClick = (href) => {
     setMobileOpen(false);
     const id = href.replace("/#", "");
@@ -66,16 +110,116 @@ export default function Navbar({ onBookSession }) {
           </span>
         </a>
 
-        {/* Center: Clean Single-Line Links (Desktop) */}
+        {/* Center: Clean Single-Line Links with Programs ▾ Dropdown (Desktop) */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Main Navigation">
-          {NAV_LINKS.map((link) => {
+          {NAV_LINKS_LEFT.map((link) => {
             const isActive = activeSection === link.id;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap ${isActive ? "text-[#8E2430] font-semibold" : "text-[#595550] hover:text-[#1A1918]"
-                  }`}
+                className={`relative py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                  isActive ? "text-[#8E2430] font-semibold" : "text-[#595550] hover:text-[#1A1918]"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#8E2430]"
+                  />
+                )}
+              </a>
+            );
+          })}
+
+          {/* Programs Hover / Click Dropdown */}
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={() => setProgramsOpen(true)}
+            onMouseLeave={() => setProgramsOpen(false)}
+          >
+            <button
+              type="button"
+              onClick={() => setProgramsOpen((prev) => !prev)}
+              aria-expanded={programsOpen}
+              aria-haspopup="menu"
+              className={`relative py-2 inline-flex items-center gap-1 text-[13.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                activeSection === "programs" || programsOpen
+                  ? "text-[#8E2430] font-semibold"
+                  : "text-[#595550] hover:text-[#1A1918]"
+              }`}
+            >
+              <span>Programs</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  programsOpen ? "rotate-180" : ""
+                }`}
+              />
+              {activeSection === "programs" && (
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#8E2430]"
+                />
+              )}
+            </button>
+
+            <AnimatePresence>
+              {programsOpen && (
+                <motion.div
+                  role="menu"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.16 }}
+                  className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[300px] z-50"
+                >
+                  <div className="rounded-xl border border-[#D8D1C7] bg-[#F7F4EF] shadow-lg p-2 space-y-0.5">
+                    {PROGRAM_DROPDOWN_ITEMS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        role="menuitem"
+                        onClick={() => setProgramsOpen(false)}
+                        className="block rounded-lg px-3.5 py-2.5 hover:bg-[#F6E9EB] transition-colors group"
+                      >
+                        <span className="block text-[13.5px] font-semibold text-[#1A1918] group-hover:text-[#8E2430] transition-colors">
+                          {item.label}
+                        </span>
+                        <span className="block text-[11.5px] text-[#595550] leading-snug">
+                          {item.subtitle}
+                        </span>
+                      </Link>
+                    ))}
+
+                    <div className="pt-1.5 mt-1.5 border-t border-[#D8D1C7]">
+                      <a
+                        href="/#programs"
+                        onClick={() => setProgramsOpen(false)}
+                        className="flex items-center justify-between rounded-lg px-3.5 py-2 text-[12px] font-semibold text-[#8E2430] hover:bg-[#F1ECE4] transition-colors"
+                      >
+                        <span>View All Programs on Home</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {NAV_LINKS_RIGHT.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                className={`relative py-2 text-[13.5px] font-medium transition-colors whitespace-nowrap ${
+                  isActive ? "text-[#8E2430] font-semibold" : "text-[#595550] hover:text-[#1A1918]"
+                }`}
               >
                 {link.label}
                 {isActive && (
@@ -132,22 +276,49 @@ export default function Navbar({ onBookSession }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22 }}
-              className="lg:hidden fixed inset-x-0 top-[72px] z-50 bg-[#F7F4EF]/98 backdrop-blur-md border-b border-[#D8D1C7] px-5 py-5 space-y-4"
+              className="lg:hidden fixed inset-x-0 top-[72px] z-50 max-h-[calc(100vh-72px)] overflow-y-auto bg-[#F7F4EF]/98 backdrop-blur-md border-b border-[#D8D1C7] px-5 py-5 space-y-4"
             >
-              <nav className="flex flex-col gap-1" aria-label="Mobile Navigation">
-                {NAV_LINKS.map((link) => (
-                  <motion.button
-                    key={link.href}
-                    type="button"
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => handleMobileNavClick(link.href)}
-                    className="w-full py-3.5 px-3 rounded-lg text-left text-[15px] font-medium text-[#1A1918] hover:bg-[#F1ECE4] active:bg-[#F1ECE4] transition-colors flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowRight className="w-4 h-4 text-[#8E2430]" />
-                  </motion.button>
-                ))}
-              </nav>
+              {/* 4 Dedicated Program Pages (1-Tap Mobile Access) */}
+              <div className="space-y-1.5">
+                <span className="block px-2 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8E2430]">
+                  Programs
+                </span>
+                <div className="grid grid-cols-1 gap-1">
+                  {PROGRAM_DROPDOWN_ITEMS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-lg px-3 py-2.5 bg-[#F1ECE4]/70 hover:bg-[#F6E9EB] border border-[#D8D1C7] flex items-center justify-between gap-3 transition-colors"
+                    >
+                      <div>
+                        <span className="block text-sm font-semibold text-[#1A1918]">
+                          {item.label}
+                        </span>
+                        <span className="block text-[11.5px] text-[#595550]">{item.subtitle}</span>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#8E2430] shrink-0" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-[#D8D1C7] pt-3">
+                <nav className="flex flex-col gap-0.5" aria-label="Mobile Navigation">
+                  {[...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT].map((link) => (
+                    <motion.button
+                      key={link.href}
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => handleMobileNavClick(link.href)}
+                      className="w-full py-3 px-3 rounded-lg text-left text-[15px] font-medium text-[#1A1918] hover:bg-[#F1ECE4] transition-colors flex items-center justify-between cursor-pointer"
+                    >
+                      <span>{link.label}</span>
+                      <ArrowRight className="w-4 h-4 text-[#8E2430]" />
+                    </motion.button>
+                  ))}
+                </nav>
+              </div>
 
               <div className="pt-3 border-t border-[#D8D1C7]">
                 <motion.button

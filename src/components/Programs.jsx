@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 
@@ -27,6 +28,7 @@ const PROGRAM_CARDS = [
       "Joint durability & injury prevention across seasons",
     ],
     passGoal: "ATH Pro (Athletic Performance)",
+    pagePath: "/badminton-strength-conditioning-hyderabad",
   },
   {
     id: "youth",
@@ -43,6 +45,7 @@ const PROGRAM_CARDS = [
       "Supportive, age-appropriate coaching pace",
     ],
     passGoal: "Youth Development",
+    pagePath: "/kids-athletic-training-kondapur-hyderabad",
   },
   {
     id: "general",
@@ -59,6 +62,7 @@ const PROGRAM_CARDS = [
       "Practical Indian food & hydration habits",
     ],
     passGoal: "General Fitness & Weight Loss",
+    pagePath: "/functional-strength-training-kondapur-gachibowli",
   },
   {
     id: "personal",
@@ -75,6 +79,7 @@ const PROGRAM_CARDS = [
       "Individualized plan & WhatsApp check-ins with Coach Raju",
     ],
     passGoal: "Personal Training",
+    pagePath: "/online-strength-conditioning-india",
   },
   {
     id: "yoga",
@@ -91,6 +96,7 @@ const PROGRAM_CARDS = [
       "Joint flexibility & faster post-workout recovery",
     ],
     passGoal: "Yoga, Mobility & Recovery",
+    pagePath: "/functional-strength-training-kondapur-gachibowli",
   },
 ];
 
@@ -250,14 +256,26 @@ export default function Programs({ onRequestPass }) {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onRequestPass(card.passGoal)}
-                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>Book a Session</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="space-y-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onRequestPass(card.passGoal)}
+                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-[#8E2430] hover:bg-[#701B25] text-[#F7F4EF] px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      <span>Book a Session</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    {card.pagePath && (
+                      <Link
+                        to={card.pagePath}
+                        className="w-full min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D8D1C7] hover:border-[#8E2430] hover:bg-[#F6E9EB] text-[#1A1918] px-4 py-1.5 text-xs font-semibold transition-colors"
+                      >
+                        <span>View Full Program Page</span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#8E2430]" />
+                      </Link>
+                    )}
+                  </div>
                 </div>
               </motion.article>
               );

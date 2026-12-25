@@ -148,7 +148,7 @@ export default function App() {
             <Route
               key={page.path}
               path={page.path}
-              element={<SegmentLandingPage page={page} />}
+              element={<SegmentLandingPage key={page.path} page={page} />}
             />
           ))}
           <Route path="*" element={<Navigate to="/" replace />} />
