@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
+import { SEGMENT_PAGES } from "../data/segmentPages";
 
 export default function LocationFooter() {
   return (
@@ -69,6 +71,24 @@ export default function LocationFooter() {
             <span>Coach Lomada Raju (lomadaraju.com)</span>
             <ArrowUpRight className="w-4 h-4 text-[#F6E9EB]" />
           </a>
+        </div>
+      </div>
+
+      {/* Subtle Dedicated Program Links (SEO Internal Linking) */}
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-[#F7F4EF]/65">
+          <span className="font-semibold uppercase tracking-[0.1em] text-[#F7F4EF]/45">
+            Programs:
+          </span>
+          {SEGMENT_PAGES.map((seg) => (
+            <Link
+              key={seg.path}
+              to={seg.path}
+              className="hover:text-[#F6E9EB] transition-colors whitespace-nowrap"
+            >
+              {seg.shortLabel}
+            </Link>
+          ))}
         </div>
       </div>
     </footer>

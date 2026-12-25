@@ -3,11 +3,11 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { id: "about", label: "About & Philosophy", href: "#about" },
-  { id: "programs", label: "Programs", href: "#programs" },
-  { id: "system", label: "5-Step System", href: "#system" },
-  { id: "founder", label: "Coaching Team", href: "#founder" },
-  { id: "location", label: "Location & FAQ", href: "#location" },
+  { id: "about", label: "About & Philosophy", href: "/#about" },
+  { id: "programs", label: "Programs", href: "/#programs" },
+  { id: "system", label: "5-Step System", href: "/#system" },
+  { id: "founder", label: "Coaching Team", href: "/#founder" },
+  { id: "location", label: "Location & FAQ", href: "/#location" },
 ];
 
 export default function Navbar({ onBookSession }) {
@@ -43,7 +43,11 @@ export default function Navbar({ onBookSession }) {
 
   const handleMobileNavClick = (href) => {
     setMobileOpen(false);
-    const id = href.replace("#", "");
+    const id = href.replace("/#", "");
+    if (window.location.pathname !== "/") {
+      window.location.href = href;
+      return;
+    }
     window.setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }, 60);
@@ -53,7 +57,7 @@ export default function Navbar({ onBookSession }) {
     <header className="sticky top-0 z-40 w-full bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#D8D1C7]">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand Wordmark */}
-        <a href="#top" className="flex flex-col leading-none shrink-0">
+        <a href="/#top" className="flex flex-col leading-none shrink-0">
           <span className="font-display text-[28px] sm:text-[30px] font-bold tracking-[0.02em] text-[#1A1918] uppercase">
             DHWAJAM
           </span>

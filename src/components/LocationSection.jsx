@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { BRAND } from "../data/dhwajamData";
+import { trackWhatsAppClick } from "../utils/trackEvent";
 
 const FAQ_CATEGORIES = [
   "All Questions",
@@ -123,6 +124,7 @@ export default function LocationSection() {
         ].join("\n")
       : `Namaste Coach Lomada Raju, I have a quick question regarding *${selectedTopic}* and Strength & Conditioning at Dhwajam.`;
 
+    trackWhatsAppClick(`faq_${selectedTopic.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, "/");
     const url = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };

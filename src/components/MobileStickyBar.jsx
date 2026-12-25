@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { trackWhatsAppClick } from "../utils/trackEvent";
 
 const WHATSAPP_URL =
   "https://wa.me/919666692021?text=Hi%20Coach%20Lomada%20Raju%2C%20I%20would%20like%20to%20enquire%20about%20Strength%20%26%20Conditioning%20at%20Dhwajam.";
@@ -62,6 +63,7 @@ export default function MobileStickyBar({ onBookSession }) {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => trackWhatsAppClick("mobile_sticky_bar", window.location.pathname)}
         whileTap={{ scale: 0.98 }}
         className="min-h-[44px] bg-[#F1ECE4] hover:bg-[#F6E9EB] text-[#1A1918] border border-[#D8D1C7] rounded-full py-2.5 px-4 text-sm font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
       >

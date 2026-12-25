@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Leaf, MapPin, MessageCircle } from "lucide-react";
 import { BRAND, PASS_GOALS, PASS_MODES } from "../data/dhwajamData";
+import { trackWhatsAppClick } from "../utils/trackEvent";
 
 export default function FirstVisitPass({ goal, onChangeGoal }) {
   const [mode, setMode] = useState(PASS_MODES[0]);
@@ -25,6 +26,7 @@ export default function FirstVisitPass({ goal, onChangeGoal }) {
       `• Mode: ${mode}`,
     ].join("\n");
 
+    trackWhatsAppClick(goal, "/");
     const url = `https://wa.me/${BRAND.mobileRaw}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
