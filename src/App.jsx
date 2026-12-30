@@ -129,7 +129,7 @@ function HomePage() {
 
         {/* 5-Step Training Model — Soft Chalk (#F1ECE4) */}
         <RevealSection>
-          <TrainingSystem />
+          <TrainingSystem onBookSession={() => openEnquiry()} />
         </RevealSection>
 
         {/* Founder Spotlight — Dark Charcoal (#141312) */}
