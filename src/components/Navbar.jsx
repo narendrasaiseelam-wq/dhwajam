@@ -34,11 +34,23 @@ const NAV_LINKS_RIGHT = [
   { id: "location", label: "Location & FAQ", href: "/#location" },
 ];
 
-export default function Navbar({ onBookSession }) {
+export default function Navbar({ onBookSession, onMobileMenuChange }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    onMobileMenuChange?.(mobileOpen);
+  }, [mobileOpen, onMobileMenuChange]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 180,
@@ -98,7 +110,13 @@ export default function Navbar({ onBookSession }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#F7F4EF]/95 backdrop-blur-md border-b border-[#D8D1C7]">
+    <header
+      className={`sticky top-0 z-40 w-full backdrop-blur-md border-b transition-colors duration-300 ${
+        scrolled
+          ? "bg-[#F7F4EF]/90 border-[#D8D1C7]"
+          : "bg-[#F7F4EF]/95 border-[#D8D1C7]"
+      }`}
+    >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-4">
         {/* Left: Brand Wordmark */}
         <a href="/#top" className="flex flex-col leading-none shrink-0">
@@ -259,7 +277,7 @@ export default function Navbar({ onBookSession }) {
         </div>
       </div>
 
-      {/* Full-Width Mobile Navigation Drawer (< lg) */}
+      {/* Crisp Slide-Over Mobile Navigation Drawer (< lg) */}
       <AnimatePresence>
         {mobileOpen && (
           <>
@@ -267,74 +285,103 @@ export default function Navbar({ onBookSession }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
               onClick={() => setMobileOpen(false)}
-              className="lg:hidden fixed inset-x-0 top-[72px] bottom-0 z-40 bg-[#1A1918]/30 backdrop-blur-[2px]"
+              className="lg:hidden fixed inset-0 z-40 bg-[#141312]/45 backdrop-blur-[2px]"
             />
 
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22 }}
-              className="lg:hidden fixed inset-x-0 top-[72px] z-50 max-h-[calc(100vh-72px)] overflow-y-auto bg-[#F7F4EF]/98 backdrop-blur-md border-b border-[#D8D1C7] px-5 py-5 space-y-4"
+            <motion.aside
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation menu"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden fixed right-0 top-0 bottom-0 z-50 w-[86vw] max-w-[340px] bg-[#F7F4EF] border-l border-[#D8D1C7] shadow-2xl flex flex-col justify-between overflow-y-auto"
             >
-              {/* 4 Dedicated Program Pages (1-Tap Mobile Access) */}
-              <div className="space-y-1.5">
-                <span className="block px-2 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8E2430]">
-                  Programs
-                </span>
-                <div className="grid grid-cols-1 gap-1">
-                  {PROGRAM_DROPDOWN_ITEMS.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setMobileOpen(false)}
-                      className="rounded-lg px-3 py-2.5 bg-[#F1ECE4]/70 hover:bg-[#F6E9EB] border border-[#D8D1C7] flex items-center justify-between gap-3 transition-colors"
-                    >
-                      <div>
-                        <span className="block text-sm font-semibold text-[#1A1918]">
-                          {item.label}
-                        </span>
-                        <span className="block text-[11.5px] text-[#595550]">{item.subtitle}</span>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-[#8E2430] shrink-0" />
-                    </Link>
-                  ))}
+              <div>
+                <div className="h-[72px] px-5 border-b border-[#D8D1C7] flex items-center justify-between">
+                  <span className="font-display text-2xl font-bold tracking-[0.02em] text-[#1A1918] uppercase">
+                    DHWAJAM
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="min-w-[42px] min-h-[42px] rounded-md border border-[#D8D1C7] bg-white flex items-center justify-center text-[#1A1918] active:scale-[0.96] transition-transform cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="p-5 space-y-5">
+                  {/* 4 Dedicated Program Pages */}
+                  <div className="space-y-2">
+                    <span className="block px-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#8E2430]">
+                      Programs
+                    </span>
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {PROGRAM_DROPDOWN_ITEMS.map((item, idx) => (
+                        <motion.div
+                          key={item.to}
+                          initial={{ opacity: 0, x: 12 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.24, delay: 0.05 + idx * 0.04 }}
+                        >
+                          <Link
+                            to={item.to}
+                            onClick={() => setMobileOpen(false)}
+                            className="rounded-lg px-3 py-2.5 bg-[#F1ECE4]/80 hover:bg-[#F6E9EB] active:scale-[0.98] border border-[#D8D1C7] flex items-center justify-between gap-3 transition-all"
+                          >
+                            <div>
+                              <span className="block text-sm font-semibold text-[#1A1918]">
+                                {item.label}
+                              </span>
+                              <span className="block text-[11px] text-[#595550]">
+                                {item.subtitle}
+                              </span>
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-[#8E2430] shrink-0" />
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Main Section Links */}
+                  <div className="border-t border-[#D8D1C7] pt-3">
+                    <nav className="flex flex-col gap-0.5" aria-label="Mobile Navigation">
+                      {[...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT].map((link) => (
+                        <button
+                          key={link.href}
+                          type="button"
+                          onClick={() => handleMobileNavClick(link.href)}
+                          className="w-full py-3 px-2 rounded-lg text-left text-[15px] font-medium text-[#1A1918] hover:bg-[#F1ECE4] active:scale-[0.98] transition-all flex items-center justify-between cursor-pointer"
+                        >
+                          <span>{link.label}</span>
+                          <ArrowRight className="w-4 h-4 text-[#8E2430]" />
+                        </button>
+                      ))}
+                    </nav>
+                  </div>
                 </div>
               </div>
 
-              <div className="border-t border-[#D8D1C7] pt-3">
-                <nav className="flex flex-col gap-0.5" aria-label="Mobile Navigation">
-                  {[...NAV_LINKS_LEFT, ...NAV_LINKS_RIGHT].map((link) => (
-                    <motion.button
-                      key={link.href}
-                      type="button"
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => handleMobileNavClick(link.href)}
-                      className="w-full py-3 px-3 rounded-lg text-left text-[15px] font-medium text-[#1A1918] hover:bg-[#F1ECE4] transition-colors flex items-center justify-between cursor-pointer"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowRight className="w-4 h-4 text-[#8E2430]" />
-                    </motion.button>
-                  ))}
-                </nav>
-              </div>
-
-              <div className="pt-3 border-t border-[#D8D1C7]">
-                <motion.button
+              <div className="p-5 border-t border-[#D8D1C7] bg-[#F1ECE4]/60">
+                <button
                   type="button"
-                  whileTap={{ scale: 0.98 }}
                   onClick={() => {
                     setMobileOpen(false);
                     onBookSession();
                   }}
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-sm font-semibold cursor-pointer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] active:scale-[0.98] text-white px-5 py-3 text-sm font-semibold transition-all cursor-pointer"
                 >
                   <span>Book a Session</span>
                   <ArrowRight className="w-4 h-4" />
-                </motion.button>
+                </button>
               </div>
-            </motion.div>
+            </motion.aside>
           </>
         )}
       </AnimatePresence>

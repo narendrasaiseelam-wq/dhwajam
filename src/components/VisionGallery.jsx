@@ -122,19 +122,15 @@ export default function VisionGallery() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Animated Sanctuary Motion Loop */}
+            {/* Open-Air Pavilion Photo (Video moved to full-bleed Hero) */}
             <div className="lg:col-span-7 rounded-xl overflow-hidden bg-[#F7F4EF] border border-[#D8D1C7] flex flex-col">
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1A1918]">
-                <video
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-cover scale-[1.12] origin-top-left"
-                >
-                  <source src="/media/sanctuary-motion.mp4" type="video/mp4" />
-                </video>
+                <img
+                  src="/images/hero-pavilion.jpg"
+                  alt="Open-air Botanical Garden wooden pavilion training session"
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
               <div className="p-5 flex items-center justify-between gap-4 border-t border-[#D8D1C7]">
                 <div>
@@ -145,9 +141,6 @@ export default function VisionGallery() {
                     Calm morning light, natural shade, and focused coach supervision.
                   </p>
                 </div>
-                <span className="hidden sm:inline-flex items-center rounded-full bg-[#F6E9EB] border border-[#D8D1C7] px-3 py-1 text-[11px] font-semibold text-[#8E2430] shrink-0">
-                  Live Loop
-                </span>
               </div>
             </div>
 

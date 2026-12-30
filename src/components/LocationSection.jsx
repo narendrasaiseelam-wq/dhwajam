@@ -3,11 +3,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   Clock,
   MapPin,
   MessageCircle,
   Phone,
+  Plus,
   Search,
   X,
 } from "lucide-react";
@@ -240,94 +240,100 @@ export default function LocationSection() {
           </div>
         </motion.div>
 
-        {/* Interactive Searchable FAQ + Custom WhatsApp Question Section */}
+        {/* Bold Deep Muscle Crimson Numbered FAQ Accordion (01–08) */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.12 }}
           transition={{ duration: 0.45 }}
-          className="rounded-3xl bg-[#F7F4EF] border border-[#D8D1C7] p-6 sm:p-8 lg:p-10 space-y-6"
+          className="rounded-3xl bg-[#8E2430] text-[#F7F4EF] p-6 sm:p-8 lg:p-10 space-y-6"
         >
           <div className="space-y-4">
             <div className="max-w-xl">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#1A1918]">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-[#F6E9EB]/80 mb-1">
+                Frequently Asked
+              </span>
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#F7F4EF]">
                 Quick answers before your first visit
               </h3>
-              <p className="mt-1.5 text-sm sm:text-base text-[#595550]">
-                Search common questions below or message Coach Raju directly on WhatsApp.
-              </p>
             </div>
 
             {/* Instant Search Bar + Category Filter Pills */}
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
               <div className="relative w-full lg:max-w-md">
-                <Search className="w-4 h-4 text-[#595550] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#F6E9EB]/75 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search questions (e.g., timings, back pain, beginner, online)..."
+                  placeholder="Search questions (timings, back pain, online)..."
                   aria-label="Search frequently asked questions"
-                  className="w-full min-h-[44px] rounded-full bg-white border border-[#D8D1C7] focus:border-[#8E2430] focus:outline-none pl-10 pr-10 py-2.5 text-sm text-[#1A1918] placeholder:text-[#595550]"
+                  className="w-full min-h-[44px] rounded-full bg-white/12 border border-white/25 focus:border-white focus:outline-none pl-10 pr-10 py-2.5 text-sm text-white placeholder:text-[#F6E9EB]/65"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-[#F6E9EB] flex items-center justify-center text-[#701B25] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
 
-              <div className="-mx-2 px-2 lg:mx-0 lg:px-0 flex overflow-x-auto no-scrollbar gap-1.5 pb-1 lg:pb-0">
+              <div className="flex flex-wrap gap-1.5">
                 {FAQ_CATEGORIES.map((cat) => {
                   const isActive = faqCategory === cat;
                   return (
-                    <motion.button
+                    <button
                       key={cat}
                       type="button"
-                      whileTap={{ scale: 0.98 }}
                       onClick={() => handleCategoryChange(cat)}
-                      className={`min-h-[40px] rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                      className={`min-h-[38px] rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap border active:scale-[0.98] ${
                         isActive
-                          ? "bg-[#8E2430] text-[#F7F4EF] border-[#8E2430]"
-                          : "bg-white text-[#595550] border-[#D8D1C7] hover:border-[#D8D1C7] hover:text-[#1A1918]"
+                          ? "bg-[#F7F4EF] text-[#8E2430] border-[#F7F4EF]"
+                          : "bg-white/10 text-[#F7F4EF] border-white/20 hover:bg-white/20"
                       }`}
                     >
                       {cat}
-                    </motion.button>
+                    </button>
                   );
                 })}
               </div>
             </div>
           </div>
 
-          {/* Accordion List */}
+          {/* Crisp Numbered 01–08 Hairline Accordion Rows with + → × Rotation */}
           {visibleFaqs.length > 0 ? (
-            <div className="divide-y divide-[#D8D1C7]">
-              {visibleFaqs.map((item) => {
+            <div className="border-t border-white/20 divide-y divide-white/20">
+              {visibleFaqs.map((item, idx) => {
                 const isOpen = openFaqId === item.id;
+                const displayNum = String(idx + 1).padStart(2, "0");
                 return (
-                  <div key={item.id} className="py-3.5 first:pt-0 last:pb-0">
-                    <motion.button
+                  <div key={item.id} className="py-3.5">
+                    <button
                       type="button"
-                      whileTap={{ scale: 0.99 }}
                       onClick={() => setOpenFaqId(isOpen ? "" : item.id)}
                       aria-expanded={isOpen}
-                      className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1.5 cursor-pointer group"
+                      className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left py-1 cursor-pointer group"
                     >
-                      <span className="font-heading text-sm sm:text-base font-bold text-[#1A1918] group-hover:text-[#8E2430] transition-colors">
-                        {item.q}
+                      <span className="flex items-start gap-3 sm:gap-4 min-w-0">
+                        <span className="text-xs font-bold tracking-wider text-[#F6E9EB]/70 tabular-nums pt-1 shrink-0">
+                          {displayNum}
+                        </span>
+                        <span className="font-heading text-sm sm:text-base font-bold text-[#F7F4EF] leading-snug">
+                          {item.q}
+                        </span>
                       </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[#8E2430] shrink-0 transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
+                      <span
+                        className={`w-8 h-8 rounded-full border border-white/30 flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                          isOpen ? "rotate-45 bg-[#F7F4EF] text-[#8E2430]" : "text-[#F7F4EF]"
                         }`}
-                      />
-                    </motion.button>
+                      >
+                        <Plus className="w-4 h-4" />
+                      </span>
+                    </button>
 
                     <AnimatePresence initial={false}>
                       {isOpen && (
@@ -335,10 +341,10 @@ export default function LocationSection() {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24 }}
+                          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-2 pb-1 text-sm text-[#595550] leading-relaxed max-w-4xl">
+                          <p className="pl-7 sm:pl-9 pt-2 pb-1 text-sm text-[#F6E9EB]/90 leading-relaxed max-w-4xl">
                             {item.a}
                           </p>
                         </motion.div>
@@ -349,20 +355,20 @@ export default function LocationSection() {
               })}
             </div>
           ) : (
-            <div className="rounded-2xl bg-white border border-[#D8D1C7] p-5 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1A1918]">
+            <div className="rounded-2xl bg-white/10 border border-white/20 p-5 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#F7F4EF]">
                 No matching FAQ found for &ldquo;{searchQuery}&rdquo;.
               </p>
-              <p className="text-xs text-[#595550]">
-                Type your question in the box below and send it straight to Coach Raju on WhatsApp.
+              <p className="text-xs text-[#F6E9EB]/80">
+                Type your question below and send it straight to Coach Raju on WhatsApp.
               </p>
             </div>
           )}
 
-          {/* Interactive "Ask a Custom Question on WhatsApp" Card */}
+          {/* Direct WhatsApp Custom Question Card */}
           <form
             onSubmit={handleSendCustomQuestion}
-            className="rounded-2xl bg-white border border-[#D8D1C7] p-5 sm:p-7 space-y-4"
+            className="rounded-2xl bg-[#F7F4EF] text-[#1A1918] border border-[#D8D1C7] p-5 sm:p-7 space-y-4"
           >
             <div className="space-y-1">
               <h4 className="font-heading text-lg font-bold text-[#1A1918]">

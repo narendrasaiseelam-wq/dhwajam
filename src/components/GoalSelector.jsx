@@ -131,7 +131,7 @@ export default function GoalSelector({ onSelectGoal }) {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onSelectGoal(active.passGoal)}
-                className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] text-white px-5 py-3 text-[13.5px] font-semibold transition-colors cursor-pointer"
+                className="w-full lg:w-auto inline-flex items-center justify-center gap-2 rounded-md bg-[#8E2430] hover:bg-[#701B25] active:scale-[0.98] text-white px-5 py-3 text-[13.5px] font-semibold transition-all cursor-pointer"
               >
                 <span>Book Your Assessment</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />

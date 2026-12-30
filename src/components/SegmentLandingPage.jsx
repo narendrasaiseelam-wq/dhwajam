@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Navbar from "./Navbar";
 import LocationFooter from "./LocationFooter";
+import EnquiryModal from "./EnquiryModal";
 import { BRAND } from "../data/dhwajamData";
 import { HOME_SEO, SEGMENT_PAGES } from "../data/segmentPages";
 import { trackWhatsAppClick } from "../utils/trackEvent";
@@ -53,6 +54,7 @@ function setCanonical(href) {
 
 export default function SegmentLandingPage({ page }) {
   const [activeFactNum, setActiveFactNum] = useState("01");
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -79,12 +81,7 @@ export default function SegmentLandingPage({ page }) {
 
   return (
     <div className="min-h-screen bg-[#F7F4EF] text-[#1A1918] flex flex-col">
-      <Navbar
-        onBookSession={() => {
-          trackWhatsAppClick(page.trackingKey, page.path);
-          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        }}
-      />
+      <Navbar onBookSession={() => setEnquiryOpen(true)} />
 
       <main className="flex-1">
         {/* Tightened Above-the-Fold 50/50 Segment Hero */}
@@ -111,7 +108,7 @@ export default function SegmentLandingPage({ page }) {
                 <span className="block text-[#8E2430]">{page.h1Line2}</span>
               </h1>
 
-              <p className="text-[14.5px] sm:text-[15.5px] text-[#595550] leading-[1.6]">
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#595550] leading-[1.55] line-clamp-3">
                 {page.intro}
               </p>
 
@@ -298,6 +295,13 @@ export default function SegmentLandingPage({ page }) {
       </main>
 
       <LocationFooter />
+
+      {/* Conditional Enquiry Modal (Never in Initial Static DOM) */}
+      <AnimatePresence>
+        {enquiryOpen && (
+          <EnquiryModal initialGoal={page.shortLabel} onClose={() => setEnquiryOpen(false)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

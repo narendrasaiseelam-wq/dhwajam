@@ -1,29 +1,32 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Lenis from "lenis";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import GoalSelector from "./components/GoalSelector";
-import PostureGallery from "./components/PostureGallery";
+import TrainingZones from "./components/TrainingZones";
 import AboutPhilosophy from "./components/AboutPhilosophy";
 import GymVsDhwajam from "./components/GymVsDhwajam";
 import Programs from "./components/Programs";
 import FirstSessionTimeline from "./components/FirstSessionTimeline";
 import TrainingSystem from "./components/TrainingSystem";
 import FounderAndTrainers from "./components/FounderAndTrainers";
+import Testimonials from "./components/Testimonials";
 import VisionGallery from "./components/VisionGallery";
-import FirstVisitPass from "./components/FirstVisitPass";
 import LocationSection from "./components/LocationSection";
 import LocationFooter from "./components/LocationFooter";
 import MobileStickyBar from "./components/MobileStickyBar";
+import EnquiryModal from "./components/EnquiryModal";
 import RevealSection from "./components/RevealSection";
 import SegmentLandingPage from "./components/SegmentLandingPage";
-import { PASS_GOALS } from "./data/dhwajamData";
 import { HOME_SEO, SEGMENT_PAGES } from "./data/segmentPages";
 
 function HomePage() {
-  const [passGoal, setPassGoal] = useState(PASS_GOALS[3]); // Personal Training
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [enquiryGoal, setEnquiryGoal] = useState("");
+  const lenisRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -49,10 +52,10 @@ function HomePage() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.08,
       smoothWheel: true,
     });
+    lenisRef.current = lenis;
 
     let rafId = null;
     const raf = (time) => {
@@ -64,76 +67,99 @@ function HomePage() {
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  const scrollToPass = (goal = null) => {
-    if (goal) setPassGoal(goal);
-    document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
+  // Automatically pause Lenis whenever a modal or mobile drawer is open
+  useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    if (enquiryOpen || mobileMenuOpen) {
+      lenis.stop();
+    } else {
+      lenis.start();
+    }
+  }, [enquiryOpen, mobileMenuOpen]);
+
+  const openEnquiry = (goal = "") => {
+    setEnquiryGoal(typeof goal === "string" ? goal : "");
+    setEnquiryOpen(true);
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F4EF] text-[#1A1918]">
-      <Navbar onBookSession={() => scrollToPass()} />
+    <div className="min-h-screen bg-[#F7F4EF] text-[#1A1918] overflow-x-hidden">
+      <Navbar
+        onBookSession={() => openEnquiry()}
+        onMobileMenuChange={setMobileMenuOpen}
+      />
       <main>
-        {/* 1. Hero 50/50 Split */}
-        <Hero onBookSession={() => scrollToPass()} />
+        {/* Hero — Warm Bone (#F7F4EF) */}
+        <Hero onBookSession={() => openEnquiry()} />
 
-        {/* Interactive Goal Selector */}
+        {/* Goal Selector — Warm Bone (#F7F4EF) */}
         <RevealSection>
-          <GoalSelector onSelectGoal={scrollToPass} />
+          <GoalSelector onSelectGoal={openEnquiry} />
         </RevealSection>
 
-        {/* Posture & Strength in Focus (3-Column Visual Grid) */}
+        {/* Training Zones — Dark Charcoal (#141312) */}
         <RevealSection>
-          <PostureGallery />
+          <TrainingZones />
         </RevealSection>
 
-        {/* 2. About Dhwajam & Our Philosophy */}
+        {/* About & Who We Help — Warm Bone (#F7F4EF) */}
         <RevealSection>
-          <AboutPhilosophy onBookSession={scrollToPass} />
+          <AboutPhilosophy onBookSession={openEnquiry} />
         </RevealSection>
 
-        {/* Regular Gym vs. Dhwajam Guided S&C */}
+        {/* Regular Gym vs. Dhwajam S&C — Warm Bone (#F7F4EF) */}
         <RevealSection>
-          <GymVsDhwajam onBookSession={() => scrollToPass()} />
+          <GymVsDhwajam onBookSession={() => openEnquiry()} />
         </RevealSection>
 
-        {/* 3. Our 5 Training Programs */}
+        {/* Programs — Soft Chalk (#F1ECE4) */}
         <RevealSection>
-          <Programs onRequestPass={scrollToPass} />
+          <Programs onRequestPass={openEnquiry} />
         </RevealSection>
 
-        {/* Inside Your First 60 Minutes Time-Bar */}
+        {/* Inside Your First 60 Minutes — Warm Bone (#F7F4EF) */}
         <RevealSection>
           <FirstSessionTimeline />
         </RevealSection>
 
-        {/* 4. The 5-Step Training Model */}
+        {/* 5-Step Training Model — Soft Chalk (#F1ECE4) */}
         <RevealSection>
           <TrainingSystem />
         </RevealSection>
 
-        {/* 5. Meet the Founder & Trainers */}
+        {/* Founder Spotlight — Dark Charcoal (#141312) */}
         <RevealSection>
           <FounderAndTrainers />
         </RevealSection>
 
-        {/* 6. Our Vision & Sanctuary Atmosphere */}
+        {/* Member Reviews — Warm Bone (#F7F4EF) */}
+        <RevealSection>
+          <Testimonials />
+        </RevealSection>
+
+        {/* Vision & Sanctuary Atmosphere — Soft Chalk (#F1ECE4) */}
         <RevealSection>
           <VisionGallery />
         </RevealSection>
 
-        {/* 7. First-Visit Assessment Pass & Botanical Garden Location */}
-        <RevealSection>
-          <FirstVisitPass goal={passGoal} onChangeGoal={setPassGoal} />
-        </RevealSection>
+        {/* Location & 01–08 Crimson FAQ — Warm Bone + #8E2430 */}
         <RevealSection>
           <LocationSection />
         </RevealSection>
       </main>
       <LocationFooter />
-      <MobileStickyBar onBookSession={() => scrollToPass()} />
+      <MobileStickyBar onBookSession={() => openEnquiry()} />
+
+      <AnimatePresence>
+        {enquiryOpen && (
+          <EnquiryModal initialGoal={enquiryGoal} onClose={() => setEnquiryOpen(false)} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
