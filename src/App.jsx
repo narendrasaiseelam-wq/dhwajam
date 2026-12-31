@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Lenis from "lenis";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
@@ -27,7 +27,6 @@ function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [enquiryGoal, setEnquiryGoal] = useState("");
   const lenisRef = useRef(null);
-  const location = useLocation();
 
   useEffect(() => {
     document.title = HOME_SEO.title;
@@ -37,14 +36,16 @@ function HomePage() {
     if (canonical) canonical.setAttribute("href", HOME_SEO.canonical);
   }, []);
 
+  // Always start fresh reloads cleanly at the Hero (no jumping to stale #hash)
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      window.setTimeout(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
-  }, [location.hash]);
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -56,6 +57,7 @@ function HomePage() {
       smoothWheel: true,
     });
     lenisRef.current = lenis;
+    lenis.scrollTo(0, { immediate: true });
 
     let rafId = null;
     const raf = (time) => {
@@ -71,15 +73,18 @@ function HomePage() {
     };
   }, []);
 
-  // Automatically pause Lenis whenever a modal or mobile drawer is open
+  // Pause/resume Lenis cleanly on the next frame to avoid mid-transition reflow
   useEffect(() => {
     const lenis = lenisRef.current;
-    if (!lenis) return;
-    if (enquiryOpen || mobileMenuOpen) {
-      lenis.stop();
-    } else {
-      lenis.start();
-    }
+    if (!lenis) return undefined;
+    const rafId = window.requestAnimationFrame(() => {
+      if (enquiryOpen || mobileMenuOpen) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [enquiryOpen, mobileMenuOpen]);
 
   const openEnquiry = (goal = "") => {
